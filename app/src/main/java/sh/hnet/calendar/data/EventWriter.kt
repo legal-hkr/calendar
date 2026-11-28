@@ -49,6 +49,9 @@ class EventWriter(private val context: Context) {
         /** Ends the ids the app gives its own events. */
         const val UID_SUFFIX = "@sh.hnet.calendar"
 
+        /** DAVx⁵'s name for an event's categories (synctools `EventsContract.EXTNAME_CATEGORIES`): the one extended property a duplicate takes besides the link. */
+        private const val CATEGORIES = "categories"
+
         fun repetitionEdited(original: EventDraft, draft: EventDraft): Boolean =
             draft.repetition != original.repetition.movedTo(original.start.toLocalDate(), draft.start.toLocalDate())
     }
@@ -100,17 +103,23 @@ class EventWriter(private val context: Context) {
     private fun timeChanged(draft: EventDraft, from: EventDraft): Boolean =
         draft.allDay != from.allDay || draft.begin != from.begin || draft.finish != from.finish || draft.storedZone != from.storedZone
 
-    /** A new event in the draft's calendar, with its reminders and its repetition. Its id. */
-    suspend fun insert(draft: EventDraft): Long = withContext(Dispatchers.IO) {
+    /**
+     * A new event in the draft's calendar, with its reminders and its repetition. Its id. A duplicate of the event [copyOf] takes its categories along with the draft's link, but not the rest of what the account's app keeps of it (D5, the owner 28 Nov 2026: a new event, which the other apps' marks on the original – when it was created, a snooze, a relation – don't fit).
+     */
+    suspend fun insert(draft: EventDraft, copyOf: Long? = null): Long = withContext(Dispatchers.IO) {
+        insertDraft(draft, copyOf?.let { properties(it) { name -> name == CATEGORIES } }.orEmpty())
+    }
+
+    private fun insertDraft(draft: EventDraft, properties: List<Pair<String, String?>>): Long {
         val rule = draft.rrule
         val values = values(draft, null, repeating = rule != null)
         values.put(Events.CALENDAR_ID, draft.calendarId)
         if (rule != null) values.put(Events.RRULE, rule)
         // Its id in files: an export writes it, and an import knows the event again by it
         values.put(Events.UID_2445, UUID.randomUUID().toString() + UID_SUFFIX)
-        val id = insertEvent(values, draft.url)
+        val id = insertEvent(values, draft.url, properties)
         setReminders(id, draft.reminders, replace = false)
-        id
+        return id
     }
 
     /**
@@ -244,20 +253,40 @@ class EventWriter(private val context: Context) {
     }
 
     /**
-     * Writes a new event and, when [url] isn't empty, its link with it in one transaction (LINK.md §2): a failure of the link leaves no event behind that a second Save would write again. The insert comes first, as an ordinary app's, so the provider marks the event for sending and asks for the sync. Its id.
+     * Writes a new event and, when [url] isn't empty, its link with it in one transaction (LINK.md §2): a failure of the link leaves no event behind that a second Save would write again. The insert comes first, as an ordinary app's, so the provider marks the event for sending and asks for the sync. [properties] are the extended properties of the event it is a copy of (D5), in the same transaction: written after it, the account's app could send the copy without them first and take them off the server. Its id.
      */
-    private fun insertEvent(values: ContentValues, url: String): Long {
-        if (url.isEmpty()) return ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, values)) { "The provider refused the event" })
+    private fun insertEvent(values: ContentValues, url: String, properties: List<Pair<String, String?>> = emptyList()): Long {
+        if (url.isEmpty() && properties.isEmpty()) return ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, values)) { "The provider refused the event" })
         val calendarId = requireNotNull(values.getAsLong(Events.CALENDAR_ID)) { "An event without a calendar" }
         val account = resolver.query(ContentUris.withAppendedId(Calendars.CONTENT_URI, calendarId), arrayOf(Calendars.ACCOUNT_NAME, Calendars.ACCOUNT_TYPE), null, null, null)?.use { cursor ->
             if (cursor.moveToFirst()) cursor.getString(0).orEmpty() to cursor.getString(1).orEmpty() else null
         }
         check(account != null && account.first.isNotEmpty() && account.second.isNotEmpty()) { "The event's calendar has no account" }
-        val operations = arrayListOf(
-            ContentProviderOperation.newInsert(Events.CONTENT_URI).withValues(values).build(),
-            linkInsert(linkProperties(account.first, account.second), url).withValueBackReference(ExtendedProperties.EVENT_ID, 0).build(),
-        )
+        val target = linkProperties(account.first, account.second)
+        val operations = arrayListOf(ContentProviderOperation.newInsert(Events.CONTENT_URI).withValues(values).build())
+        for ((name, value) in properties) {
+            operations += ContentProviderOperation.newInsert(target)
+                .withValueBackReference(ExtendedProperties.EVENT_ID, 0)
+                .withValue(ExtendedProperties.NAME, name)
+                .withValue(ExtendedProperties.VALUE, value)
+                .build()
+        }
+        if (url.isNotEmpty()) operations += linkInsert(target, url).withValueBackReference(ExtendedProperties.EVENT_ID, 0).build()
         return ContentUris.parseId(requireNotNull(resolver.applyBatch(CalendarContract.AUTHORITY, operations)[0].uri) { "The provider refused the event" })
+    }
+
+    /**
+     * The extended properties of [eventId] that [keep] names, as (name, value) – without its link, which a copy takes from the form. What the account's app keeps there (DAVx⁵: categories, attachments and other iCalendar properties it has no column for) is not shown here, but a copy that lost it would take it off the server too (D5).
+     */
+    private fun properties(eventId: Long, keep: (String) -> Boolean = { true }): List<Pair<String, String?>> {
+        val result = mutableListOf<Pair<String, String?>>()
+        resolver.query(ExtendedProperties.CONTENT_URI, arrayOf(ExtendedProperties.NAME, ExtendedProperties.VALUE), "${ExtendedProperties.EVENT_ID} = ?", arrayOf(eventId.toString()), null)?.use { cursor ->
+            while (cursor.moveToNext()) {
+                val name = cursor.getString(0) ?: continue
+                if (name != EventLink.PROPERTY && keep(name)) result += name to cursor.getString(1)
+            }
+        }
+        return result
     }
 
     /** The extended properties as the sync adapter of the account [name] of [type] writes them. */
@@ -310,8 +339,8 @@ class EventWriter(private val context: Context) {
                 // See [exclude]: the occurrence becomes an event of its own, then the series leaves it out. In this order a failure leaves too much, never too little
                 val copy = copyOf(eventId)
                 copy.putAll(values(draft.copy(repetition = Repetition.None), null, repeating = false))
-                // A row of its own: the form's link goes with it, as the provider's exception would have the series'
-                val id = insertEvent(copy, draft.url)
+                // A row of its own: the form's link and everything else the series has go with it, as the provider's exception would have them
+                val id = insertEvent(copy, draft.url, properties(eventId))
                 remind(id)
                 copyGuests(eventId, id)
                 exclude(eventId, row, instanceBegin)
@@ -338,7 +367,7 @@ class EventWriter(private val context: Context) {
                 // The later occurrences that were taken out stay out of the new series
                 val gone = Recurrence.excluded(row.exdate).filter { it >= instanceBegin }
                 if (gone.isNotEmpty()) copy.put(Events.EXDATE, Recurrence.exdate(gone.map(mover(row, row.rule, original, draft)), draft.allDay))
-                val id = insertEvent(copy, draft.url)
+                val id = insertEvent(copy, draft.url, properties(eventId))
                 remind(id)
                 copyGuests(eventId, id)
                 endBefore(eventId, row, instanceBegin)
@@ -387,7 +416,7 @@ class EventWriter(private val context: Context) {
                 val rule = if (end is RuleEnd.Count && before?.end == end) simple.copy(end = RuleEnd.Count((end.times - occurrencesBefore(eventId, row, instanceBegin)).coerceAtLeast(1))) else simple
                 copy.put(Events.RRULE, rule.toRRule(draft.start, ZoneId.of(draft.zone), draft.allDay))
             }
-            val id = insertEvent(copy, draft.url)
+            val id = insertEvent(copy, draft.url, properties(eventId))
             if (reminders) setReminders(id, draft.reminders, replace = false) else copyReminders(eventId, id)
             copyGuests(eventId, id)
             endBefore(eventId, row, instanceBegin)
@@ -576,7 +605,8 @@ class EventWriter(private val context: Context) {
      * without repetition and guests, which loses nothing by it.
      */
     suspend fun move(eventId: Long, draft: EventDraft): Long = withContext(Dispatchers.IO) {
-        val id = insert(draft)
+        // The same event in another calendar of the account: it keeps everything the account's app keeps of it (D5)
+        val id = insertDraft(draft, properties(eventId))
         resolver.delete(ContentUris.withAppendedId(Events.CONTENT_URI, eventId), null, null)
         id
     }

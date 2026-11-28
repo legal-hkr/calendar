@@ -155,7 +155,7 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
         val writer = app.writer
         return try {
             if (event == null || ready.copy || asNew) {
-                writer.insert(draft)
+                writer.insert(draft, copyOf = if (ready.copy && !asNew) event?.eventId else null)
                 ready.calendars.firstOrNull { it.id == draft.calendarId }?.let { app.preferences.setLastCalendar(it.key) }
                 return SaveResult.Saved
             }

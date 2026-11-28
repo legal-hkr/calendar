@@ -20,8 +20,8 @@ object EventLink {
         data object Invalid : Parsed
     }
 
-    /** A scheme before the first colon ("https:", "mailto:"): letters, digits, "+" and "-", but no dot – "bilety.pl:8080/a" is a host with a port. */
-    private val SCHEME = Regex("^[A-Za-z][A-Za-z0-9+-]*:")
+    /** A scheme before the first colon ("https:", "mailto:"): letters, digits, "+" and "-", but no dot, and no digit after the colon – "bilety.pl:8080/a" and "nas:5000" are a host with a port. */
+    private val SCHEME = Regex("^[A-Za-z][A-Za-z0-9+-]*:(?!\\d)")
 
     /**
      * [input] as a link: trimmed, "https://" in front of an address without a scheme ("bilety.pl/koncert"), and valid only as an http or https address with a host that `java.net.URI` reads – as DAVx⁵ reads it before sending.

@@ -26,7 +26,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
             WhatsNew.recordStart(this)
-            asked = event(intent) ?: widget(intent) ?: file(intent)
+            // Opened again from Recents (after a restart, say) the task brings back the intent it began with: a widget's or a reminder's tap of days ago is not asked again (code review, 28 Nov 2026)
+            if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY == 0) asked = event(intent) ?: widget(intent) ?: file(intent)
         }
         setContent {
             CalendarTheme { CalendarApp(asked, onOpened = { asked = null }) }

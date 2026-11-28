@@ -222,8 +222,10 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
                             editor, snackbars,
                             // Only from the form on top: a second tap while the page slides in doesn't stack another
                             onOpenPart = { part -> if (stack.lastOrNull() == editor) open(Screen.EditorPart(editor, part)) },
-                            onClose = back,
+                            // Only the form on top: a second tap on Close or Save while it slides out must not take the page under it too (code review, 28 Nov 2026)
+                            onClose = { if (stack.lastOrNull() == editor) back() },
                             onSaved = { edited ->
+                                if (stack.lastOrNull() != editor) return@EditorScreen
                                 back()
                                 // The page of an event that was changed shows an occurrence that may be no more
                                 if (edited) while (stack.lastOrNull() is Screen.Event) back()

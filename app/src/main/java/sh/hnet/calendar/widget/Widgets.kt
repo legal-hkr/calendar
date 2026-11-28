@@ -13,7 +13,9 @@ import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -172,12 +174,11 @@ object Widgets {
 
             // One reading for all: the month's six weeks and the days the lists look ahead
             val access = app.calendars.hasAccess()
-            val calendars = if (access) runCatching { CalendarChoices.apply(app.calendars.calendars(), app.calendarChoices.choices.first()) }.getOrDefault(emptyList()) else emptyList()
+            // A failed reading ends the redraw: the widgets keep what they show and are drawn again at the next request, not drawn empty until midnight (code review, 28 Nov 2026)
+            val calendars = if (access) CalendarChoices.apply(app.calendars.calendars(), app.calendarChoices.choices.first()) else emptyList()
             val shown = calendars.filter { it.shown }
             val colors = shown.associate { it.id to it.color }
-            val occurrences = if (shown.isEmpty()) emptyList() else runCatching {
-                app.calendars.occurrences(minOf(gridStart, today), maxOf(gridStart + Month.WEEKS * 7 - 1, today + WidgetPlan.AHEAD_DAYS), colors.keys)
-            }.getOrDefault(emptyList())
+            val occurrences = if (shown.isEmpty()) emptyList() else app.calendars.occurrences(minOf(gridStart, today), maxOf(gridStart + Month.WEEKS * 7 - 1, today + WidgetPlan.AHEAD_DAYS), colors.keys)
             // Without access or a calendar to show, every tap opens the app, which tells what is missing (§17.10)
             val ready = shown.isNotEmpty()
             val canWrite = calendars.any { it.writable }
@@ -186,7 +187,7 @@ object Widgets {
             val soon = WidgetPlan.upcoming(occurrences, now, today, 2)
             val days = if (agenda.isNotEmpty() || agendaBare.isNotEmpty()) WidgetPlan.agendaDays(occurrences, now, today) else emptyList()
             if (agenda.isNotEmpty()) {
-                agenda.forEach { id -> drawn[id] = agenda(app, words, WidgetPlan.fit(days, manager.getAppWidgetOptions(id).height() - LIST_PADDING_DP), colors, today, ready, canWrite) }
+                agenda.forEach { id -> drawn[id] = agenda(app, words, WidgetPlan.fit(days, manager.getAppWidgetOptions(id).height(AGENDA_HEIGHT_DP) - LIST_PADDING_DP), colors, today, ready, canWrite) }
             }
             next.forEach { id -> drawn[id] = next(app, words, soon.firstOrNull(), colors, today, ready) }
             if (month.isNotEmpty()) {
@@ -198,7 +199,7 @@ object Widgets {
             upcomingBare.forEach { id -> drawn[id] = upcomingBare(app, words, soon, colors, today, ready) }
             // Today is always the first of the days
             val todays = days.firstOrNull { it.day == today }?.rows.orEmpty()
-            agendaBare.forEach { id -> drawn[id] = agendaBare(app, words, todays, WidgetPlan.bareLines(manager.getAppWidgetOptions(id).height()), colors, today, ready) }
+            agendaBare.forEach { id -> drawn[id] = agendaBare(app, words, todays, WidgetPlan.bareLines(manager.getAppWidgetOptions(id).height(AGENDA_BARE_HEIGHT_DP)), colors, today, ready) }
 
             withContext(Dispatchers.Main) {
                 drawn.forEach { (id, views) ->
@@ -232,8 +233,8 @@ object Widgets {
         }
     }
 
-    /** The widget's height in dp as the launcher reports it (in portrait), or what three cells have when it doesn't. */
-    private fun Bundle.height(): Int = getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: 300
+    /** The widget's height in dp as the launcher reports it (in portrait), or [fallback] – about what its default cells have – when it doesn't. */
+    private fun Bundle.height(fallback: Int): Int = getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT).takeIf { it > 0 } ?: fallback
 
     /** Agenda, 4 × 3 (§17.3): days with their strips, as many whole pieces as fit. */
     private fun agenda(context: Context, words: Words, pieces: List<AgendaPiece>, colors: Map<Long, CalendarColor>, today: Int, ready: Boolean, canWrite: Boolean): RemoteViews =
@@ -321,13 +322,13 @@ object Widgets {
             setContentDescription(R.id.badge, context.getString(R.string.content_description_widget_open_day, words.longDay(day)))
             setOnClickPendingIntent(R.id.badge, open(context, WidgetRequest.Day(day, CalendarView.DAY)))
             setColorStateList(R.id.time_fill, "setImageTintList", color.fillRes())
-            setTextViewText(R.id.time, words.range(event))
+            setTextViewText(R.id.time, words.range(context, event, day, today))
             setColorStateList(R.id.time, "setTextColor", color.onRes())
             val title = words.title(context, event)
             setTextViewText(R.id.title, title)
             setViewVisibility(R.id.place, if (event.location.isEmpty()) View.GONE else View.VISIBLE)
             setTextViewText(R.id.place, event.location)
-            setContentDescription(R.id.frame, context.getString(R.string.content_description_widget_event, title, words.range(event)))
+            setContentDescription(R.id.frame, context.getString(R.string.content_description_widget_event, title, words.range(context, event, day, today)))
             setOnClickPendingIntent(R.id.frame, open(context, WidgetRequest.Event(event.eventId, event.begin, event.end)))
         }
     }
@@ -467,7 +468,7 @@ object Widgets {
     }
 
     /** Dates and times in the app's language and the system's clock (SPEC §2.8), as the app's views write them. */
-    private class Words(context: Context, zone: ZoneId) {
+    private class Words(context: Context, private val zone: ZoneId) {
         val locale: Locale = context.resources.configuration.locales[0]
         val formats = CalendarFormats(locale, DateFormat.is24HourFormat(context), zone)
         private fun pattern(skeleton: String) = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, skeleton), locale)
@@ -491,16 +492,31 @@ object Widgets {
             else -> shortDay(day)
         }
 
-        /** "10:00–11:00". */
+        /**
+         * "10:00–11:00" for an event of one day – the strips of Agenda, whose days of several have their own words.
+         */
         fun range(event: Occurrence): String = "${formats.time(event.begin)}–${formats.time(event.end)}"
 
+        /**
+         * [range], for one event shown on [day] that may run over several days (Next event): one of several days names its end's day (code review, 28 Nov 2026: "18:00–14:00" read backwards) – "18:00–tomorrow 14:00" or "18:00–Sun 14:00" from its first day, "until 06:30" or "until Sun 14:00" when it began before ("until" takes the weekday, not "tomorrow": Polish "do jutro" is no Polish).
+         */
+        fun range(context: Context, event: Occurrence, day: Int, today: Int): String {
+            // An end at midnight is the previous day's
+            val lastDay = if (event.endDay > event.startDay && Instant.ofEpochMilli(event.end).atZone(zone).toLocalTime() == LocalTime.MIDNIGHT) event.endDay - 1 else event.endDay
+            if (lastDay == event.startDay) return range(event)
+            val end = if (lastDay == day) formats.time(event.end) else dayAndTime(context, event.end, lastDay, today, tomorrow = event.startDay >= day)
+            return if (event.startDay < day) context.getString(R.string.label_until_time, end) else "${formats.time(event.begin)}–$end"
+        }
+
         /** The start time with its day before it unless it is today (§17.6): "tomorrow 08:00", "Thu 08:00", "Nov 27 08:00". */
-        fun dayAndTime(context: Context, event: Occurrence, today: Int): String {
-            val time = formats.time(event.begin)
-            val date = JulianDay.toDate(event.startDay)
-            return when (WidgetPlan.dayWord(event.startDay, today)) {
+        fun dayAndTime(context: Context, event: Occurrence, today: Int): String = dayAndTime(context, event.begin, event.startDay, today)
+
+        private fun dayAndTime(context: Context, millis: Long, day: Int, today: Int, tomorrow: Boolean = true): String {
+            val time = formats.time(millis)
+            val date = JulianDay.toDate(day)
+            return when (WidgetPlan.dayWord(day, today)) {
                 DayWord.TODAY -> time
-                DayWord.TOMORROW -> context.getString(R.string.widget_day_and_time, context.getString(R.string.widget_tomorrow_lowercase), time)
+                DayWord.TOMORROW -> context.getString(R.string.widget_day_and_time, if (tomorrow) context.getString(R.string.widget_tomorrow_lowercase) else weekday.format(date), time)
                 DayWord.WEEKDAY -> context.getString(R.string.widget_day_and_time, weekday.format(date), time)
                 DayWord.DATE -> context.getString(R.string.widget_day_and_time, this.date.format(date), time)
             }
@@ -513,7 +529,11 @@ object Widgets {
     private const val REQUEST_CHANGE = 1
     const val ACTION_CHANGE = "sh.hnet.calendar.widget.CHANGE"
     /** The Agenda list's padding above and below, which the pieces don't get. */
-    private const val LIST_PADDING_DP = 4
+    /** Heights for a launcher that doesn't report the widget's size: Agenda's 4 × 3 and Agenda without a background's 3 × 2 cells. */
+private const val AGENDA_HEIGHT_DP = 300
+private const val AGENDA_BARE_HEIGHT_DP = 110
+
+private const val LIST_PADDING_DP = 4
     private val WEEKDAYS = listOf(R.id.weekday0, R.id.weekday1, R.id.weekday2, R.id.weekday3, R.id.weekday4, R.id.weekday5, R.id.weekday6)
     private val WEEKS = listOf(R.id.week0, R.id.week1, R.id.week2, R.id.week3, R.id.week4, R.id.week5)
     private val DOTS = listOf(R.id.dot0, R.id.dot1, R.id.dot2)

@@ -2,6 +2,8 @@
 
 package sh.hnet.calendar.ui.event
 
+import sh.hnet.calendar.ui.components.LocalSnackbarLift
+import androidx.compose.animation.core.animateDpAsState
 import android.provider.ContactsContract
 import androidx.compose.ui.unit.Dp
 import java.util.Locale
@@ -76,6 +78,7 @@ import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -177,6 +180,7 @@ fun EventScreen(
         // Room for the toolbar that floats over the page's end
         Spacer(Modifier.height(72.dp))
     }
+    val toolbarLift by animateDpAsState(LocalSnackbarLift.current, MaterialTheme.motionScheme.defaultSpatialSpec())
     (state as? EventState.Ready)?.let { ready ->
         Actions(
             event = ready.event,
@@ -185,7 +189,8 @@ fun EventScreen(
             onEdit = onEdit,
             onDuplicate = onDuplicate,
             onDelete = onDelete,
-            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = 16.dp).offset(y = -FloatingToolbarDefaults.ScreenOffset),
+            // Above a showing snackbar, as the calendar's FAB (decisions on snackbars, item 3; code review, 28 Nov 2026)
+            modifier = Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(horizontal = 16.dp).offset { IntOffset(0, -(FloatingToolbarDefaults.ScreenOffset + toolbarLift.coerceAtLeast(0.dp)).roundToPx()) },
         )
     }
     }
@@ -555,8 +560,9 @@ private fun StateRow(shapes: ListItemShapes, event: EventDetails) {
  */
 @Composable
 private fun Description(text: String) {
-    var open by rememberSaveable { mutableStateOf(false) }
-    var long by remember { mutableStateOf(false) }
+    var open by rememberSaveable(text) { mutableStateOf(false) }
+    // Saved with it: an opened description shows no overflow to tell it is long, and back on the page – after the editor, say – it must still close (code review, 28 Nov 2026)
+    var long by rememberSaveable(text) { mutableStateOf(false) }
     val linked = linked(text)
     val supporting: @Composable () -> Unit = {
         Text(

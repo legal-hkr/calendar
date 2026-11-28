@@ -159,7 +159,8 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
                 ready.calendars.firstOrNull { it.id == draft.calendarId }?.let { app.preferences.setLastCalendar(it.key) }
                 return SaveResult.Saved
             }
-            if (!ready.changed) return SaveResult.Saved
+            // On the link as it will be saved: "bilety.pl" over a stored "https://bilety.pl" is no change, and on a series would split an occurrence off for nothing (code review, 28 Nov 2026)
+            if (draft == ready.opened) return SaveResult.Saved
             if (!force) {
                 val now = writer.fingerprint(event.eventId) ?: return SaveResult.Vanished
                 if (now != fingerprint) return SaveResult.Changed

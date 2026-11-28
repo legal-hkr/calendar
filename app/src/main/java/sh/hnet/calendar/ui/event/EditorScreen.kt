@@ -138,18 +138,25 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
     var linkRefused by rememberSaveable { mutableStateOf(false) }
     val failed = stringResource(R.string.error_save_failed)
     val show = stringResource(R.string.button_show)
+    val invalidLink = stringResource(R.string.error_link_invalid)
 
     fun save(scopeChosen: Scope? = null, force: Boolean = false, asNew: Boolean = false) {
         if (saving) return
         saving = true
         scope.launch {
             val result = viewModel.save(scopeChosen, force, asNew)
-            saving = false
+            // Saved, the form stays "saving" while it slides out: a second tap then would write the event again (code review, 28 Nov 2026)
+            if (result != SaveResult.Saved) saving = false
             when (result) {
                 SaveResult.Saved -> onSaved(ready.editing && !asNew)
                 SaveResult.AskScope, SaveResult.Changed, SaveResult.Vanished -> asking = result
                 is SaveResult.Failed -> reportFailure(snackbars, failed, result.details, show, onShowError)
-                SaveResult.InvalidLink -> linkRefused = true
+                SaveResult.InvalidLink -> {
+                    linkRefused = true
+                    // The row says why, but it may be out of sight
+                    snackbars.currentSnackbarData?.dismiss()
+                    snackbars.showSnackbar(invalidLink, duration = SnackbarDuration.Short)
+                }
             }
         }
     }
@@ -250,7 +257,12 @@ private fun Form(ready: EditorState.Ready, saving: Boolean, linkRefused: Boolean
     // An event kept in another zone than the phone's shows its zone at once: its times are that zone's
     var more by rememberSaveable { mutableStateOf(draft.zone != phone.id && !draft.allDay) }
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { if (ready.event == null) focus.requestFocus() }
+    // Once: the form comes back from its pages (description, zone, repetition) with its state, and the title taking the focus again would scroll it to the top
+    var focused by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (ready.event == null && !focused) focus.requestFocus()
+        focused = true
+    }
     val words = rememberEventWords()
     var repeating by rememberSaveable { mutableStateOf(false) }
     var reminding by rememberSaveable { mutableStateOf(false) }

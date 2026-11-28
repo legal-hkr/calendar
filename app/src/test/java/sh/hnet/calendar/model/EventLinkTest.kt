@@ -10,6 +10,7 @@ class EventLinkTest {
         assertEquals(Parsed.Valid("https://bilety.pl/koncert"), EventLink.parse("  bilety.pl/koncert "))
         assertEquals(Parsed.Valid("https://www.example.com:8443/a?b=c#d"), EventLink.parse("www.example.com:8443/a?b=c#d"))
         assertEquals(Parsed.Valid("https://bilety.pl:8080/a"), EventLink.parse("bilety.pl:8080/a"))
+        assertEquals(Parsed.Valid("https://nas:5000/x"), EventLink.parse("nas:5000/x"))
     }
 
     @Test
@@ -36,6 +37,7 @@ class EventLinkTest {
     fun aTapOpensAnAddressWithoutASchemeAsHttps() {
         assertEquals("https://gabinet.example.pl/rezerwacja/4711", EventLink.openable(" gabinet.example.pl/rezerwacja/4711"))
         assertEquals("https://bilety.pl:8080/a", EventLink.openable("bilety.pl:8080/a"))
+        assertEquals("https://localhost:8080", EventLink.openable("localhost:8080"))
         assertEquals("http://example.com", EventLink.openable("http://example.com"))
         assertEquals("mailto:biuro@example.com", EventLink.openable("mailto:biuro@example.com"))
     }

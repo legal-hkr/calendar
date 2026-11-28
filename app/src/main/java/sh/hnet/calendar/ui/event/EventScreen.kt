@@ -43,7 +43,6 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -496,33 +495,37 @@ private fun StateRow(shapes: ListItemShapes, event: EventDetails) {
     DetailRow(shapes, R.drawable.ic_info, values.first(), values.drop(1).joinToString(", ").ifEmpty { null })
 }
 
-/** The description (SPEC §9.4): a group of its own, links open; six lines, then "Show more" opens the rest in place. */
+/**
+ * The description (SPEC §9.4): a group of its own, links open; six lines, then a tap on the row opens the rest in place, its arrow turned as the Guests row's (the owner, 28 Nov 2026: the "Show more" text button showed its ground only when pressed and looked shifted against the row).
+ */
 @Composable
 private fun Description(text: String) {
     var open by rememberSaveable { mutableStateOf(false) }
     var long by remember { mutableStateOf(false) }
     val linked = linked(text)
-    SegmentedListItem(
-        shapes = groupShapes(0, 1),
-        colors = settingsRowColors(),
-        leadingContent = { RowIcon(R.drawable.ic_subject) },
-        supportingContent = {
-            Column(Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())) {
-                Text(
-                    linked,
-                    maxLines = if (open) Int.MAX_VALUE else DESCRIPTION_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                    onTextLayout = { if (!open) long = it.hasVisualOverflow },
-                )
-                if (long) {
-                    TextButton(onClick = { open = !open }, modifier = Modifier.padding(top = 4.dp)) {
-                        Text(stringResource(if (open) R.string.button_show_less else R.string.button_show_more))
-                    }
-                }
-            }
-        },
-    ) {
-        Text(stringResource(R.string.label_description))
+    val supporting: @Composable () -> Unit = {
+        Text(
+            linked,
+            maxLines = if (open) Int.MAX_VALUE else DESCRIPTION_LINES,
+            overflow = TextOverflow.Ellipsis,
+            onTextLayout = { if (!open) long = it.hasVisualOverflow },
+            modifier = Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()),
+        )
+    }
+    val headline: @Composable () -> Unit = { Text(stringResource(R.string.label_description)) }
+    if (long) {
+        val action = stringResource(if (open) R.string.button_show_less else R.string.button_show_more)
+        SegmentedListItem(
+            onClick = { open = !open },
+            shapes = groupShapes(0, 1),
+            colors = settingsRowColors(),
+            leadingContent = { RowIcon(R.drawable.ic_subject) },
+            trailingContent = { Icon(painterResource(R.drawable.ic_keyboard_arrow_down), contentDescription = action, modifier = Modifier.graphicsLayer { rotationZ = if (open) 180f else 0f }) },
+            supportingContent = supporting,
+            content = headline,
+        )
+    } else {
+        SegmentedListItem(shapes = groupShapes(0, 1), colors = settingsRowColors(), leadingContent = { RowIcon(R.drawable.ic_subject) }, supportingContent = supporting, content = headline)
     }
 }
 

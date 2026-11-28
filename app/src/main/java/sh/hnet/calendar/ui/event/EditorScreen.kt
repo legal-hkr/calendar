@@ -28,6 +28,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -68,6 +70,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -261,16 +264,22 @@ private fun Form(ready: EditorState.Ready, saving: Boolean, onChange: ((EventDra
                 CalendarRow(groupShapes(0, rows), ready, onChoose = { calendar -> onChange { it.copy(calendarId = calendar.id) } })
                 SegmentedListItem(shapes = groupShapes(1, rows), colors = settingsRowColors(), leadingContent = { RowIcon(R.drawable.ic_location_on) }) {
                     val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface)
+                    // The field holds what is typed and the draft follows it (Compose 1.13's state-based field); only the field changes the place
+                    val place = rememberTextFieldState(draft.location)
+                    LaunchedEffect(place) {
+                        snapshotFlow { place.text.toString() }.collect { text -> onChange { it.copy(location = text) } }
+                    }
+                    val hint = stringResource(R.string.hint_add_place)
+                    val hintColor = MaterialTheme.colorScheme.onSurfaceVariant
                     BasicTextField(
-                        value = draft.location,
-                        onValueChange = { text -> onChange { it.copy(location = text) } },
+                        state = place,
                         textStyle = style,
                         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
                         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
-                        maxLines = 3,
+                        lineLimits = TextFieldLineLimits.MultiLine(maxHeightInLines = 3),
                         modifier = Modifier.fillMaxWidth(),
-                        decorationBox = { field ->
-                            if (draft.location.isEmpty()) Text(stringResource(R.string.hint_add_place), style = style, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        decorator = { field ->
+                            if (place.text.isEmpty()) Text(hint, style = style, color = hintColor)
                             field()
                         },
                     )

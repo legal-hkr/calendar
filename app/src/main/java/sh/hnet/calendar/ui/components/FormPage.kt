@@ -34,6 +34,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -46,6 +49,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import sh.hnet.calendar.R
+
+/**
+ * How many form pages are on screen, counted by [FormPage]: while any is, the app's snackbar host
+ * stands [FORM_PAGE_SNACKBAR_LIFT] higher, above the page's button instead of over it.
+ */
+val LocalFormPages = staticCompositionLocalOf<MutableIntState?> { null }
+
+/** The button's 56 dp, 16 dp under it, and as much between it and a snackbar. */
+val FORM_PAGE_SNACKBAR_LIFT = 88.dp
 
 /**
  * A full page with one task, as ComfyChair's and Music's FormPage: a top bar (Back and title; none when
@@ -70,6 +82,11 @@ fun FormPage(
     contentSpacing: Dp = 22.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val pages = LocalFormPages.current
+    DisposableEffect(pages) {
+        pages?.let { it.intValue += 1 }
+        onDispose { pages?.let { it.intValue -= 1 } }
+    }
     Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize().semantics { title?.let { paneTitle = it } }) {
         Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
             if (title != null) {

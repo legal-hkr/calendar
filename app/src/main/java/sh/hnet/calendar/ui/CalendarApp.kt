@@ -3,6 +3,7 @@
 package sh.hnet.calendar.ui
 
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
@@ -11,6 +12,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
@@ -21,9 +23,11 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -32,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
@@ -66,6 +71,9 @@ import sh.hnet.calendar.ui.settings.WhatsNewScreen
 import sh.hnet.calendar.data.EventDelete
 import sh.hnet.calendar.reminders.ReminderNotifications
 import sh.hnet.calendar.ui.components.NotificationAccess
+import sh.hnet.calendar.ui.components.FORM_PAGE_SNACKBAR_LIFT
+import sh.hnet.calendar.ui.components.LocalFormPages
+import sh.hnet.calendar.ui.components.LocalSnackbarLift
 import sh.hnet.calendar.ui.settings.EventsSettingsScreen
 import sh.hnet.calendar.ui.settings.RemindersSettingsScreen
 import sh.hnet.calendar.ui.settings.ViewSettingsScreen
@@ -83,20 +91,7 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
     val stack = rememberNavBackStack(Screen.Calendar)
     val snackbars = remember { SnackbarHostState() }
 
-    // After an update, once: "Updated to x.y.z" with What's new (as ComfyChair, Music, Clock and News)
-    val updatedTo = stringResource(R.string.whats_new_updated_snackbar)
-    val whatsNew = stringResource(R.string.whats_new_title)
     val appContext = context.applicationContext
-    LaunchedEffect(Unit) {
-        val version = WhatsNew.takeUpdateNotice(appContext) ?: return@LaunchedEffect
-        if (snackbars.showSnackbar(updatedTo.format(version), actionLabel = whatsNew, duration = SnackbarDuration.Short) == SnackbarResult.ActionPerformed) {
-            while (stack.size > 1) stack.removeAt(stack.lastIndex)
-            stack.add(Screen.Settings)
-            stack.add(Screen.SettingsAbout)
-            stack.add(Screen.SettingsWhatsNew)
-        }
-    }
-
     val app = appContext as CalendarApplication
     // A tapped reminder or widget, or a file handed over by another app: its page over the calendar, whatever was open;
     // the calendar itself (a widget's day) is the root
@@ -117,6 +112,29 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
     // The last first-run page, "Calendars found" (SPEC §15.1): only in the run that began with the access page
     var showFound by rememberSaveable { mutableStateOf(!CalendarAccess.welcomeSeen(appContext) && !app.calendars.hasAccess()) }
     var askReminders by rememberSaveable { mutableStateOf(!NotificationAccess.pageSeen(appContext) && !ReminderNotifications.manager(appContext).areNotificationsEnabled()) }
+    val inWizard = welcome || askReminders || showFound
+
+    // After an update, once: "Updated to x.y.z" with What's new (as ComfyChair, Music, Clock and News). Only on the
+    // main screen, after the first-run pages (the owner, 28 Nov 2026): over them it hid their button, and its action
+    // opened What's new before the wizard was through; the notice stays due until then
+    val updatedTo = stringResource(R.string.whats_new_updated_snackbar)
+    val whatsNew = stringResource(R.string.whats_new_title)
+    LaunchedEffect(inWizard) {
+        if (inWizard) return@LaunchedEffect
+        val version = WhatsNew.takeUpdateNotice(appContext) ?: return@LaunchedEffect
+        if (snackbars.showSnackbar(updatedTo.format(version), actionLabel = whatsNew, duration = SnackbarDuration.Short) == SnackbarResult.ActionPerformed) {
+            while (stack.size > 1) stack.removeAt(stack.lastIndex)
+            stack.add(Screen.Settings)
+            stack.add(Screen.SettingsAbout)
+            stack.add(Screen.SettingsWhatsNew)
+        }
+    }
+    val formPages = remember { mutableIntStateOf(0) }
+    // A showing snackbar's height, which the calendar's FAB rises by (the owner, 28 Nov 2026: snackbars covered it)
+    val density = LocalDensity.current
+    var snackbarHeight by remember { mutableStateOf(0.dp) }
+    val snackbarLift = if (snackbars.currentSnackbarData != null) snackbarHeight else 0.dp
+    val formPageLift by animateDpAsState(if (formPages.intValue > 0) FORM_PAGE_SNACKBAR_LIFT else 0.dp, MaterialTheme.motionScheme.defaultSpatialSpec())
 
     // An event leaves every view at once; the provider hears of it when the snackbar has gone (SPEC §2.5)
     val deleteWithUndo: (EventDelete) -> Unit = { delete ->
@@ -146,6 +164,7 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
     val open: (Screen) -> Unit = { stack.add(it) }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+        CompositionLocalProvider(LocalFormPages provides formPages, LocalSnackbarLift provides snackbarLift) {
         Box(Modifier.fillMaxSize()) {
             NavDisplay(
                 backStack = stack,
@@ -258,10 +277,13 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
                 if (app.calendars.hasAccess()) FoundScreen(snackbars, messages, onDone = { showFound = false }) else SideEffect { showFound = false }
             }
             error?.let { ErrorDetailsDialog(it, onDismiss = { error = null }) }
-            // One host for every page, above the system's navigation area
-            SnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding()) { data ->
-                Snackbar(data, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.padding(horizontal = 12.dp))
+            // One host for every page, above the system's navigation area; on a form page above its button (the owner,
+            // 28 Nov 2026: "Settings restored" lay over the wizard's Start, as Import's messages over Add to calendar)
+            // An offset, not padding: the spatial spring overshoots below zero on its way down, which padding doesn't accept
+            SnackbarHost(snackbars, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().offset { IntOffset(0, -formPageLift.coerceAtLeast(0.dp).roundToPx()) }) { data ->
+                Snackbar(data, shape = MaterialTheme.shapes.extraLarge, modifier = Modifier.padding(horizontal = 12.dp).onSizeChanged { snackbarHeight = with(density) { it.height.toDp() } })
             }
+        }
         }
     }
 }

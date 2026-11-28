@@ -37,6 +37,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDatePickerState
 import sh.hnet.calendar.ui.calendars.CalendarsViewModel
 import sh.hnet.calendar.ui.calendars.CreateCalendarDialog
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
@@ -76,6 +77,7 @@ import sh.hnet.calendar.model.Month
 import sh.hnet.calendar.model.Occurrence
 import sh.hnet.calendar.ui.components.CalendarAccess
 import sh.hnet.calendar.ui.components.EmptyState
+import sh.hnet.calendar.ui.components.LocalSnackbarLift
 import sh.hnet.calendar.ui.components.MenuItem
 import sh.hnet.calendar.ui.components.TooltipIconButton
 import sh.hnet.calendar.ui.components.rememberCalendarAccessAsk
@@ -276,9 +278,11 @@ private fun CalendarViews(state: CalendarState.Ready, settings: ViewSettings, on
         }
         // New event (SPEC §3.5), where there is a calendar to write to. On the day shown in Day and chosen in Month's list, else today
         if (state.calendars.values.any { it.writable }) {
+            // Above a showing snackbar, as M3's Scaffold places them and Dialer's and News' FABs rise
+            val lift by animateDpAsState(LocalSnackbarLift.current, MaterialTheme.motionScheme.defaultSpatialSpec())
             FloatingActionButton(
                 onClick = { onNewEvent(if (view == CalendarView.DAY || (view == CalendarView.MONTH && eventList)) focus else 0, -1) },
-                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp),
+                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + lift.coerceAtLeast(0.dp)),
             ) {
                 Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.content_description_new_event))
             }

@@ -135,10 +135,11 @@ internal fun android.content.ContentResolver.storedEvents(selection: String, arg
             while (cursor.moveToNext()) reminders.getOrPut(cursor.getLong(0)) { mutableListOf() } += cursor.getInt(1)
         }
     }
+    val links = eventLinks(rows.map { it.id })
     val uids = rows.associate { it.id to it.event.uid }
     return rows.map { row ->
         val series = row.original?.let { uids[it] }
-        val event = row.event.copy(reminders = reminders[row.id].orEmpty())
+        val event = row.event.copy(reminders = reminders[row.id].orEmpty(), url = links[row.id].orEmpty())
         StoredEvent(row.id, row.calendarId, if (series != null) event.copy(originalUid = series) else event.copy(originalStart = null))
     }
 }

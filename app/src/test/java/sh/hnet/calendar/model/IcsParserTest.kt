@@ -162,6 +162,7 @@ class IcsParserTest {
         val series = IcsEvent(
             "2@x", "Leki; rano", "Dom, kuchnia", "Dwie tabletki\npo jedzeniu", at("2026-11-16T07:00:00Z"), null, "PT900S", false, "Europe/Warsaw", "FREQ=DAILY;COUNT=10",
             exdates = listOf(at("2026-11-18T07:00:00Z")), status = EventStatus.TENTATIVE, busy = false, private = true, reminders = listOf(0, 15),
+            url = "https://apteka.example.pl/leki/przypomnienie?dawka=2;rano,po-jedzeniu&kolejnosc=pierwsza-tabletka-przed-sniadaniem",
         )
         val day = IcsEvent("3@x", "Urodziny", "", "", at("2026-11-21T00:00:00Z"), null, "P1D", true, "UTC", "FREQ=YEARLY", reminders = listOf(-540))
         val plain = IcsEvent("4@x", "Fryzjer", "", "", at("2026-11-18T16:00:00Z"), at("2026-11-18T16:45:00Z"), null, false, null, null)
@@ -169,6 +170,18 @@ class IcsParserTest {
         val read = IcsParser.read(text, ZoneId.of("America/New_York"), now) as IcsRead.Events
         assertEquals("Osobisty", read.name)
         assertEquals(listOf(series, plain, day), read.events)
+    }
+
+    @Test
+    fun aLinkIsReadAsItIsWrittenWithoutTextEscapes() {
+        val event = events(
+            "BEGIN:VEVENT", "UID:9@x", "DTSTART:20261120T183000Z", "DTEND:20261120T204500Z", "SUMMARY:Koncert",
+            "URL;VALUE=URI:https://bilety.example.pl/koncert?rz=5;m=3,4\\x",
+            "END:VEVENT",
+        ).single()
+        assertEquals("https://bilety.example.pl/koncert?rz=5;m=3,4\\x", event.url)
+        val none = events("BEGIN:VEVENT", "UID:10@x", "DTSTART:20261120T183000Z", "SUMMARY:Bez linku", "END:VEVENT").single()
+        assertEquals("", none.url)
     }
 
     @Test

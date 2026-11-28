@@ -265,6 +265,8 @@ object IcsParser {
             title = text("SUMMARY"),
             location = text("LOCATION"),
             description = text("DESCRIPTION"),
+            // A URI, not text: taken as it is, without TEXT's escapes
+            url = first("URL")?.value?.trim().orEmpty(),
             start = start,
             // A repeating event is kept by its length
             end = if (rule == null) end else null,

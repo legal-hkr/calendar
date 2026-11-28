@@ -15,6 +15,7 @@ data class Guest(val name: String, val email: String, val answer: Answer, val or
  * @param exception Whether this is one occurrence of a repeating event that was changed on its own
  * @param reminders Minutes before the start, each once, in rising order; below zero after it, as "on the day at 9:00" of an all-day event
  * @param invited Whether the calendar's owner is among the guests of someone else's event, so there is an answer to give
+ * @param url The event's web address ([EventLink]), empty when it has none
  */
 data class EventDetails(
     val eventId: Long,
@@ -36,6 +37,7 @@ data class EventDetails(
     val reminders: List<Int>,
     val invited: Boolean,
     val answer: Answer,
+    val url: String = "",
 ) {
     val repeating: Boolean get() = rule != null
 

@@ -87,6 +87,7 @@ import sh.hnet.calendar.data.EventDelete
 import sh.hnet.calendar.model.Answer
 import sh.hnet.calendar.model.CalendarInfo
 import sh.hnet.calendar.model.EventDetails
+import sh.hnet.calendar.model.EventLink
 import sh.hnet.calendar.model.EventDraft
 import sh.hnet.calendar.model.EventStatus
 import sh.hnet.calendar.model.Guest
@@ -154,6 +155,7 @@ fun EventScreen(
             add { TimeRow(it, event, formats) }
             if (event.repeating) add { RepetitionRow(it, event, words) }
             if (event.location.isNotEmpty()) add { PlaceRow(it, event.location, snackbars) }
+            if (event.url.isNotEmpty()) add { LinkRow(it, event.url, snackbars) }
             if (event.reminders.isNotEmpty()) add { DetailRow(it, R.drawable.ic_notifications, stringResource(R.string.label_reminders), event.reminders.joinToString(", ") { minutes -> words.reminder(minutes, event.allDay) }) }
             if (event.guests.isNotEmpty()) add { GuestsRow(it, event) }
             if (!event.busy || event.private || event.status != EventStatus.CONFIRMED) add { StateRow(it, event) }
@@ -280,6 +282,7 @@ private fun shareText(context: Context, event: EventDetails, formats: CalendarFo
         appendLine(date)
         for (line in lines) appendLine(line)
         if (event.location.isNotEmpty()) appendLine(event.location)
+        if (event.url.isNotEmpty()) appendLine(event.url)
         if (event.description.isNotEmpty()) {
             appendLine()
             appendLine(event.description)
@@ -407,6 +410,34 @@ private fun PlaceRow(shapes: ListItemShapes, place: String, snackbars: SnackbarH
             }
         },
     )
+}
+
+/**
+ * The event's web address (LINK.md §5): shown without "https://" on one line; a tap opens it in the browser – "https://" put in front of one without a scheme –, a long press copies it, as does a tap when no app can open it, as the place's row without a maps app.
+ */
+@Composable
+private fun LinkRow(shapes: ListItemShapes, url: String, snackbars: SnackbarHostState) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val copied = stringResource(R.string.msg_link_copied)
+    val open = stringResource(R.string.content_description_open_link)
+    val copy: () -> Unit = {
+        context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, url))
+        scope.launch {
+            snackbars.currentSnackbarData?.dismiss()
+            snackbars.showSnackbar(copied, duration = SnackbarDuration.Short)
+        }
+    }
+    SegmentedListItem(
+        onClick = { if (runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, EventLink.openable(url).toUri())) }.isFailure) copy() },
+        onLongClick = copy,
+        shapes = shapes,
+        colors = settingsRowColors(),
+        leadingContent = { RowIcon(R.drawable.ic_link) },
+        trailingContent = { Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = open) },
+    ) {
+        Text(EventLink.shown(url), maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
 }
 
 /**

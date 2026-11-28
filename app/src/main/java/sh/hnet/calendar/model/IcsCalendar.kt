@@ -17,6 +17,7 @@ import java.time.zone.ZoneOffsetTransitionRule
  * @param exdates The starts of the occurrences taken out of the series
  * @param originalUid For an occurrence changed on its own: the series it belongs to, with [originalStart] the start it would have had
  * @param reminders Minutes before the start; below zero after it
+ * @param url The event's web address (URL), empty when it has none
  */
 data class IcsEvent(
     val uid: String,
@@ -36,6 +37,7 @@ data class IcsEvent(
     val reminders: List<Int> = emptyList(),
     val originalUid: String? = null,
     val originalStart: Long? = null,
+    val url: String = "",
 )
 
 /**
@@ -93,6 +95,8 @@ object IcsCalendar {
         if (event.title.isNotEmpty()) lines += "SUMMARY:" + Ics.escape(event.title)
         if (event.location.isNotEmpty()) lines += "LOCATION:" + Ics.escape(event.location)
         if (event.description.isNotEmpty()) lines += "DESCRIPTION:" + Ics.escape(event.description)
+        // A URI, not text: written as it is, without TEXT's escapes
+        if (event.url.isNotEmpty()) lines += "URL:" + event.url
         when (event.status) {
             EventStatus.CANCELED -> lines += "STATUS:CANCELLED"
             EventStatus.TENTATIVE -> lines += "STATUS:TENTATIVE"

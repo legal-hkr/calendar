@@ -542,7 +542,8 @@ class EventWriter(private val context: Context) {
         )
         resolver.query(ContentUris.withAppendedId(Events.CONTENT_URI, eventId), columns, "${Events.DELETED} = 0", null, null)?.use { cursor ->
             if (!cursor.moveToFirst()) return@withContext null
-            columns.indices.joinToString("\u0000") { cursor.getString(it) ?: "\u0001" }
+            // With the link: a sync that changed only that asks too (LINK.md §3)
+            columns.indices.joinToString("\u0000") { cursor.getString(it) ?: "\u0001" } + "\u0000" + resolver.eventLink(eventId)
         }
     }
 }

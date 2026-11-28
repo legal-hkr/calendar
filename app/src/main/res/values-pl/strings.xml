@@ -550,4 +550,8 @@
     <string name="content_description_widget_event">%1$s, %2$s</string>
     <string name="content_description_widget_new_event">Nowe wydarzenie</string>
     <string name="content_description_widget_open_day">Otwórz %s w aplikacji</string>
+
+    <!-- Event link (LINK.md) -->
+    <string name="msg_link_copied">Skopiowano link</string>
+    <string name="content_description_open_link">Otwórz link</string>
 </resources>

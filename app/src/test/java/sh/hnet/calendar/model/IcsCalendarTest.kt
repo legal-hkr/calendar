@@ -26,6 +26,13 @@ class IcsCalendarTest {
     }
 
     @Test
+    fun aLinkIsWrittenAsItIs() {
+        val lines = lines(listOf(plain().copy(url = "https://bilety.example.pl/k?rz=5;m=3,4")))
+        assertTrue("URL:https://bilety.example.pl/k?rz=5;m=3,4" in lines)
+        assertFalse(lines(listOf(plain())).any { it.startsWith("URL") })
+    }
+
+    @Test
     fun aSeriesKeepsItsZoneItsRuleAndWhatWasTakenOut() {
         // Every weekday at 08:00 in Warsaw, 15 minutes, one occurrence taken out
         val series = IcsEvent(

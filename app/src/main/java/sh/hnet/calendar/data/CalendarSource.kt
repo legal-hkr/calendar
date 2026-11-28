@@ -236,6 +236,7 @@ class CalendarSource(private val context: Context) {
                 title = cursor.getString(1).orEmpty().trim(),
                 location = cursor.getString(2).orEmpty().trim(),
                 description = cursor.getString(3).orEmpty().trim(),
+                url = resolver.eventLink(eventId),
                 begin = begin,
                 end = end,
                 allDay = cursor.getInt(4) != 0,

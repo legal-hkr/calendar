@@ -26,6 +26,8 @@ data class EventDraft(
     val zone: String,
     val location: String = "",
     val description: String = "",
+    /** The web address ([EventLink]), empty when there is none. */
+    val url: String = "",
     val busy: Boolean = true,
     val private: Boolean = false,
     val repetition: Repetition = Repetition.None,
@@ -122,7 +124,7 @@ data class EventDraft(
                 zone = own.id
             }
             return EventDraft(
-                event.calendarId, event.title, event.allDay, start, end, zone, event.location, event.description, event.busy, event.private,
+                event.calendarId, event.title, event.allDay, start, end, zone, event.location, event.description, event.url, event.busy, event.private,
                 Repetition.of(event.rule, start.toLocalDate(), ZoneId.of(zone)), event.reminders,
             )
         }

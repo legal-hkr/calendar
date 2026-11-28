@@ -27,6 +27,8 @@ object Ics {
         if (event.title.isNotEmpty()) lines += "SUMMARY:" + escape(event.title)
         if (event.location.isNotEmpty()) lines += "LOCATION:" + escape(event.location)
         if (event.description.isNotEmpty()) lines += "DESCRIPTION:" + escape(event.description)
+        // A URI, not text: written as it is, without TEXT's escapes
+        if (event.url.isNotEmpty()) lines += "URL:" + event.url
         if (event.status == EventStatus.CANCELED) lines += "STATUS:CANCELLED"
         if (!event.busy) lines += "TRANSP:TRANSPARENT"
         lines += listOf("END:VEVENT", "END:VCALENDAR")

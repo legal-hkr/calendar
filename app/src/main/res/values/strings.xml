@@ -514,4 +514,8 @@
     <string name="content_description_widget_event">%1$s, %2$s</string>
     <string name="content_description_widget_new_event">New event</string>
     <string name="content_description_widget_open_day">Open %s in Calendar</string>
+
+    <!-- Event link (LINK.md) -->
+    <string name="msg_link_copied">Link copied</string>
+    <string name="content_description_open_link">Open link</string>
 </resources>

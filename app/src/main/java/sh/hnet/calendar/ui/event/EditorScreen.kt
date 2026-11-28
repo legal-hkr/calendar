@@ -53,7 +53,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
@@ -508,7 +507,8 @@ private fun DescriptionPage(text: String, onDone: (String) -> Unit, onClose: () 
             navigationIcon = { TooltipIconButton(R.drawable.ic_close, stringResource(R.string.button_close), onClose) },
             actions = { Button(onClick = { onDone(value.trim()) }, modifier = Modifier.padding(end = 12.dp)) { Text(stringResource(R.string.button_done)) } },
         )
-        TextField(
+        // Outlined as every other field of the editor (the owner, 28 Nov 2026): the filled one's indicator drew a lone line above the keyboard
+        OutlinedTextField(
             value = value,
             onValueChange = { value = it },
             placeholder = { Text(stringResource(R.string.hint_add_description)) },

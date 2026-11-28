@@ -60,6 +60,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import sh.hnet.calendar.CalendarApplication
 import sh.hnet.calendar.R
+import sh.hnet.calendar.model.EventLink
 import sh.hnet.calendar.model.CalendarInfo
 import sh.hnet.calendar.model.EventStatus
 import sh.hnet.calendar.data.EventDelete
@@ -261,6 +262,8 @@ fun ImportScreen(
                         single.copy(
                             title = was(single.title.ifEmpty { noTitle }, IcsImport.Field.TITLE, before?.title),
                             location = was(single.location, IcsImport.Field.PLACE, before?.location),
+                            // The card shows the link as the event's page does, without "https://" – whole when only the scheme or a slash changed, or nothing would tell them apart
+                            url = if (before != null && EventLink.shown(single.url) == EventLink.shown(before.url)) was(single.url, IcsImport.Field.LINK, before.url) else was(EventLink.shown(single.url), IcsImport.Field.LINK, before?.url?.let(EventLink::shown)),
                             status = if (known?.standing == Standing.CANCELED) EventStatus.CANCELED else single.status,
                         ),
                         was(whenText(context, single, formats, thisYear), IcsImport.Field.TIME, before?.let { whenText(context, it, formats, thisYear) }),
@@ -360,7 +363,7 @@ fun ImportScreen(
 @Composable
 private fun account(calendar: CalendarInfo): String = if (calendar.local) stringResource(R.string.label_on_this_phone) else calendar.accountName
 
-/** The one event of a file, as its page would show it (SPEC §13.2): title, when, how it repeats, where, and the description. */
+/** The one event of a file, as its page would show it (SPEC §13.2): title, when, how it repeats, where, its link, and the description. */
 @Composable
 private fun EventCard(event: IcsEvent, time: String, repetition: String?) {
     Surface(shape = RoundedCornerShape(20.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
@@ -373,6 +376,7 @@ private fun EventCard(event: IcsEvent, time: String, repetition: String?) {
             Text(time, style = MaterialTheme.typography.bodyLarge)
             if (repetition != null) Text(repetition, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             if (event.location.isNotEmpty()) Text(event.location, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            if (event.url.isNotEmpty()) Text(event.url, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (event.description.isNotEmpty()) Text(event.description, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 6, overflow = TextOverflow.Ellipsis)
         }
     }

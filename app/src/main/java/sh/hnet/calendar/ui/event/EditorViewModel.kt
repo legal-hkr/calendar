@@ -17,6 +17,7 @@ import sh.hnet.calendar.model.CalendarChoices
 import sh.hnet.calendar.model.CalendarInfo
 import sh.hnet.calendar.model.EventDetails
 import sh.hnet.calendar.model.EventDraft
+import sh.hnet.calendar.model.EventLink
 import sh.hnet.calendar.model.JulianDay
 import sh.hnet.calendar.model.Repetition
 import sh.hnet.calendar.model.Scope
@@ -74,6 +75,8 @@ sealed interface SaveResult {
     data object Changed : SaveResult
     /** The event was deleted while it was being edited. */
     data object Vanished : SaveResult
+    /** The link typed in the form is not a web address: nothing is saved (LINK.md §4, the owner's D3). */
+    data object InvalidLink : SaveResult
     data class Failed(val details: String) : SaveResult
 }
 
@@ -142,7 +145,12 @@ class EditorViewModel(application: Application) : AndroidViewModel(application) 
      */
     suspend fun save(scope: Scope? = null, force: Boolean = false, asNew: Boolean = false): SaveResult {
         val ready = _state.value as? EditorState.Ready ?: return SaveResult.Vanished
-        val draft = ready.draft
+        // A link typed in the form is checked and gets "https://" in front when it has no scheme; one the event had stays as it is
+        val draft = if (ready.draft.url == ready.opened.url) ready.draft else when (val link = EventLink.parse(ready.draft.url)) {
+            EventLink.Parsed.Invalid -> return SaveResult.InvalidLink
+            EventLink.Parsed.None -> ready.draft.copy(url = "")
+            is EventLink.Parsed.Valid -> ready.draft.copy(url = link.url)
+        }
         val event = ready.event
         val writer = app.writer
         return try {

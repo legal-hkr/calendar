@@ -554,4 +554,6 @@
     <!-- Event link (LINK.md) -->
     <string name="msg_link_copied">Skopiowano link</string>
     <string name="content_description_open_link">Otwórz link</string>
+    <string name="hint_add_link">Dodaj link</string>
+    <string name="error_link_invalid">To nie jest adres strony.</string>
 </resources>

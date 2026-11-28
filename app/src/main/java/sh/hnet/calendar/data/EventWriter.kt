@@ -1,11 +1,16 @@
 package sh.hnet.calendar.data
 
+import android.content.ContentProviderOperation
 import android.content.ContentUris
 import android.content.ContentValues
+import android.content.OperationApplicationException
+import android.net.Uri
 import android.content.Context
+import android.provider.CalendarContract
 import android.provider.CalendarContract.Attendees
 import android.provider.CalendarContract.Calendars
 import android.provider.CalendarContract.Events
+import android.provider.CalendarContract.ExtendedProperties
 import android.provider.CalendarContract.Instances
 import android.provider.CalendarContract.Reminders
 import java.time.Instant
@@ -18,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import sh.hnet.calendar.model.Answer
 import sh.hnet.calendar.model.EventDraft
+import sh.hnet.calendar.model.EventLink
 import sh.hnet.calendar.model.EventStatus
 import sh.hnet.calendar.model.IcsEvent
 import sh.hnet.calendar.model.ReminderTimes
@@ -29,7 +35,7 @@ import sh.hnet.calendar.model.Scope
 /**
  * Everything the app writes to the system's calendar provider. It writes as an ordinary app, not
  * as a sync adapter: the provider marks the rows as changed and the account's app (DAVx⁵) sends
- * them on at its next sync.
+ * them on at its next sync. The one exception is an event's link, see [writeLink].
  */
 class EventWriter(private val context: Context) {
     private val resolver get() = context.contentResolver
@@ -102,7 +108,7 @@ class EventWriter(private val context: Context) {
         if (rule != null) values.put(Events.RRULE, rule)
         // Its id in files: an export writes it, and an import knows the event again by it
         values.put(Events.UID_2445, UUID.randomUUID().toString() + UID_SUFFIX)
-        val id = ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, values)) { "The provider refused the event" })
+        val id = insertEvent(values, draft.url)
         setReminders(id, draft.reminders, replace = false)
         id
     }
@@ -140,10 +146,12 @@ class EventWriter(private val context: Context) {
                 if (event.uid.isNotEmpty()) put(Events.UID_2445, event.uid)
             }
             val id = try {
-                resolver.insert(Events.CONTENT_URI, values)?.let(ContentUris::parseId)
+                insertEvent(values, event.url)
             } catch (_: IllegalArgumentException) {
-                null
-            } ?: continue
+                continue
+            } catch (_: OperationApplicationException) {
+                continue
+            }
             setReminders(id, reminders(event).distinct().sorted().take(ReminderTimes.MAX), replace = false)
             ids += id
         }
@@ -183,6 +191,8 @@ class EventWriter(private val context: Context) {
             })
         }
         resolver.update(ContentUris.withAppendedId(Events.CONTENT_URI, eventId), values, null, null)
+        // The file's link, or none when it has none – as its place and description
+        writeLink(eventId, event.url)
         if (event.status == EventStatus.CANCELED) showAgain(eventId)
     }
 
@@ -211,6 +221,55 @@ class EventWriter(private val context: Context) {
         for (id in ids) resolver.delete(ContentUris.withAppendedId(Events.CONTENT_URI, id), null, null)
     }
 
+    /**
+     * Sets the link of [eventId] – empty removes it – and marks the event changed, in one transaction (LINK.md §2, the owner's D1 of 28 Nov 2026). Extended properties are the sync adapter's to write, so the link goes as the sync adapter of the calendar's account (the provider asks only that the account be named). Such a write doesn't mark the event for sending, so an ordinary write of the event's own title, unchanged, does: the account's app (DAVx⁵) then sends the event with its link, also when it synced between the event's other writes and this one.
+     */
+    private fun writeLink(eventId: Long, url: String) {
+        val uri = ContentUris.withAppendedId(Events.CONTENT_URI, eventId)
+        class Event(val title: String?, val accountName: String, val accountType: String)
+        val event = resolver.query(uri, arrayOf(Events.TITLE, Events.ACCOUNT_NAME, Events.ACCOUNT_TYPE), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) Event(cursor.getString(0), cursor.getString(1).orEmpty(), cursor.getString(2).orEmpty()) else null
+        } ?: return
+        check(event.accountName.isNotEmpty() && event.accountType.isNotEmpty()) { "The event's calendar has no account" }
+        val properties = linkProperties(event.accountName, event.accountType)
+        val operations = arrayListOf(
+            // First: the provider asks for a sync to the server only when a batch's first operation is not a sync adapter's (SQLiteContentProvider.applyBatch)
+            ContentProviderOperation.newUpdate(uri).withValue(Events.TITLE, event.title).build(),
+            ContentProviderOperation.newDelete(properties)
+                .withSelection("${ExtendedProperties.EVENT_ID} = ? AND ${ExtendedProperties.NAME} = ?", arrayOf(eventId.toString(), EventLink.PROPERTY))
+                .build(),
+        )
+        if (url.isNotEmpty()) operations += linkInsert(properties, url).withValue(ExtendedProperties.EVENT_ID, eventId).build()
+        resolver.applyBatch(CalendarContract.AUTHORITY, operations)
+    }
+
+    /**
+     * Writes a new event and, when [url] isn't empty, its link with it in one transaction (LINK.md §2): a failure of the link leaves no event behind that a second Save would write again. The insert comes first, as an ordinary app's, so the provider marks the event for sending and asks for the sync. Its id.
+     */
+    private fun insertEvent(values: ContentValues, url: String): Long {
+        if (url.isEmpty()) return ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, values)) { "The provider refused the event" })
+        val calendarId = requireNotNull(values.getAsLong(Events.CALENDAR_ID)) { "An event without a calendar" }
+        val account = resolver.query(ContentUris.withAppendedId(Calendars.CONTENT_URI, calendarId), arrayOf(Calendars.ACCOUNT_NAME, Calendars.ACCOUNT_TYPE), null, null, null)?.use { cursor ->
+            if (cursor.moveToFirst()) cursor.getString(0).orEmpty() to cursor.getString(1).orEmpty() else null
+        }
+        check(account != null && account.first.isNotEmpty() && account.second.isNotEmpty()) { "The event's calendar has no account" }
+        val operations = arrayListOf(
+            ContentProviderOperation.newInsert(Events.CONTENT_URI).withValues(values).build(),
+            linkInsert(linkProperties(account.first, account.second), url).withValueBackReference(ExtendedProperties.EVENT_ID, 0).build(),
+        )
+        return ContentUris.parseId(requireNotNull(resolver.applyBatch(CalendarContract.AUTHORITY, operations)[0].uri) { "The provider refused the event" })
+    }
+
+    /** The extended properties as the sync adapter of the account [name] of [type] writes them. */
+    private fun linkProperties(name: String, type: String) = ExtendedProperties.CONTENT_URI.buildUpon()
+        .appendQueryParameter(CalendarContract.CALLER_IS_SYNCADAPTER, "true")
+        .appendQueryParameter(Calendars.ACCOUNT_NAME, name)
+        .appendQueryParameter(Calendars.ACCOUNT_TYPE, type)
+        .build()
+
+    private fun linkInsert(properties: Uri, url: String): ContentProviderOperation.Builder =
+        ContentProviderOperation.newInsert(properties).withValue(ExtendedProperties.NAME, EventLink.PROPERTY).withValue(ExtendedProperties.VALUE, url)
+
     /** The reminders of [eventId] are [minutes] before the start, as alerts. */
     private fun setReminders(eventId: Long, minutes: List<Int>, replace: Boolean = true) {
         if (replace) resolver.delete(Reminders.CONTENT_URI, "${Reminders.EVENT_ID} = ?", arrayOf(eventId.toString()))
@@ -235,6 +294,8 @@ class EventWriter(private val context: Context) {
         val reminders = draft.reminders != original.reminders
         // The copy of an occurrence or a series takes the reminders as they are stored, unless the form changed them
         fun remind(id: Long) = if (reminders) setReminders(id, draft.reminders, replace = false) else copyReminders(eventId, id)
+        // A changed link is written over the row; the provider's own copy of a row (an exception) has the series' already, our copies get the form's with them
+        fun link(id: Long) { if (draft.url != original.url) writeLink(id, draft.url) }
         when {
             row.rule == null -> {
                 val rule = draft.rrule
@@ -242,13 +303,15 @@ class EventWriter(private val context: Context) {
                 val values = if (rule != null) values(draft, null, repeating = true).apply { put(Events.RRULE, rule) } else values(draft, original, repeating = false)
                 if (values.size() > 0) resolver.update(uri, values, null, null)
                 if (reminders) setReminders(eventId, draft.reminders)
+                link(eventId)
             }
             repetitionEdited(original, draft) -> rewrite(eventId, row, instanceBegin, original, draft, scope)
             scope == Scope.ONLY_THIS && !row.synced -> {
                 // See [exclude]: the occurrence becomes an event of its own, then the series leaves it out. In this order a failure leaves too much, never too little
                 val copy = copyOf(eventId)
                 copy.putAll(values(draft.copy(repetition = Repetition.None), null, repeating = false))
-                val id = ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, copy)) { "The provider refused the event" })
+                // A row of its own: the form's link goes with it, as the provider's exception would have the series'
+                val id = insertEvent(copy, draft.url)
                 remind(id)
                 copyGuests(eventId, id)
                 exclude(eventId, row, instanceBegin)
@@ -262,6 +325,8 @@ class EventWriter(private val context: Context) {
                 values.put(Events.STATUS, row.status ?: Events.STATUS_CONFIRMED)
                 val made = resolver.insert(ContentUris.withAppendedId(Events.CONTENT_EXCEPTION_URI, eventId), values)
                 if (reminders && made != null) setReminders(ContentUris.parseId(made), draft.reminders)
+                // The provider copied the series' extended properties, its link among them (copyEventRelatedTables)
+                if (made != null) link(ContentUris.parseId(made))
             }
             scope == Scope.FOLLOWING && instanceBegin > row.start -> {
                 // A new series from this occurrence on, then the old one ends before it. In this order a failure leaves too much, never too little
@@ -273,7 +338,7 @@ class EventWriter(private val context: Context) {
                 // The later occurrences that were taken out stay out of the new series
                 val gone = Recurrence.excluded(row.exdate).filter { it >= instanceBegin }
                 if (gone.isNotEmpty()) copy.put(Events.EXDATE, Recurrence.exdate(gone.map(mover(row, row.rule, original, draft)), draft.allDay))
-                val id = ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, copy)) { "The provider refused the event" })
+                val id = insertEvent(copy, draft.url)
                 remind(id)
                 copyGuests(eventId, id)
                 endBefore(eventId, row, instanceBegin)
@@ -295,6 +360,7 @@ class EventWriter(private val context: Context) {
                 }
                 if (values.size() > 0) resolver.update(uri, values, null, null)
                 if (reminders) setReminders(eventId, draft.reminders)
+                link(eventId)
             }
         }
         true
@@ -321,7 +387,7 @@ class EventWriter(private val context: Context) {
                 val rule = if (end is RuleEnd.Count && before?.end == end) simple.copy(end = RuleEnd.Count((end.times - occurrencesBefore(eventId, row, instanceBegin)).coerceAtLeast(1))) else simple
                 copy.put(Events.RRULE, rule.toRRule(draft.start, ZoneId.of(draft.zone), draft.allDay))
             }
-            val id = ContentUris.parseId(requireNotNull(resolver.insert(Events.CONTENT_URI, copy)) { "The provider refused the event" })
+            val id = insertEvent(copy, draft.url)
             if (reminders) setReminders(id, draft.reminders, replace = false) else copyReminders(eventId, id)
             copyGuests(eventId, id)
             endBefore(eventId, row, instanceBegin)
@@ -357,6 +423,7 @@ class EventWriter(private val context: Context) {
         // Occurrences changed on their own belonged to the old pattern
         if (!samePattern) resolver.delete(Events.CONTENT_URI, "${Events.ORIGINAL_ID} = ?", arrayOf(eventId.toString()))
         if (reminders) setReminders(eventId, draft.reminders)
+        if (draft.url != original.url) writeLink(eventId, draft.url)
     }
 
     /**

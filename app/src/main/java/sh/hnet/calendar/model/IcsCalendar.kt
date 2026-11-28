@@ -203,7 +203,7 @@ object IcsImport {
     }
 
     /** What of an event a file can change (SPEC §13.5). */
-    enum class Field { TITLE, TIME, REPETITION, PLACE, DESCRIPTION, STATE }
+    enum class Field { TITLE, TIME, REPETITION, PLACE, LINK, DESCRIPTION, STATE }
 
     /** When the first occurrence ends. */
     fun firstEnd(event: IcsEvent): Long = event.end ?: (event.start + (event.duration?.let(IcsCalendar::millis) ?: 0L))
@@ -218,6 +218,7 @@ object IcsImport {
         if (file.allDay != saved.allDay || file.start != saved.start || firstEnd(file) != firstEnd(saved)) add(Field.TIME)
         if (rule(file.rrule) != rule(saved.rrule) || (file.rrule != null && file.exdates.toSet() != saved.exdates.toSet())) add(Field.REPETITION)
         if (file.location != saved.location) add(Field.PLACE)
+        if (file.url != saved.url) add(Field.LINK)
         if (file.description != saved.description) add(Field.DESCRIPTION)
         if (file.status != saved.status || file.busy != saved.busy || file.private != saved.private) add(Field.STATE)
     }

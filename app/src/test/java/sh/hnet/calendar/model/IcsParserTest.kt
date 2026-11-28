@@ -212,6 +212,11 @@ class IcsParserTest {
         assertEquals(setOf(IcsImport.Field.TIME), IcsImport.changes(saved.copy(start = at("2026-11-20T19:00:00Z")), saved))
         assertEquals(setOf(IcsImport.Field.TITLE, IcsImport.Field.PLACE), IcsImport.changes(saved.copy(title = "Koncert symfoniczny", location = "Sala kameralna"), saved))
         assertEquals(setOf(IcsImport.Field.STATE), IcsImport.changes(saved.copy(status = EventStatus.CANCELED), saved))
+        // A link of its own, another one, or none any more
+        assertEquals(setOf(IcsImport.Field.LINK), IcsImport.changes(saved.copy(url = "https://bilety.example.pl/k"), saved))
+        val linked = saved.copy(url = "https://bilety.example.pl/k")
+        assertEquals(setOf(IcsImport.Field.LINK), IcsImport.changes(linked.copy(url = "https://bilety.example.pl/k2"), linked))
+        assertEquals(setOf(IcsImport.Field.LINK), IcsImport.changes(saved, linked))
         // A series: the same rule in another order is the same; another count, or another occurrence taken out, is not
         val series = saved.copy(end = null, duration = "PT8100S", rrule = "FREQ=WEEKLY;COUNT=6", exdates = listOf(at("2026-11-27T18:30:00Z")))
         assertEquals(emptySet<IcsImport.Field>(), IcsImport.changes(series.copy(rrule = "count=6;FREQ=WEEKLY", duration = "PT2H15M"), series))

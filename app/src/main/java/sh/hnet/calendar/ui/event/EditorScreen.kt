@@ -83,6 +83,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -98,6 +99,7 @@ import sh.hnet.calendar.model.CalendarInfo
 import sh.hnet.calendar.model.EventDraft
 import sh.hnet.calendar.model.ReminderTimes
 import sh.hnet.calendar.model.Repetition
+import sh.hnet.calendar.model.EventLink
 import sh.hnet.calendar.model.Scope
 import sh.hnet.calendar.ui.Screen
 import sh.hnet.calendar.ui.Screen.EditorPart.Part
@@ -132,6 +134,8 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
     var discarding by rememberSaveable { mutableStateOf(false) }
     var asking by remember { mutableStateOf<SaveResult?>(null) }
     var saving by remember { mutableStateOf(false) }
+    // A save refused for the link: its row says why from then on, until the link is a web address or empty
+    var linkRefused by rememberSaveable { mutableStateOf(false) }
     val failed = stringResource(R.string.error_save_failed)
     val show = stringResource(R.string.button_show)
 
@@ -145,6 +149,7 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
                 SaveResult.Saved -> onSaved(ready.editing && !asNew)
                 SaveResult.AskScope, SaveResult.Changed, SaveResult.Vanished -> asking = result
                 is SaveResult.Failed -> reportFailure(snackbars, failed, result.details, show, onShowError)
+                SaveResult.InvalidLink -> linkRefused = true
             }
         }
     }
@@ -152,7 +157,7 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
     val leave = { if (ready.changed) discarding = true else onClose() }
     BackHandler { leave() }
 
-    Form(ready, saving, onChange = viewModel::change, onClose = leave, onSave = { save() }, onOpen = onOpenPart)
+    Form(ready, saving, linkRefused, onChange = viewModel::change, onClose = leave, onSave = { save() }, onOpen = onOpenPart)
 
     if (discarding) {
         AlertDialog(
@@ -182,6 +187,41 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
 }
 
 /**
+ * The link (LINK.md §4): a field in its row under the place, as the place's, with the keyboard for addresses. After a save was refused for it ([refused]) the row says why – the icon and the line in the error roles – as long as what is typed is not a web address.
+ */
+@Composable
+private fun LinkField(shapes: ListItemShapes, url: String, opened: String, refused: Boolean, onChange: ((EventDraft) -> EventDraft) -> Unit) {
+    val link = rememberTextFieldState(url)
+    LaunchedEffect(link) {
+        snapshotFlow { link.text.toString() }.collect { text -> onChange { it.copy(url = text) } }
+    }
+    // A link the event had stays as it is and isn't checked (LINK.md §4), so it isn't called wrong either
+    val invalid = refused && url != opened && EventLink.parse(url) == EventLink.Parsed.Invalid
+    SegmentedListItem(
+        shapes = shapes,
+        colors = settingsRowColors(),
+        leadingContent = { RowIcon(R.drawable.ic_link, error = invalid) },
+        supportingContent = if (invalid) ({ Text(stringResource(R.string.error_link_invalid), color = MaterialTheme.colorScheme.error) }) else null,
+    ) {
+        val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface)
+        val hint = stringResource(R.string.hint_add_link)
+        val hintColor = MaterialTheme.colorScheme.onSurfaceVariant
+        BasicTextField(
+            state = link,
+            textStyle = style,
+            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
+            lineLimits = TextFieldLineLimits.SingleLine,
+            modifier = Modifier.fillMaxWidth(),
+            decorator = { field ->
+                if (link.text.isEmpty()) Text(hint, style = style, color = hintColor)
+                field()
+            },
+        )
+    }
+}
+
+/**
  * A page of the form ([Screen.EditorPart]) on the editor's draft: it changes the draft and goes back with [onClose]. The
  * draft is the editor's, by the same view model; after the app was recreated it is opened again here.
  */
@@ -202,7 +242,7 @@ fun EditorPartScreen(screen: Screen.EditorPart, onClose: () -> Unit, viewModel: 
 }
 
 @Composable
-private fun Form(ready: EditorState.Ready, saving: Boolean, onChange: ((EventDraft) -> EventDraft) -> Unit, onClose: () -> Unit, onSave: () -> Unit, onOpen: (Part) -> Unit) {
+private fun Form(ready: EditorState.Ready, saving: Boolean, linkRefused: Boolean, onChange: ((EventDraft) -> EventDraft) -> Unit, onClose: () -> Unit, onSave: () -> Unit, onOpen: (Part) -> Unit) {
     val draft = ready.draft
     val formats = rememberCalendarFormats(remember(draft.zone) { ZoneId.of(draft.zone) })
     val phone = remember { ZoneId.systemDefault() }
@@ -268,7 +308,7 @@ private fun Form(ready: EditorState.Ready, saving: Boolean, onChange: ((EventDra
             // Where it is kept, where it takes place, and when it reminds
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 val full = draft.reminders.size >= ReminderTimes.MAX
-                val rows = 2 + draft.reminders.size + if (full) 0 else 1
+                val rows = 3 + draft.reminders.size + if (full) 0 else 1
                 CalendarRow(groupShapes(0, rows), ready, onChoose = { calendar -> onChange { it.copy(calendarId = calendar.id) } })
                 SegmentedListItem(shapes = groupShapes(1, rows), colors = settingsRowColors(), leadingContent = { RowIcon(R.drawable.ic_location_on) }) {
                     val style = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface)
@@ -292,9 +332,10 @@ private fun Form(ready: EditorState.Ready, saving: Boolean, onChange: ((EventDra
                         },
                     )
                 }
+                LinkField(groupShapes(2, rows), draft.url, ready.opened.url, linkRefused, onChange)
                 draft.reminders.forEachIndexed { index, minutes ->
                     SegmentedListItem(
-                        shapes = groupShapes(2 + index, rows),
+                        shapes = groupShapes(3 + index, rows),
                         colors = settingsRowColors(),
                         leadingContent = { RowIcon(R.drawable.ic_notifications) },
                         trailingContent = { TooltipIconButton(R.drawable.ic_close, stringResource(R.string.content_description_remove_reminder), { onChange { it.copy(reminders = it.reminders - minutes) } }) },

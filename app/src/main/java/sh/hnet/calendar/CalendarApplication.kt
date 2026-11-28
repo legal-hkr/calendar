@@ -9,6 +9,7 @@ import sh.hnet.calendar.data.CalendarChoiceStore
 import sh.hnet.calendar.data.CalendarSource
 import sh.hnet.calendar.data.DeleteQueue
 import sh.hnet.calendar.data.EventWriter
+import sh.hnet.calendar.data.GuestContacts
 import sh.hnet.calendar.data.LocalCalendars
 import sh.hnet.calendar.model.CalendarView
 import sh.hnet.calendar.reminders.ReminderNotifications
@@ -28,6 +29,9 @@ class CalendarApplication : Application() {
 
     /** Everything the app writes to the provider. */
     val writer: EventWriter by lazy { EventWriter(this) }
+
+    /** Events' guests among the phone's contacts, with the contacts permission. */
+    val guestContacts: GuestContacts by lazy { GuestContacts(this) }
 
     /** Deletes waiting for their Undo snackbar to go. */
     val deletes: DeleteQueue by lazy { DeleteQueue(appScope, writer) }

@@ -44,6 +44,8 @@ data class BackupSettings(
     val weekNumbers: Boolean? = null,
     val dimPastEvents: Boolean? = null,
     val showDeclinedEvents: Boolean? = null,
+    /** "many" or "theme", as in Contacts' backup. */
+    val avatarColors: String? = null,
     /** The calendar's key; absent for the one last used. */
     val defaultCalendar: String? = null,
     val defaultLengthMinutes: Int? = null,

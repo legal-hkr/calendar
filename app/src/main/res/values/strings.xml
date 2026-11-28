@@ -46,7 +46,6 @@
     <string name="label_guests_count">Guests (%d)</string>
     <string name="msg_guests_organizer">Organized by %s.</string>
     <string name="msg_guests_summary">Accepted: %1$d, no answer: %2$d.</string>
-    <string name="label_guest_state" translatable="false">%1$s – %2$s</string>
     <string name="label_guest_accepted">accepted</string>
     <string name="label_guest_tentative">tentatively accepted</string>
     <string name="label_guest_declined">declined</string>
@@ -520,4 +519,17 @@
     <string name="content_description_open_link">Open link</string>
     <string name="hint_add_link">Add link</string>
     <string name="error_link_invalid">This isn’t a web address.</string>
+
+    <!-- Guests from contacts -->
+    <string name="title_wizard_contacts">Contacts</string>
+    <string name="msg_wizard_contacts_1">With access to contacts, event guests appear with the names and photos saved in your contacts. Contacts stay on the phone.</string>
+    <string name="msg_wizard_contacts_2">Without access, guests appear as named in the invitation.</string>
+    <string name="button_allow_contacts">Allow access to contacts</string>
+    <string name="label_contacts_access">Guests from contacts</string>
+    <string name="desc_contacts_on">On. Names and photos come from contacts.</string>
+    <string name="desc_contacts_off">Off. Guests appear as named in the invitation.</string>
+    <string name="label_avatar_colors">Avatar colors</string>
+    <string name="label_avatar_colors_many">Multicolored</string>
+    <string name="label_avatar_colors_theme">Theme colors only</string>
+    <string name="msg_address_copied">Address copied</string>
 </resources>

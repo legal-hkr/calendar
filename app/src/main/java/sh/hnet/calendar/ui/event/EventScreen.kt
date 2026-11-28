@@ -2,6 +2,11 @@
 
 package sh.hnet.calendar.ui.event
 
+import android.provider.ContactsContract
+import androidx.compose.ui.unit.Dp
+import java.util.Locale
+import sh.hnet.calendar.data.GuestContact
+import sh.hnet.calendar.ui.components.Avatar
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -55,6 +60,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -150,16 +156,21 @@ fun EventScreen(
         }
 
         val words = rememberEventWords()
+        var guestsOpen by rememberSaveable { mutableStateOf(false) }
         val rows = buildList<@Composable (ListItemShapes) -> Unit> {
             add { TimeRow(it, event, formats) }
             if (event.repeating) add { RepetitionRow(it, event, words) }
             if (event.location.isNotEmpty()) add { PlaceRow(it, event.location, snackbars) }
             if (event.url.isNotEmpty()) add { LinkRow(it, event.url, snackbars) }
             if (event.reminders.isNotEmpty()) add { DetailRow(it, R.drawable.ic_notifications, stringResource(R.string.label_reminders), event.reminders.joinToString(", ") { minutes -> words.reminder(minutes, event.allDay) }) }
-            if (event.guests.isNotEmpty()) add { GuestsRow(it, event) }
+            if (event.guests.isNotEmpty()) {
+                add { GuestsRow(it, event, guestsOpen) { guestsOpen = !guestsOpen } }
+                // Opened, each guest is a row of its own in the group (the owner, 28 Nov 2026: a run of "name – state" lines read as one block)
+                if (guestsOpen) for (guest in event.guests) add { GuestRow(it, guest, ready.contacts[guest.email.lowercase(Locale.ROOT)], snackbars) }
+            }
             if (!event.busy || event.private || event.status != EventStatus.CONFIRMED) add { StateRow(it, event) }
         }
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec()), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             rows.forEachIndexed { index, row -> row(groupShapes(index, rows.size)) }
         }
         if (event.description.isNotEmpty()) Description(event.description)
@@ -440,36 +451,44 @@ private fun LinkRow(shapes: ListItemShapes, url: String, snackbars: SnackbarHost
 }
 
 /**
- * Who (SPEC §9.4): the number of guests, who organizes and how many answered; a tap opens the
- * list in place, a line per guest as "name – state".
+ * Who (SPEC §9.4): the number of guests, who organizes and how many answered; a tap opens the guests as rows of their own under it ([GuestRow]).
  */
 @Composable
-private fun GuestsRow(shapes: ListItemShapes, event: EventDetails) {
-    var open by rememberSaveable { mutableStateOf(false) }
+private fun GuestsRow(shapes: ListItemShapes, event: EventDetails, open: Boolean, onToggle: () -> Unit) {
     val summary = buildList {
         if (event.organizerLabel.isNotEmpty()) add(stringResource(R.string.msg_guests_organizer, event.organizerLabel))
         add(stringResource(R.string.msg_guests_summary, event.accepted, event.unanswered))
     }.joinToString(" ")
-    val guests = event.guests.map { guestLine(it) }
     SegmentedListItem(
-        onClick = { open = !open },
+        onClick = onToggle,
         shapes = shapes,
         colors = settingsRowColors(),
         leadingContent = { RowIcon(R.drawable.ic_group) },
         trailingContent = { Icon(painterResource(R.drawable.ic_keyboard_arrow_down), contentDescription = null, modifier = Modifier.graphicsLayer { rotationZ = if (open) 180f else 0f }) },
-        supportingContent = {
-            Column(Modifier.animateContentSize(MaterialTheme.motionScheme.defaultSpatialSpec())) {
-                Text(summary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
-                if (open) for (guest in guests) Text(guest)
-            }
-        },
+        supportingContent = { Text(summary, maxLines = if (open) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis) },
     ) {
         Text(stringResource(R.string.label_guests_count, event.guests.size))
     }
 }
 
+/**
+ * One guest (the owner, 28 Nov 2026): found among the phone's contacts by address – with the contacts permission –, the contact's name and avatar as Dialer and Contacts show them, and a tap opens the contact; else the invitation's name or address beside the avatar Dialer gives an unknown number, and a tap copies the address. A long press copies the address too. Under the name the answer, in the accent when accepted and the error color when declined.
+ */
 @Composable
-private fun guestLine(guest: Guest): String {
+private fun GuestRow(shapes: ListItemShapes, guest: Guest, contact: GuestContact?, snackbars: SnackbarHostState) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val copied = stringResource(R.string.msg_address_copied)
+    val name = contact?.name?.takeIf { it.isNotEmpty() } ?: guest.label
+    val copy: () -> Unit = {
+        if (guest.email.isNotEmpty()) {
+            context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText(null, guest.email))
+            scope.launch {
+                snackbars.currentSnackbarData?.dismiss()
+                snackbars.showSnackbar(copied, duration = SnackbarDuration.Short)
+            }
+        }
+    }
     val state = when {
         guest.organizer -> R.string.label_guest_organizer
         guest.answer == Answer.ACCEPTED -> R.string.label_guest_accepted
@@ -477,7 +496,43 @@ private fun guestLine(guest: Guest): String {
         guest.answer == Answer.DECLINED -> R.string.label_guest_declined
         else -> R.string.label_guest_no_answer
     }
-    return stringResource(R.string.label_guest_state, guest.label, stringResource(state))
+    // The answer in its line's color, without an icon at the end (the owner, 28 Nov 2026): accepted in the accent, declined in the error color
+    val color = when {
+        guest.organizer -> Color.Unspecified
+        guest.answer == Answer.ACCEPTED -> MaterialTheme.colorScheme.primary
+        guest.answer == Answer.DECLINED -> MaterialTheme.colorScheme.error
+        else -> Color.Unspecified
+    }
+    val leading: @Composable () -> Unit = {
+        if (contact != null) Avatar(name, contact.lookupKey, contact.photo, 40.dp, initials = contact.initials, large = contact.largePhoto) else UnknownAvatar(40.dp)
+    }
+    val supporting: @Composable () -> Unit = { Text(stringResource(state), color = color) }
+    val headline: @Composable () -> Unit = { Text(name, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+    if (contact == null && guest.email.isEmpty()) {
+        // A guest the invitation names without an address (a room, say): nothing to open or copy
+        SegmentedListItem(shapes = shapes, colors = settingsRowColors(), leadingContent = leading, supportingContent = supporting, content = headline)
+        return
+    }
+    SegmentedListItem(
+        onClick = {
+            val opened = contact != null && runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, ContactsContract.Contacts.getLookupUri(contact.contactId, contact.lookupKey))) }.isSuccess
+            if (!opened) copy()
+        },
+        onLongClick = copy,
+        shapes = shapes,
+        colors = settingsRowColors(),
+        leadingContent = leading,
+        supportingContent = supporting,
+        content = headline,
+    )
+}
+
+/** A guest not among the contacts, as Dialer shows an unknown number: a person on the highest container. */
+@Composable
+private fun UnknownAvatar(size: Dp) {
+    Box(Modifier.size(size).background(MaterialTheme.colorScheme.surfaceContainerHighest, CircleShape), contentAlignment = Alignment.Center) {
+        Icon(painterResource(R.drawable.ic_person), contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(size / 2))
+    }
 }
 
 /** Availability, visibility and status in one row, only the values that are not the usual ones (SPEC §9.4). */

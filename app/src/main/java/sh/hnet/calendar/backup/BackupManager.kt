@@ -92,6 +92,7 @@ class BackupManager(private val app: CalendarApplication, private val stamps: Sh
                 weekNumbers = s.weekNumbers ?: false,
                 dimPast = s.dimPastEvents ?: true,
                 showDeclined = s.showDeclinedEvents ?: false,
+                avatarColors = s.avatarColors != COLORS_THEME,
             ),
             EventDefaults(
                 calendar = s.defaultCalendar,
@@ -126,6 +127,7 @@ class BackupManager(private val app: CalendarApplication, private val stamps: Sh
                 weekNumbers = view.weekNumbers,
                 dimPastEvents = view.dimPast,
                 showDeclinedEvents = view.showDeclined,
+                avatarColors = if (view.avatarColors) COLORS_MANY else COLORS_THEME,
                 defaultCalendar = events.calendar,
                 defaultLengthMinutes = events.length,
                 remindersTimed = events.remindersTimed,
@@ -149,5 +151,8 @@ class BackupManager(private val app: CalendarApplication, private val stamps: Sh
         const val LAST_BACKUP = "last_backup"
         /** Far above any real backup: a few settings and a line per calendar. */
         const val MAX_BYTES = 1_048_576
+        /** The avatars' colors as Contacts' backup writes them. */
+        const val COLORS_MANY = "many"
+        const val COLORS_THEME = "theme"
     }
 }

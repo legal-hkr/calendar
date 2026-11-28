@@ -5,6 +5,8 @@
     <!-- Events live in the system's calendar provider; the app reads and writes it and never talks to a server. No INTERNET. -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
+    <!-- Guests with their contacts' names and photos (the owner, 28 Nov 2026); the app works without it -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
     <!-- Reminders of events are notifications the app posts itself; asked for in the first-run pages. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- A reminder appears at its exact time, also with the phone asleep. Granted to calendar apps at

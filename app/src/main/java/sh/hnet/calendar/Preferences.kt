@@ -35,6 +35,8 @@ data class ViewSettings(
     val weekNumbers: Boolean = false,
     val dimPast: Boolean = true,
     val showDeclined: Boolean = false,
+    /** Letter avatars of guests in the palette's many colors, else the theme's (as Dialer's and Contacts', with the same default). */
+    val avatarColors: Boolean = true,
 ) {
     companion object {
         const val FIRST_HOUR = 7
@@ -74,6 +76,7 @@ class Preferences(private val context: Context) {
             weekNumbers = it[WEEK_NUMBERS] ?: false,
             dimPast = it[DIM_PAST] ?: true,
             showDeclined = it[SHOW_DECLINED] ?: false,
+            avatarColors = it[AVATAR_COLORS] ?: true,
         )
     }.distinctUntilChanged().onEach { latest = it }
 
@@ -93,6 +96,8 @@ class Preferences(private val context: Context) {
     suspend fun setDimPast(on: Boolean) = context.settings.edit { it[DIM_PAST] = on }
 
     suspend fun setShowDeclined(on: Boolean) = context.settings.edit { it[SHOW_DECLINED] = on }
+
+    suspend fun setAvatarColors(many: Boolean) = context.settings.edit { it[AVATAR_COLORS] = many }
 
     val eventDefaults: Flow<EventDefaults> = context.settings.data.map {
         EventDefaults(
@@ -150,6 +155,7 @@ class Preferences(private val context: Context) {
         it[WEEK_NUMBERS] = view.weekNumbers
         it[DIM_PAST] = view.dimPast
         it[SHOW_DECLINED] = view.showDeclined
+        it[AVATAR_COLORS] = view.avatarColors
         if (events.calendar == null) it.remove(DEFAULT_CALENDAR) else it[DEFAULT_CALENDAR] = events.calendar
         it[DEFAULT_LENGTH] = events.length
         it[REMINDERS_TIMED] = events.remindersTimed.joinToString(",")
@@ -171,6 +177,7 @@ class Preferences(private val context: Context) {
         private val WEEK_NUMBERS = booleanPreferencesKey("week_numbers")
         private val DIM_PAST = booleanPreferencesKey("dim_past")
         private val SHOW_DECLINED = booleanPreferencesKey("show_declined")
+        private val AVATAR_COLORS = booleanPreferencesKey("avatar_colors")
         private val DEFAULT_CALENDAR = stringPreferencesKey("default_calendar")
         private val DEFAULT_LENGTH = intPreferencesKey("default_length")
         private val REMINDERS_TIMED = stringPreferencesKey("reminders_timed")

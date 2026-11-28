@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -51,6 +52,38 @@ fun rememberCalendarAccessAsk(onAnswer: () -> Unit): () -> Unit {
     return {
         CalendarAccess.markRequested(context)
         launcher.launch(arrayOf(Manifest.permission.READ_CALENDAR, Manifest.permission.WRITE_CALENDAR))
+    }
+}
+
+/**
+ * The contacts permission (the owner, 28 Nov 2026): asked on its own first-run page – once, also of who started before it existed – and from Settings › Events. The app works without it; with it guests show with their contacts' names and photos.
+ */
+object ContactsAccess {
+    private const val PAGE_SEEN = "contacts_page_seen"
+    private const val REQUESTED = "contacts_requested"
+
+    fun granted(context: Context): Boolean = context.checkSelfPermission(Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED
+
+    /** Whether the first-run page about contacts was answered. */
+    fun pageSeen(context: Context): Boolean = context.firstRun().getBoolean(PAGE_SEEN, false)
+
+    fun markPageSeen(context: Context) = context.firstRun().edit { putBoolean(PAGE_SEEN, true) }
+
+    /** As [CalendarAccess.mayAsk]: whether the system would still show its dialog. */
+    fun mayAsk(context: Context, activity: Activity?): Boolean =
+        !context.firstRun().getBoolean(REQUESTED, false) || activity?.shouldShowRequestPermissionRationale(Manifest.permission.READ_CONTACTS) == true
+
+    internal fun markRequested(context: Context) = context.firstRun().edit { putBoolean(REQUESTED, true) }
+}
+
+/** Asks for the contacts permission with the system's dialog. [onAnswer] runs after the user answered, whatever the answer. */
+@Composable
+fun rememberContactsAsk(onAnswer: () -> Unit): () -> Unit {
+    val context = LocalContext.current
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { onAnswer() }
+    return {
+        ContactsAccess.markRequested(context)
+        launcher.launch(Manifest.permission.READ_CONTACTS)
     }
 }
 

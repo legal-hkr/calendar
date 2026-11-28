@@ -41,6 +41,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -55,6 +56,7 @@ import sh.hnet.calendar.ui.calendar.SearchScreen
 import sh.hnet.calendar.ui.calendars.CalendarsScreen
 import sh.hnet.calendar.ui.calendars.LocalCalendarScreen
 import sh.hnet.calendar.ui.components.CalendarAccess
+import sh.hnet.calendar.ui.components.ContactsAccess
 import sh.hnet.calendar.ui.components.ErrorDetails
 import sh.hnet.calendar.ui.components.ErrorDetailsDialog
 import sh.hnet.calendar.ui.event.EditorPartScreen
@@ -73,12 +75,14 @@ import sh.hnet.calendar.data.EventDelete
 import sh.hnet.calendar.reminders.ReminderNotifications
 import sh.hnet.calendar.ui.components.NotificationAccess
 import sh.hnet.calendar.ui.components.FORM_PAGE_SNACKBAR_LIFT
+import sh.hnet.calendar.ui.components.LocalAvatarColors
 import sh.hnet.calendar.ui.components.LocalFormPages
 import sh.hnet.calendar.ui.components.LocalSnackbarLift
 import sh.hnet.calendar.ui.settings.EventsSettingsScreen
 import sh.hnet.calendar.ui.settings.RemindersSettingsScreen
 import sh.hnet.calendar.ui.settings.ViewSettingsScreen
 import sh.hnet.calendar.ui.welcome.AccessScreen
+import sh.hnet.calendar.ui.welcome.ContactsScreen
 import sh.hnet.calendar.ui.welcome.FoundScreen
 import sh.hnet.calendar.ui.welcome.RemindersScreen
 
@@ -113,7 +117,9 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
     // The last first-run page, "Calendars found" (SPEC §15.1): only in the run that began with the access page
     var showFound by rememberSaveable { mutableStateOf(!CalendarAccess.welcomeSeen(appContext) && !app.calendars.hasAccess()) }
     var askReminders by rememberSaveable { mutableStateOf(!NotificationAccess.pageSeen(appContext) && !ReminderNotifications.manager(appContext).areNotificationsEnabled()) }
-    val inWizard = welcome || askReminders || showFound
+    // The contacts page (the owner, 28 Nov 2026): once, also for who started before it existed, unless the access is there already
+    var askContacts by rememberSaveable { mutableStateOf(!ContactsAccess.pageSeen(appContext) && !ContactsAccess.granted(appContext)) }
+    val inWizard = welcome || askReminders || askContacts || showFound
 
     // After an update, once: "Updated to x.y.z" with What's new (as ComfyChair, Music, Clock and News). Only on the
     // main screen, after the first-run pages (the owner, 28 Nov 2026): over them it hid their button, and its action
@@ -165,7 +171,9 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
     val open: (Screen) -> Unit = { stack.add(it) }
 
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-        CompositionLocalProvider(LocalFormPages provides formPages, LocalSnackbarLift provides snackbarLift) {
+        // Guests' letter avatars in many colors or the theme's (Settings › View), as Dialer's and Contacts'
+        val avatarColors = remember { app.preferences.viewSettings }.collectAsStateWithLifecycle(null).value?.avatarColors ?: true
+        CompositionLocalProvider(LocalFormPages provides formPages, LocalSnackbarLift provides snackbarLift, LocalAvatarColors provides avatarColors) {
         Box(Modifier.fillMaxSize()) {
             NavDisplay(
                 backStack = stack,
@@ -278,6 +286,11 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
                 RemindersScreen(onAnswer = {
                     NotificationAccess.markPageSeen(appContext)
                     askReminders = false
+                })
+            } else if (askContacts) {
+                ContactsScreen(onAnswer = {
+                    ContactsAccess.markPageSeen(appContext)
+                    askContacts = false
                 })
             } else if (showFound) {
                 // Without access there is nothing to list: the main screen says so

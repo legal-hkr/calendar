@@ -556,4 +556,17 @@
     <string name="content_description_open_link">Otwórz link</string>
     <string name="hint_add_link">Dodaj link</string>
     <string name="error_link_invalid">To nie jest adres strony.</string>
+
+    <!-- Guests from contacts -->
+    <string name="title_wizard_contacts">Kontakty</string>
+    <string name="msg_wizard_contacts_1">Z dostępem do kontaktów goście wydarzeń są pokazywani z nazwami i zdjęciami zapisanymi w kontaktach. Kontakty pozostają w telefonie.</string>
+    <string name="msg_wizard_contacts_2">Bez dostępu goście są pokazywani pod nazwami z zaproszenia.</string>
+    <string name="button_allow_contacts">Zezwól na dostęp do kontaktów</string>
+    <string name="label_contacts_access">Goście z kontaktów</string>
+    <string name="desc_contacts_on">Włączone. Nazwy i zdjęcia pochodzą z kontaktów.</string>
+    <string name="desc_contacts_off">Wyłączone. Goście są pokazywani pod nazwami z zaproszenia.</string>
+    <string name="label_avatar_colors">Kolory awatarów</string>
+    <string name="label_avatar_colors_many">Różnokolorowe</string>
+    <string name="label_avatar_colors_theme">Tylko kolory motywu</string>
+    <string name="msg_address_copied">Skopiowano adres</string>
 </resources>

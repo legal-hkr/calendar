@@ -3,6 +3,26 @@
 package sh.hnet.calendar.ui.settings
 
 import android.text.format.DateFormat
+import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.ToggleButtonDefaults
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import sh.hnet.calendar.ui.components.CalendarAccess
+import sh.hnet.calendar.ui.components.ContactsAccess
+import sh.hnet.calendar.ui.components.rememberContactsAsk
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -113,6 +133,12 @@ fun ViewSettingsScreen(onBack: () -> Unit) {
             row { shapes -> SettingsSwitchRow(shapes, R.drawable.ic_numbers, stringResource(R.string.label_week_numbers), settings.weekNumbers, { on -> scope.launch { preferences.setWeekNumbers(on) } }) }
             row { shapes -> SettingsSwitchRow(shapes, R.drawable.ic_opacity, stringResource(R.string.label_dim_past), settings.dimPast, { on -> scope.launch { preferences.setDimPast(on) } }) }
             row { shapes -> SettingsSwitchRow(shapes, R.drawable.ic_event_busy, stringResource(R.string.label_show_declined), settings.showDeclined, { on -> scope.launch { preferences.setShowDeclined(on) } }) }
+            // Guests' letter avatars, as Dialer's Settings › Appearance and Contacts' Settings › List – the same default (many colors)
+            row { shapes ->
+                ChoiceRow(shapes, stringResource(R.string.label_avatar_colors), stringResource(R.string.label_avatar_colors_many), stringResource(R.string.label_avatar_colors_theme), second = !settings.avatarColors) {
+                    scope.launch { preferences.setAvatarColors(!it) }
+                }
+            }
         }
     }
 
@@ -170,6 +196,9 @@ fun EventsSettingsScreen(onBack: () -> Unit) {
 
     SettingsPage(title = stringResource(R.string.label_settings_events), onBack = onBack) {
         SettingsGroup {
+            row { shapes -> ContactsRow(shapes) }
+        }
+        SettingsGroup {
             row { shapes ->
                 SettingsNavigationRow(shapes, R.drawable.ic_calendar_month, stringResource(R.string.label_default_calendar), chosen?.name ?: stringResource(R.string.label_calendar_last_used), onClick = { choosing = 1 })
             }
@@ -222,3 +251,61 @@ fun EventsSettingsScreen(onBack: () -> Unit) {
         }
     }
 }
+
+/** Two choices as Dialer's (Settings › Appearance): connected toggle buttons under the row's title, the unchecked one a container level above the row (decisions-m3 item 4). */
+@Composable
+private fun ChoiceRow(shapes: ListItemShapes, title: String, first: String, secondLabel: String, second: Boolean, onChoose: (Boolean) -> Unit) {
+    SegmentedListItem(shapes = shapes, colors = settingsRowColors()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 4.dp)) {
+            Text(title)
+            Row(Modifier.fillMaxWidth().selectableGroup(), horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
+                listOf(first to false, secondLabel to true).forEachIndexed { index, (label, value) ->
+                    ToggleButton(
+                        checked = second == value,
+                        onCheckedChange = { if (it) onChoose(value) },
+                        shapes = if (index == 0) ButtonGroupDefaults.connectedLeadingButtonShapes() else ButtonGroupDefaults.connectedTrailingButtonShapes(),
+                        // One container level above the row (the owner, 27 Nov 2026; decisions-m3 item 4): M3's unchecked surfaceContainer is the row's own color, so the choice not taken vanished into it
+                        colors = ToggleButtonDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
+                        modifier = Modifier.weight(1f).semantics { role = Role.RadioButton },
+                    ) {
+                        Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Access to the contacts (the owner, 28 Nov 2026): with it guests show with their contacts' names and photos. Without it a tap asks – or, once the system answers for the user, opens the app's page in the system settings, as does a tap when access is there (to take it back).
+ */
+@Composable
+private fun ContactsRow(shapes: ListItemShapes) {
+    val context = LocalContext.current
+    val activity = LocalActivity.current
+    var granted by remember { mutableStateOf(ContactsAccess.granted(context)) }
+    // Whether the system would still ask is nothing Compose sees: read again after every answer and return, the row's icon follows it
+    var answers by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) {
+        granted = ContactsAccess.granted(context)
+        answers++
+        onPauseOrDispose {}
+    }
+    val ask = rememberContactsAsk {
+        granted = ContactsAccess.granted(context)
+        answers++
+    }
+    val settings = remember(granted, answers) { granted || !ContactsAccess.mayAsk(context, activity) }
+    SegmentedListItem(
+        // Asked at the tap too: after a second refusal the system answers by itself, and only its settings page helps
+        onClick = { if (granted || !ContactsAccess.mayAsk(context, activity)) CalendarAccess.openAppSettings(context) else ask() },
+        shapes = shapes,
+        colors = settingsRowColors(),
+        leadingContent = { RowIcon(R.drawable.ic_contacts) },
+        trailingContent = if (settings) ({ Icon(painterResource(R.drawable.ic_open_in_new), contentDescription = null) }) else null,
+        supportingContent = { Text(stringResource(if (granted) R.string.desc_contacts_on else R.string.desc_contacts_off)) },
+    ) {
+        Text(stringResource(R.string.label_contacts_access))
+    }
+}
+

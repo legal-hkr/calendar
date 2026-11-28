@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
 import sh.hnet.calendar.CalendarApplication
 import sh.hnet.calendar.model.Answer
+import sh.hnet.calendar.data.GuestContact
 import sh.hnet.calendar.model.CalendarChoices
 import sh.hnet.calendar.model.CalendarInfo
 import sh.hnet.calendar.model.EventDetails
@@ -20,8 +21,11 @@ sealed interface EventState {
     /** The event is no more (deleted here or by a sync), or access was taken away: the page closes. */
     data object Gone : EventState
 
-    /** @param calendar The event's calendar with the user's color; null if it vanished from the list */
-    data class Ready(val event: EventDetails, val calendar: CalendarInfo?) : EventState
+    /**
+     * @param calendar The event's calendar with the user's color; null if it vanished from the list
+     * @param contacts The guests found among the phone's contacts, by their address in lower case; empty without the contacts permission
+     */
+    data class Ready(val event: EventDetails, val calendar: CalendarInfo?, val contacts: Map<String, GuestContact> = emptyMap()) : EventState
 }
 
 /** The event page's data (SPEC §9): one occurrence, read again whenever the provider or the calendars' colors change. */
@@ -78,7 +82,7 @@ class EventViewModel(application: Application) : AndroidViewModel(application) {
                     _state.value = if (event == null) {
                         EventState.Gone
                     } else {
-                        EventState.Ready(event, CalendarChoices.apply(source.calendars(), chosen).firstOrNull { it.id == event.calendarId })
+                        EventState.Ready(event, CalendarChoices.apply(source.calendars(), chosen).firstOrNull { it.id == event.calendarId }, app.guestContacts.find(event.guests.map { it.email }))
                     }
                 }
             } catch (_: SecurityException) {

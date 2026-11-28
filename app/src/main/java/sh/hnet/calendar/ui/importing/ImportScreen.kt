@@ -290,7 +290,8 @@ fun ImportScreen(
                             onClick = { choosing = 1 },
                             shapes = groupShapes(0, rows),
                             colors = settingsRowColors(),
-                            leadingContent = { Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { if (calendar != null) Box(Modifier.size(16.dp).background(calendar.color.fill(), CircleShape)) } },
+                            // A 40 dp circle in the calendar's color, as the editor's calendar row and the other rows' round icons
+                            leadingContent = { Box(Modifier.size(40.dp)) { if (calendar != null) Box(Modifier.matchParentSize().background(calendar.color.fill(), CircleShape)) } },
                             trailingContent = { Icon(painterResource(R.drawable.ic_arrow_drop_down), contentDescription = null) },
                             supportingContent = { Text(calendar?.let { account(it) }.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                         ) {

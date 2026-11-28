@@ -301,15 +301,17 @@ fun MonthView(
                                     DayTargets(weekFirst, formats, if (eventList) onFocus else onOpenDay)
                                 }
                                 if (gutter > 0.dp) {
-                                    // The number of the week by its Thursday, as the ISO count has it for weeks from Monday
-                                    Text(
-                                        JulianDay.toDate(weekFirst).get(weekFields.weekOfWeekBasedYear()).toString(),
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        textAlign = TextAlign.Center,
-                                        maxLines = 1,
-                                        modifier = Modifier.width(gutter).padding(top = 9.dp),
-                                    )
+                                    // In the middle of its row (the owner, 28 Nov 2026): smaller than the days' numbers, it looked misplaced beside them at the top
+                                    Box(Modifier.width(gutter).fillMaxHeight(), contentAlignment = Alignment.Center) {
+                                        // The number of the week by its Thursday, as the ISO count has it for weeks from Monday
+                                        Text(
+                                            JulianDay.toDate(weekFirst).get(weekFields.weekOfWeekBasedYear()).toString(),
+                                            style = MaterialTheme.typography.labelSmall,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            textAlign = TextAlign.Center,
+                                            maxLines = 1,
+                                        )
+                                    }
                                 }
                             }
                         }

@@ -501,7 +501,8 @@ private fun CalendarRow(shapes: ListItemShapes, ready: EditorState.Ready, onChoo
             onClick = { menu = true },
             shapes = shapes,
             colors = settingsRowColors(),
-            leadingContent = { Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { if (current != null) Box(Modifier.size(16.dp).background(current.color.fill(), CircleShape)) } },
+            // The calendar's color as a 40 dp circle, where the other rows have their round icons (the owner, 28 Nov 2026: the 16 dp dot was much smaller than them)
+            leadingContent = { Box(Modifier.size(40.dp)) { if (current != null) Box(Modifier.matchParentSize().background(current.color.fill(), CircleShape)) } },
             trailingContent = { Icon(painterResource(R.drawable.ic_arrow_drop_down), contentDescription = null) },
             // A hidden calendar can be chosen, but the event then shows in no view: the row says so
             supportingContent = { Text(if (current?.shown == false) stringResource(R.string.label_calendar_hidden) else account(current), maxLines = 1, overflow = TextOverflow.Ellipsis) },

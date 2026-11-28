@@ -7,8 +7,9 @@ Views:
 - Months scroll as one strip of weeks; a tap on the title goes to any date
 
 Events:
-- An event page with location, guests, reminders and description, and your answer to an invitation
-- An editor where a new event needs only a title: date and time pickers, Today, Tomorrow and In a week, time zone, availability and visibility
+- An event page with location, link, guests, reminders and description, and your answer to an invitation
+- Guests with the names and photos saved in your contacts (with access to contacts)
+- An editor where a new event needs only a title: date and time pickers, Today, Tomorrow and In a week, link, time zone, availability and visibility
 - Repeating events: daily, weekly on chosen days, monthly on a day or on “the third Wednesday”, yearly, ending on a date or after a number of occurrences
 - Changing or deleting a repeating event asks once: only this event, this and following events, or all events
 - Deleting with Undo; duplicating; sharing as an ICS file or as text

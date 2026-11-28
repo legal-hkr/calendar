@@ -1,0 +1,12 @@
+v0.3.0
+
+Nowości:
+- Link wydarzenia: adres strony synchronizowany przez DAVx⁵ jako URL wydarzenia
+- Goście z nazwami i zdjęciami zapisanymi w kontaktach (opcjonalny dostęp do kontaktów)
+
+Zmiany:
+- Odświeżony wygląd: okrągłe ikony, pełne i obramowane przyciski w oknach dialogowych, strony edytora wsuwane z boku z zachowaniem pozycji przewinięcia
+
+Poprawki:
+- Przeniesienie lub podział wydarzenia zachowuje jego kategorie i załączniki z serwera
+- Widżety nie są już puste po nieudanym odczycie danych

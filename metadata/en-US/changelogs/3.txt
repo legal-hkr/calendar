@@ -1,0 +1,12 @@
+v0.3.0
+
+New:
+- Event links: a web address for an event, synced by DAVx⁵ as the event’s URL
+- Guests with the names and photos saved in your contacts (optional access to contacts)
+
+Changes:
+- A refreshed look: round icons, filled and outlined dialog buttons, editor pages that slide in and keep your place
+
+Fixes:
+- Moving or splitting an event keeps its categories and attachments from the server
+- Widgets no longer go blank after a failed read

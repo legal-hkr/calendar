@@ -7,8 +7,9 @@ Widoki:
 - Miesiące przewijają się jako jedna wstęga tygodni; dotknięcie tytułu przenosi do dowolnej daty
 
 Wydarzenia:
-- Strona wydarzenia z miejscem, gośćmi, przypomnieniami i opisem oraz odpowiedzią na zaproszenie
-- Edytor, w którym nowe wydarzenie wymaga tylko tytułu: wybór daty i godziny, skróty Dzisiaj, Jutro i Za tydzień, strefa czasowa, dostępność i widoczność
+- Strona wydarzenia z miejscem, linkiem, gośćmi, przypomnieniami i opisem oraz odpowiedzią na zaproszenie
+- Goście z nazwami i zdjęciami zapisanymi w kontaktach (po udzieleniu dostępu do kontaktów)
+- Edytor, w którym nowe wydarzenie wymaga tylko tytułu: wybór daty i godziny, skróty Dzisiaj, Jutro i Za tydzień, link, strefa czasowa, dostępność i widoczność
 - Powtarzanie: codziennie, co tydzień w wybrane dni, co miesiąc wybranego dnia albo „w trzecią środę”, co roku, z zakończeniem w wybranym dniu albo po określonej liczbie wystąpień
 - Zmiana i usuwanie serii z jednym pytaniem: tylko to wydarzenie, to i następne albo wszystkie
 - Usuwanie z możliwością cofnięcia, duplikowanie, udostępnianie jako plik ICS albo tekst
@@ -23,12 +24,12 @@ Kalendarze:
 - Kalendarze istniejące tylko w telefonie: tworzenie, zmiana nazwy, eksport do pliku ICS, usuwanie
 - Import plików ICS otwartych z innej aplikacji, udostępnionych albo wybranych: jedno wydarzenie lub wiele, a wydarzenia zapisane wcześniej są aktualizowane, a nie dublowane
 
-Widgets:
-- Agenda: the coming days with their events, as many as fit in the widget
-- Next event: the next event with its time and location
-- Month: the current month with a dot for each event, up to three a day
-- Upcoming events: the next event and the one after it, one row high
-- Upcoming events and Agenda are also available without a background, in white text directly on the wallpaper
+Widżety:
+- Harmonogram: najbliższe dni z wydarzeniami, tyle, ile zmieści się w widżecie
+- Następne wydarzenie: najbliższe wydarzenie z godziną i miejscem
+- Miesiąc: bieżący miesiąc z kropką przy każdym wydarzeniu, do trzech na dzień
+- Najbliższe wydarzenia: następne wydarzenie i kolejne po nim, w jednym rzędzie
+- Najbliższe wydarzenia i Harmonogram także bez tła, białym tekstem wprost na tapecie
 
 A także:
 - Wyszukiwanie w tytułach, miejscach i opisach, wśród nadchodzących albo minionych

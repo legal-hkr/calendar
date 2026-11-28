@@ -10,7 +10,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.TimePickerDialogDefaults
@@ -58,6 +57,8 @@ import sh.hnet.calendar.ui.components.TooltipIconButton
 import sh.hnet.calendar.ui.components.settingsRowColors
 import sh.hnet.calendar.ui.event.ReminderDialog
 import sh.hnet.calendar.ui.event.rememberEventWords
+import sh.hnet.calendar.ui.components.DialogConfirmButton
+import sh.hnet.calendar.ui.components.DialogDismissButton
 
 @Composable
 private fun viewName(view: CalendarView?): String = stringResource(
@@ -131,8 +132,8 @@ fun ViewSettingsScreen(onBack: () -> Unit) {
             val picker = rememberTimePickerState(initialHour = settings.firstHour, initialMinute = 0, is24Hour = DateFormat.is24HourFormat(context))
             TimePickerDialog(
                 onDismissRequest = { choosing = 0 },
-                confirmButton = { TextButton(onClick = { choosing = 0; scope.launch { preferences.setFirstHour(picker.hour) } }) { Text(stringResource(R.string.button_save)) } },
-                dismissButton = { TextButton(onClick = { choosing = 0 }) { Text(stringResource(R.string.button_cancel)) } },
+                confirmButton = { DialogConfirmButton(onClick = { choosing = 0; scope.launch { preferences.setFirstHour(picker.hour) } }) { Text(stringResource(R.string.button_save)) } },
+                dismissButton = { DialogDismissButton(onClick = { choosing = 0 }) { Text(stringResource(R.string.button_cancel)) } },
                 title = { TimePickerDialogDefaults.Title(displayMode = TimePickerDisplayMode.Picker) },
             ) {
                 TimePicker(picker)

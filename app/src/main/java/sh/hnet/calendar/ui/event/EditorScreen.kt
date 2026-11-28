@@ -42,6 +42,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItemShapes
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.OutlinedTextField
@@ -50,7 +51,6 @@ import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
@@ -110,6 +110,8 @@ import sh.hnet.calendar.ui.components.groupShapes
 import sh.hnet.calendar.ui.components.reportFailure
 import sh.hnet.calendar.ui.components.settingsRowColors
 import sh.hnet.calendar.ui.theme.fill
+import sh.hnet.calendar.ui.components.DialogConfirmButton
+import sh.hnet.calendar.ui.components.DialogDismissButton
 
 /** What the form shows in place of itself: the description's own page, or the list of time zones. */
 private enum class Part { FORM, DESCRIPTION, ZONE, REPEAT }
@@ -165,8 +167,8 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
         AlertDialog(
             onDismissRequest = { discarding = false },
             title = { Text(stringResource(R.string.title_discard_changes)) },
-            confirmButton = { TextButton(onClick = { discarding = false; onClose() }) { Text(stringResource(R.string.button_discard)) } },
-            dismissButton = { TextButton(onClick = { discarding = false }) { Text(stringResource(R.string.button_keep_editing)) } },
+            confirmButton = { DialogConfirmButton(onClick = { discarding = false; onClose() }) { Text(stringResource(R.string.button_discard)) } },
+            dismissButton = { DialogDismissButton(onClick = { discarding = false }) { Text(stringResource(R.string.button_keep_editing)) } },
         )
     }
     when (asking) {
@@ -175,14 +177,14 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
             onDismissRequest = { asking = null },
             title = { Text(stringResource(R.string.title_event_changed)) },
             text = { Text(stringResource(R.string.msg_event_changed)) },
-            confirmButton = { TextButton(onClick = { asking = null; save(force = true) }) { Text(stringResource(R.string.button_save_my_version)) } },
-            dismissButton = { TextButton(onClick = { asking = null; onClose() }) { Text(stringResource(R.string.button_discard_my_changes)) } },
+            confirmButton = { DialogConfirmButton(onClick = { asking = null; save(force = true) }) { Text(stringResource(R.string.button_save_my_version)) } },
+            dismissButton = { DialogDismissButton(onClick = { asking = null; onClose() }) { Text(stringResource(R.string.button_discard_my_changes)) } },
         )
         SaveResult.Vanished -> AlertDialog(
             onDismissRequest = { asking = null },
             title = { Text(stringResource(R.string.title_event_vanished)) },
-            confirmButton = { TextButton(onClick = { asking = null; save(asNew = true) }) { Text(stringResource(R.string.button_save_as_new)) } },
-            dismissButton = { TextButton(onClick = { asking = null; onSaved(true) }) { Text(stringResource(R.string.button_discard)) } },
+            confirmButton = { DialogConfirmButton(onClick = { asking = null; save(asNew = true) }) { Text(stringResource(R.string.button_save_as_new)) } },
+            dismissButton = { DialogDismissButton(onClick = { asking = null; onSaved(true) }) { Text(stringResource(R.string.button_discard)) } },
         )
         else -> Unit
     }
@@ -400,12 +402,12 @@ private fun TimeRow(shapes: ListItemShapes, label: String, date: LocalDate, time
         DatePickerDialog(
             onDismissRequest = { pickingDate = false },
             confirmButton = {
-                TextButton(enabled = picker.selectedDateMillis != null, onClick = {
+                DialogConfirmButton(enabled = picker.selectedDateMillis != null, onClick = {
                     pickingDate = false
                     picker.selectedDateMillis?.let { onDate(LocalDate.ofEpochDay(Math.floorDiv(it, DAY_MILLIS))) }
                 }) { Text(stringResource(R.string.button_save)) }
             },
-            dismissButton = { TextButton(onClick = { pickingDate = false }) { Text(stringResource(R.string.button_cancel)) } },
+            dismissButton = { DialogDismissButton(onClick = { pickingDate = false }) { Text(stringResource(R.string.button_cancel)) } },
         ) {
             DatePicker(picker)
         }
@@ -416,8 +418,8 @@ private fun TimeRow(shapes: ListItemShapes, label: String, date: LocalDate, time
         val mode = if (input) TimePickerDisplayMode.Input else TimePickerDisplayMode.Picker
         TimePickerDialog(
             onDismissRequest = { pickingTime = false },
-            confirmButton = { TextButton(onClick = { pickingTime = false; onTime(LocalTime.of(picker.hour, picker.minute)) }) { Text(stringResource(R.string.button_save)) } },
-            dismissButton = { TextButton(onClick = { pickingTime = false }) { Text(stringResource(R.string.button_cancel)) } },
+            confirmButton = { DialogConfirmButton(onClick = { pickingTime = false; onTime(LocalTime.of(picker.hour, picker.minute)) }) { Text(stringResource(R.string.button_save)) } },
+            dismissButton = { DialogDismissButton(onClick = { pickingTime = false }) { Text(stringResource(R.string.button_cancel)) } },
             title = { TimePickerDialogDefaults.Title(displayMode = mode) },
             modeToggleButton = { TimePickerDialogDefaults.DisplayModeToggle(onDisplayModeChange = { input = !input }, displayMode = mode) },
         ) {
@@ -538,8 +540,9 @@ private fun ZonePage(current: String, onChoose: (String) -> Unit, onClose: () ->
                 SegmentedListItem(
                     selected = id == current,
                     onClick = { onChoose(id) },
-                    shapes = groupShapes(index, found.size),
-                    colors = settingsRowColors(),
+                    // The current zone shows only by its row's color, so it keeps M3's selected look: the rows with a radio, a checkbox or a switch drop it (the owner's decision for the family, 27 Nov 2026), this one has nothing else
+                    shapes = if (found.size > 1) ListItemDefaults.segmentedShapes(index, found.size) else groupShapes(0, 1),
+                    colors = ListItemDefaults.segmentedColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
                 ) {
                     Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }

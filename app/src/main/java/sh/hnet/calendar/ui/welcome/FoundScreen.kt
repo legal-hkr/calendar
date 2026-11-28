@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
@@ -85,7 +85,8 @@ fun FoundScreen(snackbars: SnackbarHostState, messageScope: CoroutineScope, onDo
                         SegmentedListItem(
                             shapes = groupShapes(index, group.calendars.size),
                             colors = settingsRowColors(),
-                            leadingContent = { Box(Modifier.size(40.dp).background(calendar.color.fill(), RoundedCornerShape(12.dp))) },
+                            // Round as the rows' leading icons, M3's "leading avatar" (the owner's decision for the family, 27 Nov 2026)
+                            leadingContent = { Box(Modifier.size(40.dp).background(calendar.color.fill(), CircleShape)) },
                             supportingContent = if (calendar.writable) null else ({ Text(stringResource(R.string.label_read_only)) }),
                         ) {
                             Text(calendar.name)

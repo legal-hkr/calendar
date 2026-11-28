@@ -33,7 +33,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDatePickerState
 import sh.hnet.calendar.ui.calendars.CalendarsViewModel
@@ -80,6 +79,8 @@ import sh.hnet.calendar.ui.components.EmptyState
 import sh.hnet.calendar.ui.components.MenuItem
 import sh.hnet.calendar.ui.components.TooltipIconButton
 import sh.hnet.calendar.ui.components.rememberCalendarAccessAsk
+import sh.hnet.calendar.ui.components.DialogConfirmButton
+import sh.hnet.calendar.ui.components.DialogDismissButton
 
 /**
  * The app's root screen (SPEC §3, §18): the views of time under one top bar. Without access or
@@ -291,7 +292,7 @@ private fun CalendarViews(state: CalendarState.Ready, settings: ViewSettings, on
         DatePickerDialog(
             onDismissRequest = { picking = false },
             confirmButton = {
-                TextButton(
+                DialogConfirmButton(
                     enabled = picker.selectedDateMillis != null,
                     onClick = {
                         picking = false
@@ -299,7 +300,7 @@ private fun CalendarViews(state: CalendarState.Ready, settings: ViewSettings, on
                     },
                 ) { Text(stringResource(R.string.button_go)) }
             },
-            dismissButton = { TextButton(onClick = { picking = false }) { Text(stringResource(R.string.button_cancel)) } },
+            dismissButton = { DialogDismissButton(onClick = { picking = false }) { Text(stringResource(R.string.button_cancel)) } },
         ) {
             DatePicker(picker, title = { Text(stringResource(R.string.title_go_to_date), modifier = Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp)) })
         }

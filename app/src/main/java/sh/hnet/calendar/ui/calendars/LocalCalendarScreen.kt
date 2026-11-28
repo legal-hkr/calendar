@@ -30,7 +30,6 @@ import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,6 +80,8 @@ import sh.hnet.calendar.ui.components.boldNamesResource
 import sh.hnet.calendar.ui.components.reportFailure
 import sh.hnet.calendar.ui.components.settingsRowColors
 import sh.hnet.calendar.ui.theme.fill
+import sh.hnet.calendar.ui.components.DialogConfirmButton
+import sh.hnet.calendar.ui.components.DialogDismissButton
 
 /** A local calendar's name, as it is checked before it is taken: not empty, and not another local calendar's (SPEC §12.5). */
 @Composable
@@ -137,8 +138,8 @@ fun CreateCalendarDialog(taken: Set<String>, onCreate: (name: String, color: Cal
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
-        confirmButton = { TextButton(onClick = { if (error == null) onCreate(name.trim(), color) else tried = true }) { Text(stringResource(R.string.button_create)) } },
+        dismissButton = { DialogDismissButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
+        confirmButton = { DialogConfirmButton(onClick = { if (error == null) onCreate(name.trim(), color) else tried = true }) { Text(stringResource(R.string.button_create)) } },
     )
 }
 
@@ -165,8 +166,8 @@ private fun RenameDialog(current: String, taken: Set<String>, onRename: (String)
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
-        confirmButton = { TextButton(onClick = { if (error == null) onRename(name.trim()) else tried = true }) { Text(stringResource(R.string.button_save)) } },
+        dismissButton = { DialogDismissButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
+        confirmButton = { DialogConfirmButton(onClick = { if (error == null) onRename(name.trim()) else tried = true }) { Text(stringResource(R.string.button_save)) } },
     )
 }
 

@@ -6,7 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.SegmentedListItem
@@ -39,7 +39,7 @@ import sh.hnet.calendar.ui.theme.fill
 
 /**
  * Calendars (SPEC §12.1, board 10): every calendar on the phone, grouped by account with the
- * local ones last, each with its color – a tap on the square opens the color sheet – and a switch
+ * local ones last, each with its color – a tap on the circle opens the color sheet – and a switch
  * for showing it in the app. Both are the app's own choices; nothing is written to the provider.
  * A local calendar's row opens its page (§12.3); "Create calendar" is the last row of the local
  * group, which is there for it also when the phone has no local calendar yet.
@@ -76,7 +76,7 @@ fun CalendarsScreen(onBack: () -> Unit, onOpenLocal: (Long) -> Unit, viewModel: 
                     if (group.local) {
                         row { shapes ->
                             SegmentedListItem(onClick = { creating = true }, shapes = shapes, colors = settingsRowColors(), leadingContent = {
-                                // In the same 48 dp box as the color squares of the rows above, so the icon and the text line up with theirs
+                                // In the same 48 dp box as the color circles of the rows above, so the icon and the text line up with theirs
                                 Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { RowIcon(R.drawable.ic_add) }
                             }) {
                                 Text(stringResource(R.string.button_create_calendar))
@@ -98,7 +98,7 @@ fun CalendarsScreen(onBack: () -> Unit, onOpenLocal: (Long) -> Unit, viewModel: 
 }
 
 /**
- * A calendar's row: the whole row switches it on and off, the color square is a button of its own.
+ * A calendar's row: the whole row switches it on and off, the color circle is a button of its own.
  * A local calendar's row opens its page instead ([onOpen]), and the switch alone switches.
  */
 @Composable
@@ -110,12 +110,12 @@ private fun CalendarRow(shapes: ListItemShapes, calendar: CalendarInfo, onShown:
         else -> null
     }
     val leading: @Composable () -> Unit = {
-        // A 48 dp target around the 40 dp square, which stands where a settings row has its icon box
+        // A 48 dp target around the 40 dp circle, which stands where a settings row has its icon; round as the rows' leading icons, M3's "leading avatar" (the owner's decision for the family, 27 Nov 2026)
         Box(
-            Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).clickable(role = Role.Button, onClick = onColor).semantics { contentDescription = colorLabel },
+            Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onColor).semantics { contentDescription = colorLabel },
             contentAlignment = Alignment.Center,
         ) {
-            Box(Modifier.size(40.dp).background(calendar.color.fill(), RoundedCornerShape(12.dp)))
+            Box(Modifier.size(40.dp).background(calendar.color.fill(), CircleShape))
         }
     }
     val supportingContent: (@Composable () -> Unit)? = supporting?.let { { Text(it) } }

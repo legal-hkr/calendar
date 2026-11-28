@@ -46,7 +46,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.ToggleButtonShapes
@@ -85,6 +84,8 @@ import sh.hnet.calendar.ui.components.SettingsRadioRow
 import sh.hnet.calendar.ui.components.TooltipIconButton
 import sh.hnet.calendar.ui.components.groupShapes
 import sh.hnet.calendar.ui.components.settingsRowColors
+import sh.hnet.calendar.ui.components.DialogConfirmButton
+import sh.hnet.calendar.ui.components.DialogDismissButton
 
 private const val DAY_MILLIS = 86_400_000L
 
@@ -118,7 +119,8 @@ fun RepetitionDialog(current: Repetition, start: LocalDate, words: EventWords, o
                 ChoiceRow(stringResource(R.string.label_repeat_custom), false, onCustom)
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
+        // A choice acts at once; Cancel, the only button, dismisses and so is outlined
+        confirmButton = { DialogDismissButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
     )
 }
 
@@ -283,12 +285,12 @@ fun RepeatPage(initial: Rule?, start: LocalDate, words: EventWords, onDone: (Rul
         DatePickerDialog(
             onDismissRequest = { pickingDate = false },
             confirmButton = {
-                TextButton(enabled = picker.selectedDateMillis != null, onClick = {
+                DialogConfirmButton(enabled = picker.selectedDateMillis != null, onClick = {
                     pickingDate = false
                     picker.selectedDateMillis?.let { until = Math.floorDiv(it, DAY_MILLIS) }
                 }) { Text(stringResource(R.string.button_save)) }
             },
-            dismissButton = { TextButton(onClick = { pickingDate = false }) { Text(stringResource(R.string.button_cancel)) } },
+            dismissButton = { DialogDismissButton(onClick = { pickingDate = false }) { Text(stringResource(R.string.button_cancel)) } },
         ) {
             DatePicker(picker)
         }
@@ -310,8 +312,8 @@ fun RepeatPage(initial: Rule?, start: LocalDate, words: EventWords, onDone: (Rul
                     modifier = Modifier.fillMaxWidth(),
                 )
             },
-            confirmButton = { TextButton(enabled = value != null, onClick = { pickingCount = false; value?.let { count = it } }) { Text(stringResource(R.string.button_save)) } },
-            dismissButton = { TextButton(onClick = { pickingCount = false }) { Text(stringResource(R.string.button_cancel)) } },
+            confirmButton = { DialogConfirmButton(enabled = value != null, onClick = { pickingCount = false; value?.let { count = it } }) { Text(stringResource(R.string.button_save)) } },
+            dismissButton = { DialogDismissButton(onClick = { pickingCount = false }) { Text(stringResource(R.string.button_cancel)) } },
         )
     }
 }
@@ -388,7 +390,7 @@ fun ReminderDialog(allDay: Boolean, taken: List<Int>, words: EventWords, onAdd: 
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
-        confirmButton = { TextButton(enabled = minutes != null, onClick = { minutes?.let(onAdd) }) { Text(stringResource(R.string.button_add)) } },
+        dismissButton = { DialogDismissButton(onClick = onDismiss) { Text(stringResource(R.string.button_cancel)) } },
+        confirmButton = { DialogConfirmButton(enabled = minutes != null, onClick = { minutes?.let(onAdd) }) { Text(stringResource(R.string.button_add)) } },
     )
 }

@@ -11,7 +11,6 @@ import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +25,7 @@ import sh.hnet.calendar.R
 import sh.hnet.calendar.ui.components.SettingsGroup
 import sh.hnet.calendar.ui.components.SettingsPage
 import sh.hnet.calendar.ui.components.settingsRowColors
+import sh.hnet.calendar.ui.components.DialogConfirmButton
 
 /**
  * What ships in the app, all under the Apache License 2.0 (checked against the release runtime
@@ -75,7 +75,7 @@ fun LicensesScreen(onBack: () -> Unit) {
                     Text(licenseText, style = MaterialTheme.typography.bodySmall)
                 }
             },
-            confirmButton = { TextButton(onClick = { showing = false }) { Text(stringResource(R.string.button_close)) } },
+            confirmButton = { DialogConfirmButton(onClick = { showing = false }) { Text(stringResource(R.string.button_close)) } },
         )
     }
 }

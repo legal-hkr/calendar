@@ -100,6 +100,7 @@ import sh.hnet.calendar.model.ReminderTimes
 import sh.hnet.calendar.model.Repetition
 import sh.hnet.calendar.model.Scope
 import sh.hnet.calendar.ui.Screen
+import sh.hnet.calendar.ui.Screen.EditorPart.Part
 import sh.hnet.calendar.ui.calendar.CalendarFormats
 import sh.hnet.calendar.ui.calendar.rememberCalendarFormats
 import sh.hnet.calendar.ui.components.ErrorDetails
@@ -115,23 +116,19 @@ import sh.hnet.calendar.ui.theme.fill
 import sh.hnet.calendar.ui.components.DialogConfirmButton
 import sh.hnet.calendar.ui.components.DialogDismissButton
 
-/** What the form shows in place of itself: the description's own page, or the list of time zones. */
-private enum class Part { FORM, DESCRIPTION, ZONE, REPEAT }
-
 /**
  * The editor (SPEC §10, board 09): a full-screen form for a new event, an existing one or a copy.
  * [onSaved] closes it after a save – with `true` when an existing event was changed, whose page
  * then shows what is no longer so.
  */
 @Composable
-fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: () -> Unit, onSaved: (edited: Boolean) -> Unit, onShowError: (ErrorDetails) -> Unit, viewModel: EditorViewModel = viewModel(key = "editor/$screen")) {
+fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: () -> Unit, onSaved: (edited: Boolean) -> Unit, onShowError: (ErrorDetails) -> Unit, onOpenPart: (Part) -> Unit, viewModel: EditorViewModel = viewModel(key = "editor/$screen")) {
     LaunchedEffect(screen) { viewModel.open(screen) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     LaunchedEffect(state) { if (state == EditorState.Gone) onClose() }
     val ready = state as? EditorState.Ready ?: return
 
     val scope = rememberCoroutineScope()
-    var part by rememberSaveable { mutableStateOf(Part.FORM) }
     var discarding by rememberSaveable { mutableStateOf(false) }
     var asking by remember { mutableStateOf<SaveResult?>(null) }
     var saving by remember { mutableStateOf(false) }
@@ -153,17 +150,9 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
     }
 
     val leave = { if (ready.changed) discarding = true else onClose() }
-    BackHandler { if (part != Part.FORM) part = Part.FORM else leave() }
+    BackHandler { leave() }
 
-    when (part) {
-        Part.FORM -> Form(ready, saving, onChange = viewModel::change, onClose = leave, onSave = { save() }, onOpen = { part = it })
-        Part.DESCRIPTION -> DescriptionPage(ready.draft.description, onDone = { text -> viewModel.change { it.copy(description = text) }; part = Part.FORM }, onClose = { part = Part.FORM })
-        Part.REPEAT -> RepeatPage(
-            (ready.draft.repetition as? Repetition.Simple)?.rule, ready.draft.start.toLocalDate(), rememberEventWords(),
-            onDone = { rule -> viewModel.change { it.withRepetition(Repetition.Simple(rule)) }; part = Part.FORM }, onClose = { part = Part.FORM },
-        )
-        Part.ZONE -> ZonePage(ready.draft.zone, onChoose = { zone -> viewModel.change { it.copy(zone = zone) }; part = Part.FORM }, onClose = { part = Part.FORM })
-    }
+    Form(ready, saving, onChange = viewModel::change, onClose = leave, onSave = { save() }, onOpen = onOpenPart)
 
     if (discarding) {
         AlertDialog(
@@ -189,6 +178,26 @@ fun EditorScreen(screen: Screen.Editor, snackbars: SnackbarHostState, onClose: (
             dismissButton = { DialogDismissButton(onClick = { asking = null; onSaved(true) }) { Text(stringResource(R.string.button_discard)) } },
         )
         else -> Unit
+    }
+}
+
+/**
+ * A page of the form ([Screen.EditorPart]) on the editor's draft: it changes the draft and goes back with [onClose]. The
+ * draft is the editor's, by the same view model; after the app was recreated it is opened again here.
+ */
+@Composable
+fun EditorPartScreen(screen: Screen.EditorPart, onClose: () -> Unit, viewModel: EditorViewModel = viewModel(key = "editor/${screen.editor}")) {
+    LaunchedEffect(screen.editor) { viewModel.open(screen.editor) }
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    LaunchedEffect(state) { if (state == EditorState.Gone) onClose() }
+    val ready = state as? EditorState.Ready ?: return
+    when (screen.part) {
+        Part.DESCRIPTION -> DescriptionPage(ready.draft.description, onDone = { text -> viewModel.change { it.copy(description = text) }; onClose() }, onClose = onClose)
+        Part.REPEAT -> RepeatPage(
+            (ready.draft.repetition as? Repetition.Simple)?.rule, ready.draft.start.toLocalDate(), rememberEventWords(),
+            onDone = { rule -> viewModel.change { it.withRepetition(Repetition.Simple(rule)) }; onClose() }, onClose = onClose,
+        )
+        Part.ZONE -> ZonePage(ready.draft.zone, onChoose = { zone -> viewModel.change { it.copy(zone = zone) }; onClose() }, onClose = onClose)
     }
 }
 

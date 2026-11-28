@@ -57,6 +57,7 @@ import sh.hnet.calendar.ui.calendars.LocalCalendarScreen
 import sh.hnet.calendar.ui.components.CalendarAccess
 import sh.hnet.calendar.ui.components.ErrorDetails
 import sh.hnet.calendar.ui.components.ErrorDetailsDialog
+import sh.hnet.calendar.ui.event.EditorPartScreen
 import sh.hnet.calendar.ui.event.EditorScreen
 import sh.hnet.calendar.ui.importing.ImportScreen
 import sh.hnet.calendar.ui.event.EventScreen
@@ -211,6 +212,8 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
                     entry<Screen.Editor> { editor ->
                         EditorScreen(
                             editor, snackbars,
+                            // Only from the form on top: a second tap while the page slides in doesn't stack another
+                            onOpenPart = { part -> if (stack.lastOrNull() == editor) open(Screen.EditorPart(editor, part)) },
                             onClose = back,
                             onSaved = { edited ->
                                 back()
@@ -223,6 +226,10 @@ fun CalendarApp(asked: Screen? = null, onOpened: () -> Unit = {}) {
                             },
                             onShowError = { error = it },
                         )
+                    }
+                    entry<Screen.EditorPart> { part ->
+                        // Only this page: a second tap on Done or a zone while it slides out must not close the form under it without asking
+                        EditorPartScreen(part, onClose = { if (stack.lastOrNull() == part) back() })
                     }
                     entry<Screen.Settings> {
                         SettingsRootScreen(

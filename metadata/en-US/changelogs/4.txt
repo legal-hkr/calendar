@@ -1,0 +1,5 @@
+v0.3.1
+
+Changes:
+- “New event” is now a labeled button at the bottom center; Agenda, the month view’s event list and the hours in week and day views leave room so their end scrolls above it
+- Icons are now filled, as in newer Android apps; icons for unselected or unset items stay outlined

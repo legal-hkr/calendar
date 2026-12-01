@@ -2,7 +2,7 @@
 
 A private calendar for Android: month, week, day and agenda views of the calendars already on your phone, with reminders, repeating events and ICS import, and no Internet access.
 
-**Current version**: v0.3.0
+**Current version**: v0.3.1
 
 Source code and releases: [git.hnet.sh/hkr/calendar](https://git.hnet.sh/hkr/calendar)
 

@@ -1,0 +1,5 @@
+v0.3.1
+
+Zmiany:
+- „Nowe wydarzenie” to teraz przycisk z podpisem na środku u dołu; Harmonogram, lista wydarzeń w widoku miesiąca i godziny w widokach tygodnia i dnia zostawiają miejsce, aby ich koniec mieścił się nad przyciskiem
+- Ikony są wypełnione, jak w nowszych aplikacjach Androida; ikony niewybranych lub nieustawionych elementów pozostają obrysowane

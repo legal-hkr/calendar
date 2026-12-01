@@ -67,7 +67,6 @@
     <string name="label_scope_all">Wszystkie wydarzenia</string>
 
     <!-- Editor -->
-    <string name="content_description_new_event">Nowe wydarzenie</string>
     <string name="title_new_event">Nowe wydarzenie</string>
     <string name="title_edit_event">Edycja wydarzenia</string>
     <string name="button_save">Zapisz</string>

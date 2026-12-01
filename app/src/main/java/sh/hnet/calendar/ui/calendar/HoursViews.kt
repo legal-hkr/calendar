@@ -98,6 +98,7 @@ import sh.hnet.calendar.model.Month
 import sh.hnet.calendar.model.MonthWeek
 import sh.hnet.calendar.model.Occurrence
 import sh.hnet.calendar.model.PlacedSegment
+import sh.hnet.calendar.ui.components.MAIN_ACTION_CLEARANCE
 
 /** Day's pager has a page per day of the years the date picker offers. */
 object DayPages {
@@ -380,7 +381,8 @@ private fun HoursPane(hours: HoursState, current: Boolean, onZoomed: (Float) -> 
     LaunchedEffect(scroll) {
         snapshotFlow { hours.scroll.intValue }.collect { if (it >= 0 && scroll.value != it) scroll.scrollTo(it) }
     }
-    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+    // The last hour scrolls above New event's pill (the owner, 1 Dec 2026)
+    val bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + MAIN_ACTION_CLEARANCE
     Box(
         Modifier.fillMaxSize()
             // Before the scrolling below sees the fingers: two of them are a pinch

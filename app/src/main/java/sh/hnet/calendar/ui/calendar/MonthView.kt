@@ -96,6 +96,7 @@ import sh.hnet.calendar.model.JulianDay
 import sh.hnet.calendar.model.Month
 import sh.hnet.calendar.model.Occurrence
 import sh.hnet.calendar.model.TileLines
+import sh.hnet.calendar.ui.components.MAIN_ACTION_CLEARANCE
 import sh.hnet.calendar.ui.theme.dimmedFill
 import sh.hnet.calendar.ui.theme.fill
 import sh.hnet.calendar.ui.theme.onFill
@@ -526,7 +527,8 @@ private fun DayList(day: Int, events: LoadedEvents, state: CalendarState.Ready, 
         key(day) {
             LazyColumn(
                 modifier = Modifier.widthIn(max = 600.dp).fillMaxSize(),
-                contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
+                // Room under the day's last event for New event's pill (the owner, 1 Dec 2026)
+                contentPadding = PaddingValues(start = 8.dp, end = 8.dp, top = 12.dp, bottom = MAIN_ACTION_CLEARANCE + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
             ) {
                 item(key = "header", contentType = "header") { DayHeader(day, state.today, formats) }
                 if (rows.isEmpty()) {

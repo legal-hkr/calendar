@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,7 +26,6 @@ import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
@@ -37,7 +35,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDatePickerState
 import sh.hnet.calendar.ui.calendars.CalendarsViewModel
 import sh.hnet.calendar.ui.calendars.CreateCalendarDialog
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
@@ -77,9 +74,10 @@ import sh.hnet.calendar.model.Month
 import sh.hnet.calendar.model.Occurrence
 import sh.hnet.calendar.ui.components.CalendarAccess
 import sh.hnet.calendar.ui.components.EmptyState
-import sh.hnet.calendar.ui.components.LocalSnackbarLift
+import sh.hnet.calendar.ui.components.MainActionButton
 import sh.hnet.calendar.ui.components.MenuItem
 import sh.hnet.calendar.ui.components.TooltipIconButton
+import sh.hnet.calendar.ui.components.mainActionPlace
 import sh.hnet.calendar.ui.components.rememberCalendarAccessAsk
 import sh.hnet.calendar.ui.components.DialogConfirmButton
 import sh.hnet.calendar.ui.components.DialogDismissButton
@@ -227,7 +225,7 @@ private fun CalendarViews(state: CalendarState.Ready, settings: ViewSettings, on
                 TooltipIconButton(R.drawable.ic_search, stringResource(R.string.content_description_search), onOpenSearch)
                 TooltipIconButton(R.drawable.ic_today, stringResource(R.string.content_description_today), { show(view, state.today) })
                 Box {
-                    TooltipIconButton(view.icon(filled = false), stringResource(R.string.content_description_view_menu), { menu = true })
+                    TooltipIconButton(view.icon(filled = true), stringResource(R.string.content_description_view_menu), { menu = true })
                     ViewMenu(
                         expanded = menu,
                         view = view,
@@ -278,14 +276,13 @@ private fun CalendarViews(state: CalendarState.Ready, settings: ViewSettings, on
         }
         // New event (SPEC §3.5), where there is a calendar to write to. On the day shown in Day and chosen in Month's list, else today
         if (state.calendars.values.any { it.writable }) {
-            // Above a showing snackbar, as M3's Scaffold places them and Dialer's and News' FABs rise
-            val lift by animateDpAsState(LocalSnackbarLift.current, MaterialTheme.motionScheme.defaultSpatialSpec())
-            FloatingActionButton(
+            // A pill with its words, centred, above a showing snackbar (the owner, 1 Dec 2026; decisions-m3 item 9)
+            MainActionButton(
+                R.drawable.ic_add,
+                stringResource(R.string.title_new_event),
                 onClick = { onNewEvent(if (view == CalendarView.DAY || (view == CalendarView.MONTH && eventList)) focus else 0, -1) },
-                modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 16.dp + lift.coerceAtLeast(0.dp)),
-            ) {
-                Icon(painterResource(R.drawable.ic_add), contentDescription = stringResource(R.string.content_description_new_event))
-            }
+                modifier = Modifier.align(Alignment.BottomCenter).mainActionPlace(),
+            )
         }
         }
     }
@@ -326,11 +323,12 @@ private fun PeriodTitle(text: String, onClick: () -> Unit) {
     }
 }
 
+/** A view's icon: filled, or outlined for the views not chosen in the menu (the owner, 1 Dec 2026; decisions-m3 item 8). */
 private fun CalendarView.icon(filled: Boolean): Int = when (this) {
-    CalendarView.MONTH -> if (filled) R.drawable.ic_calendar_view_month_filled else R.drawable.ic_calendar_view_month
-    CalendarView.WEEK -> if (filled) R.drawable.ic_calendar_view_week_filled else R.drawable.ic_calendar_view_week
-    CalendarView.DAY -> if (filled) R.drawable.ic_calendar_view_day_filled else R.drawable.ic_calendar_view_day
-    CalendarView.AGENDA -> if (filled) R.drawable.ic_view_agenda_filled else R.drawable.ic_view_agenda
+    CalendarView.MONTH -> if (filled) R.drawable.ic_calendar_view_month else R.drawable.ic_calendar_view_month_outlined
+    CalendarView.WEEK -> if (filled) R.drawable.ic_calendar_view_week else R.drawable.ic_calendar_view_week_outlined
+    CalendarView.DAY -> if (filled) R.drawable.ic_calendar_view_day else R.drawable.ic_calendar_view_day_outlined
+    CalendarView.AGENDA -> if (filled) R.drawable.ic_view_agenda else R.drawable.ic_view_agenda_outlined
 }
 
 private fun CalendarView.label(): Int = when (this) {
@@ -379,8 +377,8 @@ private fun ViewMenu(
                     onCheckedChange = { onDismiss(); onEventList(it) },
                     text = { Text(stringResource(R.string.menu_event_list), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     shapes = MenuDefaults.itemShape(0, 1),
-                    leadingIcon = { MenuIcon(R.drawable.ic_event_list) },
-                    checkedLeadingIcon = { MenuIcon(R.drawable.ic_event_list_filled) },
+                    leadingIcon = { MenuIcon(R.drawable.ic_event_list_outlined) },
+                    checkedLeadingIcon = { MenuIcon(R.drawable.ic_event_list) },
                     trailingContent = { if (eventList) MenuIcon(R.drawable.ic_check) },
                 )
             }

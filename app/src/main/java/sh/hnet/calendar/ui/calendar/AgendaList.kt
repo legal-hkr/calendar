@@ -59,6 +59,7 @@ import sh.hnet.calendar.model.CalendarColor
 import sh.hnet.calendar.model.JulianDay
 import sh.hnet.calendar.model.Occurrence
 import sh.hnet.calendar.model.RowTime
+import sh.hnet.calendar.ui.components.MAIN_ACTION_CLEARANCE
 import sh.hnet.calendar.ui.theme.dimmedFill
 import sh.hnet.calendar.ui.theme.fill
 import sh.hnet.calendar.ui.theme.outline
@@ -140,7 +141,8 @@ fun AgendaList(state: CalendarState.Ready, formats: CalendarFormats, target: Int
             state = list,
             // A tablet keeps the list as wide as a page (SPEC §19)
             modifier = Modifier.widthIn(max = 600.dp).fillMaxSize(),
-            contentPadding = PaddingValues(start = 8.dp, end = 8.dp, bottom = 24.dp + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
+            // Room under the last day for New event's pill (the owner, 1 Dec 2026)
+            contentPadding = PaddingValues(start = 8.dp, end = 8.dp, bottom = MAIN_ACTION_CLEARANCE + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()),
         ) {
             items(items.size, key = { items[it].key }, contentType = { items[it]::class }) { index ->
                 when (val item = items[index]) {

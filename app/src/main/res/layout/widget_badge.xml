@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The badge of the widgets (SPEC §17.2): a symbol and a date or a month on the inverse surface, 30 dp high. On a frame's top-start corner it sticks out 8 dp to the start and 10 dp above (Next event, Month); in the Agenda widget it starts a day's own row. Its text is set in code. Sizes are in dp, text too. -->
+<!-- The badge of the widgets (SPEC §17.2): a symbol and a date or a month on primary, 30 dp high. On a frame's top-start corner it sticks out 8 dp to the start and 10 dp above (Next event, Month); in the Agenda widget it starts a day's own row. Its text is set in code. Sizes are in dp, text too. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     tools:ignore="SpUsage,ContentDescription"
@@ -18,7 +18,7 @@
         android:layout_width="16dp"
         android:layout_height="16dp"
         android:src="@drawable/ic_event"
-        android:tint="@color/widget_inverse_on_surface"
+        android:tint="@color/widget_on_primary"
         tools:ignore="UseAppTint" />
 
     <TextView
@@ -29,7 +29,7 @@
         android:includeFontPadding="false"
         android:maxLines="1"
         android:text=""
-        android:textColor="@color/widget_inverse_on_surface"
+        android:textColor="@color/widget_on_primary"
         android:textSize="15dp"
         android:textStyle="bold" />
 </LinearLayout>

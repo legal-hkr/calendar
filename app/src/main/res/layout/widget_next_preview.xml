@@ -76,7 +76,7 @@
             android:layout_width="16dp"
             android:layout_height="16dp"
             android:src="@drawable/ic_event"
-            android:tint="@color/widget_inverse_on_surface" />
+            android:tint="@color/widget_on_primary" />
 
         <TextView
             android:layout_width="wrap_content"
@@ -84,7 +84,7 @@
             android:layout_marginStart="4dp"
             android:includeFontPadding="false"
             android:text="Today"
-            android:textColor="@color/widget_inverse_on_surface"
+            android:textColor="@color/widget_on_primary"
             android:textSize="15dp"
             android:textStyle="bold" />
     </LinearLayout>

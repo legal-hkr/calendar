@@ -1,0 +1,8 @@
+v0.3.2
+
+New:
+- In Launcher from the same family, the icon shows today’s day and month
+
+Changes:
+- The date badge on the widgets now takes the accent color of the phone’s theme; the new event button on the Agenda widget stands apart from it
+- Updated libraries and build tools

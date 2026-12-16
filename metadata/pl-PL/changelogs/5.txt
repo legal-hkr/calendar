@@ -1,0 +1,8 @@
+v0.3.2
+
+Nowości:
+- W Ekranie głównym z tej samej rodziny ikona pokazuje dzisiejszy dzień i miesiąc
+
+Zmiany:
+- Plakietka z datą na widżetach ma teraz kolor akcentu z motywu telefonu, a przycisk nowego wydarzenia na widżecie Harmonogram odróżnia się od niej
+- Nowe wersje bibliotek i narzędzi do budowania

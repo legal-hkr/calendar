@@ -64,6 +64,7 @@ import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -387,7 +388,7 @@ private fun Form(ready: EditorState.Ready, saving: Boolean, linkRefused: Boolean
                 }
                 AnimatedVisibility(more) {
                     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        var choosing by rememberSaveable { mutableStateOf(0) }
+                        var choosing by rememberSaveable { mutableIntStateOf(0) }
                         val busy = stringResource(if (draft.busy) R.string.label_busy else R.string.label_free)
                         val visibility = stringResource(if (draft.private) R.string.label_visibility_private else R.string.label_visibility_default)
                         // An all-day event belongs to no zone

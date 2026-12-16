@@ -86,7 +86,7 @@ class CalendarsViewModel(application: Application) : AndroidViewModel(applicatio
     }
 
     fun rename(calendar: CalendarInfo, name: String) {
-        viewModelScope.launch { runCatching { app.localCalendars.rename(calendar, name) } }
+        viewModelScope.launch { val _ = runCatching { app.localCalendars.rename(calendar, name) } }
     }
 
     /** Deletes a local calendar with its events (SPEC §12.4), after the user confirmed; [onDeleted] when it is gone. */

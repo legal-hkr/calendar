@@ -286,7 +286,7 @@ private fun shareFile(context: Context, event: EventDetails) {
     val uri = FileProvider.getUriForFile(context, context.packageName + ".files", file)
     val send = Intent(Intent.ACTION_SEND).setType("text/calendar").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     send.clipData = ClipData.newRawUri(null, uri)
-    runCatching { context.startActivity(Intent.createChooser(send, null)) }
+    val _ = runCatching { context.startActivity(Intent.createChooser(send, null)) }
 }
 
 /** The occurrence in words: title, when, where, and the description. */
@@ -303,7 +303,7 @@ private fun shareText(context: Context, event: EventDetails, formats: CalendarFo
             appendLine(event.description)
         }
     }.trim()
-    runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)) }
+    val _ = runCatching { context.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)) }
 }
 
 /** The calendar with its color and account (SPEC §9.2), and the title, which wraps. */

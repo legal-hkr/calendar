@@ -187,7 +187,7 @@ fun ImportScreen(
                 snackbars.currentSnackbarData?.dismiss()
                 if (imported.updated + imported.canceled == 0) {
                     val result = snackbars.showSnackbar(addedMany.format(imported.added.size), actionLabel = undo, duration = SnackbarDuration.Short)
-                    if (result == SnackbarResult.ActionPerformed) runCatching { app.writer.deleteAll(imported.added) }
+                    if (result == SnackbarResult.ActionPerformed) { val _ = runCatching { app.writer.deleteAll(imported.added) } }
                 } else {
                     snackbars.showSnackbar(done.format(imported.added.size, imported.updated + imported.canceled), duration = SnackbarDuration.Short)
                 }

@@ -35,7 +35,7 @@ class ReminderScheduler(private val app: CalendarApplication) {
     /** Works the reminders out anew, off the caller's thread; while the app runs it also follows the calendar's changes. */
     fun request() {
         watch()
-        app.appScope.launch { runCatching { sync() } }
+        app.appScope.launch { val _ = runCatching { sync() } }
     }
 
     /** With the app alive its own observer tells of changes sooner than the system's job would. */
@@ -46,11 +46,11 @@ class ReminderScheduler(private val app: CalendarApplication) {
                 // A sync writes many rows: wait for it to settle
                 app.calendars.changes.collectLatest {
                     delay(SETTLE)
-                    runCatching { sync() }
+                    val _ = runCatching { sync() }
                 }
             }
             // A calendar hidden or shown again: hidden ones don't remind (the owner, 16 Nov 2026)
-            app.calendarChoices.choices.drop(1).collectLatest { runCatching { sync() } }
+            app.calendarChoices.choices.drop(1).collectLatest { val _ = runCatching { sync() } }
         }
     }
 

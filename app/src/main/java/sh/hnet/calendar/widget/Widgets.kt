@@ -133,7 +133,7 @@ object Widgets {
                     } catch (_: Exception) {
                         // Drawn again at the next request; a widget must never take the app down
                     } finally {
-                        answered.forEach { runCatching(it) }
+                        answered.forEach { val _ = runCatching(it) }
                     }
                 }
             }

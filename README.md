@@ -59,7 +59,7 @@ Calendar shows and changes the events kept in the phone’s own calendar storage
 - **View**: The view the app opens with, first day of the week, first hour of the day, week numbers, past and declined events, avatar colors
 - **Search**: Titles, locations and descriptions, upcoming or past
 - **Backup and restore** of settings and calendar colors to a file you choose
-- **Language**: English or Polish, independent of the system language
+- **Language**: English, German, Spanish, French, Japanese, Polish or Simplified Chinese, independent of the system language
 
 ## Permissions
 

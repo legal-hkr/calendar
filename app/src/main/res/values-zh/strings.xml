@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">日历</string>
+
+    <!-- Common -->
+    <string name="button_cancel">取消</string>
+    <string name="button_close">关闭</string>
+    <string name="button_copy">复制</string>
+    <string name="button_restore">恢复</string>
+    <string name="content_description_back">返回</string>
+    <string name="msg_copied">已复制</string>
+    <string name="msg_no_browser">没有可以打开此链接的应用</string>
+
+    <!-- Calendar -->
+
+    <string name="label_day_header_today">今天 – %s</string>
+    <string name="label_day_header_tomorrow">明天 – %s</string>
+    <string name="label_all_day">全天</string>
+    <string name="label_until_time">至 %s</string>
+    <string name="label_day_of_days">第 %1$d 天，共 %2$d 天</string>
+    <string name="label_nothing_planned">没有安排</string>
+    <string name="label_state_tentative">暂定参加</string>
+    <string name="label_state_canceled">已取消</string>
+    <string name="label_no_title">（无标题）</string>
+    <string name="msg_no_calendars">此手机上还没有日历</string>
+    <string name="content_description_go_to_date">转到日期</string>
+    <string name="title_go_to_date">转到日期</string>
+    <string name="button_go">转到</string>
+    <string name="content_description_today">今天</string>
+    <string name="content_description_view_menu">视图和菜单</string>
+    <string name="menu_view_month">月</string>
+    <string name="menu_view_week">周</string>
+    <string name="menu_view_day">日</string>
+    <string name="menu_view_agenda">日程</string>
+    <string name="menu_event_list">活动列表</string>
+
+    <!-- Event page -->
+    <string name="label_event_ends">结束：%s</string>
+    <string name="label_time_zone_value">时区：%s</string>
+    <string name="content_description_directions">路线</string>
+    <string name="msg_place_copied">已复制地点</string>
+    <string name="label_guests_count">邀请对象（%d）</string>
+    <string name="msg_guests_organizer">组织者：%s</string>
+    <string name="msg_guests_summary">已接受：%1$d，未回复：%2$d</string>
+    <string name="label_guest_accepted">已接受</string>
+    <string name="label_guest_tentative">暂定参加</string>
+    <string name="label_guest_declined">已拒绝</string>
+    <string name="label_guest_no_answer">未回复</string>
+    <string name="label_guest_organizer">组织者</string>
+    <string name="label_availability_value">忙闲状态：%s</string>
+    <string name="label_visibility_value">可见性：%s</string>
+    <string name="label_status_value">状态：%s</string>
+    <string name="label_free">有空</string>
+    <string name="label_visibility_private">不公开</string>
+    <string name="label_status_tentative">暂定</string>
+    <string name="label_description">说明</string>
+    <string name="button_show_more">显示更多</string>
+    <string name="button_show_less">收起</string>
+    <string name="msg_read_only_event">只读日历。无法更改或删除此活动。</string>
+    <string name="label_going">参加吗？</string>
+    <string name="button_answer_yes">是</string>
+    <string name="button_answer_maybe">可能</string>
+    <string name="button_answer_no">否</string>
+    <string name="msg_answer_saved">已保存回复。将在下次同步时发送。</string>
+    <string name="button_edit">修改</string>
+    <string name="button_duplicate">复制活动</string>
+    <string name="content_description_share">分享</string>
+    <string name="content_description_delete">删除</string>
+    <string name="menu_share_file">以文件形式（ICS）</string>
+    <string name="menu_share_text">以文本形式</string>
+    <string name="msg_event_deleted">已删除活动</string>
+    <string name="button_undo">撤消</string>
+    <string name="title_which_events_change">要更改哪些活动？</string>
+    <string name="title_which_events_delete">要删除哪些活动？</string>
+    <string name="label_scope_this">仅此活动</string>
+    <string name="label_scope_following">此活动及后续活动</string>
+    <string name="label_scope_all">所有活动</string>
+
+    <!-- Editor -->
+    <string name="title_new_event">新活动</string>
+    <string name="title_edit_event">修改活动</string>
+    <string name="button_save">保存</string>
+    <string name="button_done">完成</string>
+    <string name="label_title">标题</string>
+    <string name="label_start">开始</string>
+    <string name="label_end">结束</string>
+    <string name="label_today">今天</string>
+    <string name="label_tomorrow">明天</string>
+    <string name="label_in_a_week">一周后</string>
+    <string name="label_calendar">日历</string>
+    <string name="hint_add_place">添加地点</string>
+    <string name="hint_add_description">添加说明</string>
+    <string name="label_more_options">更多选项</string>
+    <string name="desc_more_options">时区、忙闲状态、可见性</string>
+    <string name="label_time_zone">时区</string>
+    <string name="hint_search_time_zone">按地点搜索</string>
+    <string name="label_availability">忙闲状态</string>
+    <string name="label_visibility">可见性</string>
+    <string name="label_busy">忙碌</string>
+    <string name="label_visibility_default">默认</string>
+    <string name="msg_event_saved">已保存活动</string>
+    <string name="title_discard_changes">要舍弃更改吗？</string>
+    <string name="button_discard">舍弃</string>
+    <string name="button_keep_editing">继续修改</string>
+    <string name="label_calendar_hidden">已在应用中隐藏</string>
+    <string name="desc_calendar_other_account">其他帐号。复制活动即可将其复制到该日历。</string>
+    <string name="desc_calendar_stays">重复活动或有邀请对象的活动会留在原日历中。复制活动即可将其复制到该日历。</string>
+    <string name="title_event_changed">此活动已在此期间被更改</string>
+    <string name="msg_event_changed">在修改过程中，同步更改了此活动。</string>
+    <string name="button_save_my_version">保存我的版本</string>
+    <string name="button_discard_my_changes">舍弃我的更改</string>
+    <string name="title_event_vanished">此活动已在此期间被删除</string>
+    <string name="button_save_as_new">另存为新活动</string>
+    <string name="error_save_failed">无法保存活动</string>
+    <string name="button_show">显示</string>
+
+    <!-- Repetition -->
+    <string name="title_repetition">重复</string>
+    <string name="label_repeat_none">不重复</string>
+    <string name="label_repeat_custom">自定义…</string>
+    <string name="label_repeat_other">按自定义规则重复</string>
+    <string name="desc_rule_not_editable">无法在此修改该规则。除非替换，否则规则保持不变。</string>
+    <string name="label_every">每</string>
+    <string name="label_unit">单位</string>
+    <plurals name="label_unit_days">
+        <item quantity="other">天</item>
+    </plurals>
+    <plurals name="label_unit_weeks">
+        <item quantity="other">周</item>
+    </plurals>
+    <plurals name="label_unit_months">
+        <item quantity="other">个月</item>
+    </plurals>
+    <plurals name="label_unit_years">
+        <item quantity="other">年</item>
+    </plurals>
+    <string name="label_weekdays">星期几</string>
+    <string name="label_on_day_of_month">%d 日</string>
+    <string name="label_on_nth_weekday">%1$s%2$s</string>
+    <string name="label_ordinal_first">第一个</string>
+    <string name="label_ordinal_first_feminine">第一个</string>
+    <string name="label_ordinal_second">第二个</string>
+    <string name="label_ordinal_second_feminine">第二个</string>
+    <string name="label_ordinal_third">第三个</string>
+    <string name="label_ordinal_third_feminine">第三个</string>
+    <string name="label_ordinal_fourth">第四个</string>
+    <string name="label_ordinal_fourth_feminine">第四个</string>
+    <string name="label_ordinal_last">最后一个</string>
+    <string name="label_ordinal_last_feminine">最后一个</string>
+    <string name="label_on_monday">周一</string>
+    <string name="label_on_tuesday">周二</string>
+    <string name="label_on_wednesday">周三</string>
+    <string name="label_on_thursday">周四</string>
+    <string name="label_on_friday">周五</string>
+    <string name="label_on_saturday">周六</string>
+    <string name="label_on_sunday">周日</string>
+    <string name="label_ends">结束</string>
+    <string name="label_ends_never">永不</string>
+    <string name="label_ends_on_date">于指定日期</string>
+    <string name="label_ends_after_count">重复指定次数后</string>
+    <string name="label_occurrences">重复次数</string>
+    <string name="error_interval_range">请输入 1 到 999 之间的数字</string>
+    <string name="error_pick_weekday">请至少选择一天</string>
+    <string name="rule_daily">每天</string>
+    <plurals name="rule_every_n_days">
+        <item quantity="other">每 %d 天</item>
+    </plurals>
+    <string name="rule_weekly">每周%s</string>
+    <plurals name="rule_every_n_weeks">
+        <item quantity="other">每 %1$d 周的%2$s</item>
+    </plurals>
+    <string name="rule_monthly_day">每月 %d 日</string>
+    <plurals name="rule_every_n_months_day">
+        <item quantity="other">每 %1$d 个月的 %2$d 日</item>
+    </plurals>
+    <string name="rule_monthly_nth">每月%1$s%2$s</string>
+    <plurals name="rule_every_n_months_nth">
+        <item quantity="other">每 %1$d 个月的%2$s%3$s</item>
+    </plurals>
+    <string name="rule_yearly">每年 %s</string>
+    <plurals name="rule_every_n_years">
+        <item quantity="other">每 %1$d 年的 %2$s</item>
+    </plurals>
+    <string name="rule_list_and">%1$s和%2$s</string>
+    <string name="rule_list_comma">%1$s、%2$s</string>
+    <string name="rule_until">直到 %s</string>
+    <string name="rule_until_capitalized">直到 %s</string>
+    <plurals name="rule_count">
+        <item quantity="other">%d 次</item>
+    </plurals>
+    <string name="rule_with_end">%1$s，%2$s</string>
+
+    <!-- Reminders in the editor -->
+    <string name="label_reminders">提醒</string>
+    <string name="button_add_reminder">添加提醒</string>
+    <string name="content_description_remove_reminder">移除提醒</string>
+    <string name="title_reminder">提醒</string>
+    <string name="label_reminder_at_start">开始时</string>
+    <plurals name="label_reminder_minutes_before">
+        <item quantity="other">提前 %d 分钟</item>
+    </plurals>
+    <plurals name="label_reminder_hours_before">
+        <item quantity="other">提前 %d 小时</item>
+    </plurals>
+    <plurals name="label_reminder_days_before">
+        <item quantity="other">提前 %d 天</item>
+    </plurals>
+    <plurals name="label_reminder_weeks_before">
+        <item quantity="other">提前 %d 周</item>
+    </plurals>
+    <string name="label_reminder_on_day_at">当天 %s</string>
+    <string name="label_reminder_day_before_at">前一天 %s</string>
+    <plurals name="label_reminder_days_before_at">
+        <item quantity="other">提前 %1$d 天的 %2$s</item>
+    </plurals>
+    <string name="label_reminder_week_before_at">提前 1 周的 %s</string>
+    <string name="label_custom">自定义</string>
+    <string name="label_how_long_before">提前多久</string>
+    <plurals name="label_unit_minutes">
+        <item quantity="other">分钟</item>
+    </plurals>
+    <plurals name="label_unit_hours">
+        <item quantity="other">小时</item>
+    </plurals>
+    <string name="button_add">添加</string>
+
+    <!-- Reminder notifications -->
+    <string name="channel_reminders">活动提醒</string>
+    <string name="channel_reminders_description">在活动中设定的时间发出的通知。</string>
+    <string name="notification_time_and_place">%1$s，%2$s</string>
+    <string name="notification_day_and_time">%1$s，%2$s</string>
+    <string name="notification_action_snooze">稍后提醒</string>
+    <string name="notification_action_directions">路线</string>
+    <string name="notification_group_summary">提醒：%d</string>
+    <string name="notification_summary_line">%1$s %2$s</string>
+
+    <!-- First run: reminders -->
+    <string name="title_wizard_reminders">提醒</string>
+    <string name="msg_wizard_reminders_1">此应用通过通知提醒活动。未获得通知权限时，提醒不会显示。</string>
+    <string name="msg_wizard_reminders_2">声音和振动可在系统设置中更改。</string>
+    <string name="button_turn_on_notifications">开启通知</string>
+    <string name="button_not_now">以后再说</string>
+
+    <!-- Settings › Reminders -->
+    <string name="label_settings_reminders">提醒</string>
+    <string name="desc_settings_reminders">稍后提醒、声音</string>
+    <string name="title_problem_notifications">提醒不会显示</string>
+    <string name="msg_problem_notifications_off">此应用的通知已关闭，因此提醒不会显示。</string>
+    <string name="title_problem_reminders">提醒可能会延迟</string>
+    <string name="msg_problem_background">系统限制了此应用的后台活动。</string>
+    <string name="button_remove_restriction">解除限制</string>
+    <string name="label_check_notifications">通知</string>
+    <string name="label_check_on">已开启</string>
+    <string name="label_check_off">已关闭</string>
+    <string name="label_check_background">后台活动</string>
+    <string name="label_check_unrestricted">不受限制</string>
+    <string name="label_check_restricted">受限</string>
+    <string name="label_snooze">稍后提醒</string>
+    <string name="label_sound_vibration">声音和振动</string>
+    <string name="label_system_settings">系统设置</string>
+    <plurals name="label_minutes">
+        <item quantity="other">%d 分钟</item>
+    </plurals>
+    <plurals name="label_hours">
+        <item quantity="other">%d 小时</item>
+    </plurals>
+
+    <!-- Settings › View and Settings › Events -->
+    <string name="label_settings_view">视图</string>
+    <string name="desc_settings_view">启动视图、周、过去的活动</string>
+    <string name="label_settings_events">活动</string>
+    <string name="desc_settings_events">默认日历、时长、提醒</string>
+    <string name="label_view_on_start">启动时的视图</string>
+    <string name="label_view_last_used">上次使用的视图</string>
+    <string name="label_first_day_of_week">每周第一天</string>
+    <string name="label_first_day_system">系统默认（%s）</string>
+    <string name="label_first_hour">每天的起始时间</string>
+    <string name="label_week_numbers">周数</string>
+    <string name="label_dim_past">淡化过去的活动</string>
+    <string name="label_show_declined">显示已拒绝的活动</string>
+    <string name="label_state_declined">已拒绝</string>
+    <string name="label_default_calendar">默认日历</string>
+    <string name="label_calendar_last_used">上次使用的日历</string>
+    <string name="label_default_length">默认时长</string>
+    <string name="label_length_hour_and_half">1.5 小时</string>
+    <string name="label_reminders_timed">定时活动的提醒</string>
+    <string name="label_reminders_all_day">全天活动的提醒</string>
+
+    <!-- Search -->
+    <string name="content_description_search">搜索</string>
+    <string name="hint_search">搜索活动</string>
+    <string name="content_description_clear">清除</string>
+    <string name="label_upcoming">即将开始</string>
+    <string name="label_past">已过去</string>
+    <string name="msg_no_events_found">未找到活动</string>
+
+    <!-- Local calendars -->
+    <string name="button_create_calendar">创建日历</string>
+    <string name="msg_local_calendar">本地日历。仅存在于此手机上，不会同步。</string>
+    <string name="label_name">名称</string>
+    <string name="label_color">颜色</string>
+    <string name="label_show_in_calendar">在应用中显示</string>
+    <string name="label_backup_group">备份</string>
+    <string name="label_export_ics">导出为 ICS 文件</string>
+    <string name="desc_export_ics">保留此日历活动副本的唯一方式</string>
+    <string name="msg_calendar_exported">已导出日历</string>
+    <string name="error_export_failed">无法写入文件。</string>
+    <string name="button_delete_calendar">删除日历</string>
+    <string name="title_delete_calendar"><![CDATA[要删除日历 <b>%s</b> 吗？]]></string>
+    <plurals name="msg_delete_calendar">
+        <item quantity="other">该日历及其 %d 个活动将从此手机中移除。此操作无法撤消。可以先导出为 ICS 文件来保存副本。</item>
+    </plurals>
+    <string name="button_delete">删除</string>
+    <string name="msg_calendar_deleted">已删除日历</string>
+    <string name="title_create_calendar">创建日历</string>
+    <string name="title_rename_calendar">重命名日历</string>
+    <string name="button_create">创建</string>
+    <string name="error_calendar_name_empty">请输入名称</string>
+    <string name="error_calendar_name_taken">已有同名的本地日历</string>
+    <string name="msg_no_calendars_note">在此创建的日历仅存在于此手机上。帐号需在负责同步的应用中添加，例如 DAVx⁵。</string>
+
+    <!-- Backup and restore; first run: calendars found -->
+    <string name="title_backup">备份和恢复</string>
+    <string name="desc_backup_row">设置和日历颜色保存在一个文件中</string>
+    <string name="msg_backup_intro">备份包含设置以及每个日历的颜色和可见性。</string>
+    <string name="msg_backup_note">备份不包含活动。活动由系统保存，并由管理帐号的应用同步。本地日历可在“日历”中导出为 ICS 文件。</string>
+    <string name="label_create_backup">创建备份</string>
+    <string name="label_last_backup">上次备份：%s</string>
+    <string name="label_no_backup">还没有备份</string>
+    <string name="label_saving_backup">正在保存…</string>
+    <string name="label_restore_backup">从备份恢复</string>
+    <string name="desc_restore_backup">替换设置和日历颜色</string>
+    <string name="msg_backup_saved"><![CDATA[备份已保存为 <b>%s</b>]]></string>
+    <string name="error_backup_write"><![CDATA[无法写入 <b>%s</b>。]]></string>
+    <string name="error_backup_not_ours"><![CDATA[<b>%s</b> 不是此应用的备份。]]></string>
+    <string name="error_backup_newer">此备份由更新版本的应用创建。请先更新应用再恢复。</string>
+    <string name="error_backup_unreadable"><![CDATA[无法读取 <b>%s</b>。]]></string>
+    <string name="title_restore_confirm">要恢复此备份吗？</string>
+    <string name="msg_restore_from"><![CDATA[<b>%1$s</b> – 于 %2$s 由版本 %3$s 创建。]]></string>
+    <plurals name="msg_restore_summary">
+        <item quantity="other">%d 个日历的颜色和可见性。当前的设置和颜色将被替换。</item>
+    </plurals>
+    <string name="msg_restored">已恢复设置和日历颜色</string>
+    <string name="title_wizard_found">找到的日历</string>
+    <string name="msg_wizard_found">颜色和可见性稍后可在“设置”中更改。</string>
+    <string name="button_start">开始</string>
+    <string name="button_restore_backup">从备份恢复</string>
+    <string name="button_skip">跳过</string>
+
+    <!-- Import from a file -->
+    <string name="label_settings_import">从文件导入</string>
+    <string name="title_import">从文件导入</string>
+    <string name="label_file"><![CDATA[文件：<b>%s</b>]]></string>
+    <string name="label_file_events"><![CDATA[文件：<b>%1$s</b>（%2$s）]]></string>
+    <plurals name="label_events_count">
+        <item quantity="other">%d 个活动</item>
+    </plurals>
+    <string name="button_add_to_calendar">添加到日历</string>
+    <string name="label_reminders_default">默认：%s</string>
+    <string name="label_reminders_usual">默认</string>
+    <string name="label_reminders_none">无</string>
+    <string name="label_reminders_from_file">沿用文件中的设置</string>
+    <string name="label_select_all">全部</string>
+    <string name="label_selected_of">已选择：%1$d/%2$d</string>
+    <string name="msg_event_added">已添加活动</string>
+    <string name="msg_events_added">已添加活动：%d</string>
+    <string name="error_import_nothing_added">无法添加任何活动。</string>
+    <string name="error_import_unreadable_title">无法读取文件</string>
+    <string name="error_import_unreadable">这不是有效的 ICS 文件，或者文件已损坏。请重新下载或选择其他文件。</string>
+    <string name="error_import_no_events_title">文件中没有活动</string>
+    <string name="error_import_no_events">该文件只包含任务或忙闲信息。此应用只能导入活动。</string>
+    <string name="error_import_no_calendar_title">没有可添加活动的日历</string>
+    <string name="error_import_no_calendar">此手机上的所有日历都是只读的。请创建本地日历以导入活动。</string>
+    <string name="button_choose_another_file">选择其他文件</string>
+
+    <!-- Import: events the calendar already has -->
+    <string name="msg_import_exists"><![CDATA[此活动已在日历 <b>%s</b> 中。文件中包含它的另一个版本。]]></string>
+    <string name="msg_import_exists_same"><![CDATA[此活动已在日历 <b>%s</b> 中。]]></string>
+    <string name="label_was_value">%1$s（原为：%2$s）</string>
+    <string name="label_update_saved_event">更新已保存的活动</string>
+    <string name="desc_update_saved_event">提醒保持不变</string>
+    <string name="label_add_as_copy">添加为副本</string>
+    <string name="desc_add_as_copy">日历中将有两个活动</string>
+    <string name="button_update_event">更新活动</string>
+    <string name="msg_import_canceled"><![CDATA[组织者已取消此活动。它保存在日历 <b>%s</b> 中。]]></string>
+    <string name="label_mark_canceled">标记为已取消</string>
+    <string name="desc_mark_canceled">保留在日历中，并显示删除线</string>
+    <string name="label_remove_from_calendar">从日历中移除</string>
+    <string name="desc_remove_from_calendar">移除后可立即撤消</string>
+    <string name="button_remove_event">移除活动</string>
+    <string name="msg_event_updated">已更新活动</string>
+    <string name="msg_event_marked_canceled">已将活动标记为已取消</string>
+    <string name="msg_import_done">已添加：%1$d，已更新：%2$d</string>
+    <string name="label_import_will_update">将会更新</string>
+    <string name="label_import_already">已在日历中</string>
+    <string name="label_import_will_cancel">将标记为已取消</string>
+    <string name="error_import_cancel_unknown_title">没有可取消的活动</string>
+    <string name="error_import_cancel_unknown">该文件要取消的活动不在任何日历中。</string>
+
+    <!-- First run and calendar access -->
+    <string name="title_wizard_access">日历访问权限</string>
+    <string name="msg_wizard_access_1">此应用会显示和更改保存在此手机上的活动。没有访问权限时，无法显示任何活动。</string>
+    <string name="msg_wizard_access_2">此应用从不联网。活动由系统保存，并由管理帐号的应用同步，例如 DAVx⁵。</string>
+    <string name="button_allow_access">允许访问</string>
+    <string name="msg_no_access">此应用无权访问此手机上的日历</string>
+    <string name="button_open_app_settings">打开应用设置</string>
+    <string name="msg_no_access_note">可在系统设置中开启访问权限：权限 › 日历。</string>
+
+    <!-- Calendars and their colors -->
+    <string name="title_calendars">日历</string>
+    <string name="label_on_this_phone">此手机上</string>
+    <string name="label_read_only">只读</string>
+    <string name="label_not_synced">不同步</string>
+    <string name="title_color_of">颜色：%s</string>
+    <string name="color_red">红色</string>
+    <string name="color_orange">橙色</string>
+    <string name="color_amber">琥珀色</string>
+    <string name="color_olive">橄榄绿</string>
+    <string name="color_green">绿色</string>
+    <string name="color_teal">青色</string>
+    <string name="color_sky">天蓝色</string>
+    <string name="color_blue">蓝色</string>
+    <string name="color_violet">紫罗兰色</string>
+    <string name="color_magenta">品红色</string>
+    <string name="color_raspberry">覆盆子红</string>
+    <string name="color_graphite">石墨灰</string>
+
+    <!-- Settings -->
+    <string name="title_settings">设置</string>
+    <string name="content_description_settings">设置</string>
+    <string name="title_settings_group_app">应用</string>
+    <string name="title_settings_group_data">数据</string>
+
+    <!-- Settings › Language -->
+    <string name="title_settings_language">语言</string>
+    <string name="language_system_default">系统默认</string>
+
+    <!-- Settings › Reset -->
+    <string name="title_settings_reset">重置</string>
+    <string name="desc_settings_reset_row">活动保持不变</string>
+    <string name="desc_settings_reset">所有设置将恢复默认，应用将跟随系统语言。活动保持不变。</string>
+    <string name="button_restore_defaults">恢复默认设置</string>
+    <string name="title_confirm_restore_defaults">要恢复默认设置吗？</string>
+    <string name="msg_confirm_restore_defaults">所有设置都将恢复默认，应用将跟随系统语言。活动不会改变。</string>
+    <string name="msg_defaults_restored">已恢复默认设置</string>
+
+    <!-- Settings › About -->
+    <string name="title_settings_about">关于</string>
+    <string name="label_version_value">版本 %s</string>
+    <string name="whats_new_title">新功能</string>
+    <string name="whats_new_badge">新</string>
+    <plurals name="whats_new_row_supporting">
+        <item quantity="other">版本 %1$s，%2$d 项更改</item>
+    </plurals>
+    <string name="whats_new_updated_snackbar">已更新到版本 %1$s</string>
+    <string name="title_about_license">许可</string>
+    <string name="msg_license_english_only">仅英文原文具有法律约束力。</string>
+    <string name="label_licenses">开源许可</string>
+    <string name="desc_licenses">此应用使用的开源组件</string>
+    <string name="title_about_source">源代码</string>
+    <string name="msg_about_privacy">此应用无法访问互联网。活动由系统保存，并由管理帐号的应用同步。</string>
+
+    <!-- Widgets (SPEC §17) -->
+    <string name="widget_agenda_name">日程</string>
+    <string name="widget_agenda_description">按天显示即将开始的活动。</string>
+    <string name="widget_next_name">下一个活动</string>
+    <string name="widget_next_description">下一个活动及其时间和地点。</string>
+    <string name="widget_month_name">月</string>
+    <string name="widget_month_description">整月视图，有活动的日期带有标记。</string>
+    <string name="widget_upcoming_name">即将开始的活动</string>
+    <string name="widget_upcoming_description">下一个活动和再下一个活动。</string>
+    <string name="widget_upcoming_bare_name">即将开始的活动（无背景）</string>
+    <string name="widget_upcoming_bare_description">在壁纸上显示接下来的两个活动。</string>
+    <string name="widget_agenda_bare_name">日程（无背景）</string>
+    <string name="widget_agenda_bare_description">在壁纸上显示今天的活动。</string>
+    <string name="widget_all_day_short">全天</string>
+    <string name="widget_day_and_time">%1$s %2$s</string>
+    <string name="widget_tomorrow_lowercase">明天</string>
+    <string name="widget_nothing_planned">没有安排</string>
+    <string name="content_description_widget_event">%1$s，%2$s</string>
+    <string name="content_description_widget_new_event">新活动</string>
+    <string name="content_description_widget_open_day">在应用中打开%s</string>
+
+    <!-- Event link (LINK.md) -->
+    <string name="msg_link_copied">已复制链接</string>
+    <string name="content_description_open_link">打开链接</string>
+    <string name="hint_add_link">添加链接</string>
+    <string name="error_link_invalid">这不是网址。</string>
+
+    <!-- Guests from contacts -->
+    <string name="title_wizard_contacts">联系人</string>
+    <string name="msg_wizard_contacts_1">获得联系人访问权限后，活动的邀请对象会显示联系人中保存的姓名和照片。联系人信息不会离开手机。</string>
+    <string name="msg_wizard_contacts_2">没有访问权限时，邀请对象按邀请中的名称显示。</string>
+    <string name="button_allow_contacts">允许访问联系人</string>
+    <string name="label_contacts_access">从联系人显示邀请对象</string>
+    <string name="desc_contacts_on">已开启。姓名和照片来自联系人。</string>
+    <string name="desc_contacts_off">已关闭。邀请对象按邀请中的名称显示。</string>
+    <string name="label_avatar_colors">头像颜色</string>
+    <string name="label_avatar_colors_many">多彩</string>
+    <string name="label_avatar_colors_theme">仅主题颜色</string>
+    <string name="msg_address_copied">已复制地址</string>
+</resources>

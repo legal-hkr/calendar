@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">カレンダー</string>
+
+    <!-- Common -->
+    <string name="button_cancel">キャンセル</string>
+    <string name="button_close">閉じる</string>
+    <string name="button_copy">コピー</string>
+    <string name="button_restore">復元</string>
+    <string name="content_description_back">戻る</string>
+    <string name="msg_copied">コピーしました</string>
+    <string name="msg_no_browser">リンクを開くアプリがありません</string>
+
+    <!-- Calendar -->
+
+    <string name="label_day_header_today">今日 – %s</string>
+    <string name="label_day_header_tomorrow">明日 – %s</string>
+    <string name="label_all_day">終日</string>
+    <string name="label_until_time">%s まで</string>
+    <string name="label_day_of_days">%1$d 日目（全 %2$d 日）</string>
+    <string name="label_nothing_planned">予定はありません</string>
+    <string name="label_state_tentative">仮承諾</string>
+    <string name="label_state_canceled">キャンセル済み</string>
+    <string name="label_no_title">（タイトルなし）</string>
+    <string name="msg_no_calendars">このスマートフォンにはまだカレンダーがありません</string>
+    <string name="content_description_go_to_date">日付に移動</string>
+    <string name="title_go_to_date">日付に移動</string>
+    <string name="button_go">移動</string>
+    <string name="content_description_today">今日</string>
+    <string name="content_description_view_menu">表示とメニュー</string>
+    <string name="menu_view_month">月</string>
+    <string name="menu_view_week">週</string>
+    <string name="menu_view_day">日</string>
+    <string name="menu_view_agenda">スケジュール</string>
+    <string name="menu_event_list">予定リスト</string>
+
+    <!-- Event page -->
+    <string name="label_event_ends">終了: %s</string>
+    <string name="label_time_zone_value">タイムゾーン: %s</string>
+    <string name="content_description_directions">経路</string>
+    <string name="msg_place_copied">場所をコピーしました</string>
+    <string name="label_guests_count">ゲスト（%d）</string>
+    <string name="msg_guests_organizer">主催者: %s</string>
+    <string name="msg_guests_summary">承諾: %1$d、未回答: %2$d</string>
+    <string name="label_guest_accepted">承諾</string>
+    <string name="label_guest_tentative">仮承諾</string>
+    <string name="label_guest_declined">辞退</string>
+    <string name="label_guest_no_answer">未回答</string>
+    <string name="label_guest_organizer">主催者</string>
+    <string name="label_availability_value">予定の有無: %s</string>
+    <string name="label_visibility_value">公開設定: %s</string>
+    <string name="label_status_value">ステータス: %s</string>
+    <string name="label_free">予定なし</string>
+    <string name="label_visibility_private">非公開</string>
+    <string name="label_status_tentative">仮</string>
+    <string name="label_description">説明</string>
+    <string name="button_show_more">もっと見る</string>
+    <string name="button_show_less">閉じる</string>
+    <string name="msg_read_only_event">読み取り専用のカレンダーです。この予定は変更も削除もできません。</string>
+    <string name="label_going">参加しますか？</string>
+    <string name="button_answer_yes">はい</string>
+    <string name="button_answer_maybe">未定</string>
+    <string name="button_answer_no">いいえ</string>
+    <string name="msg_answer_saved">回答を保存しました。次回の同期時に送信されます。</string>
+    <string name="button_edit">編集</string>
+    <string name="button_duplicate">複製</string>
+    <string name="content_description_share">共有</string>
+    <string name="content_description_delete">削除</string>
+    <string name="menu_share_file">ファイルとして（ICS）</string>
+    <string name="menu_share_text">テキストとして</string>
+    <string name="msg_event_deleted">予定を削除しました</string>
+    <string name="button_undo">元に戻す</string>
+    <string name="title_which_events_change">どの予定を変更しますか？</string>
+    <string name="title_which_events_delete">どの予定を削除しますか？</string>
+    <string name="label_scope_this">この予定のみ</string>
+    <string name="label_scope_following">これ以降のすべての予定</string>
+    <string name="label_scope_all">すべての予定</string>
+
+    <!-- Editor -->
+    <string name="title_new_event">新しい予定</string>
+    <string name="title_edit_event">予定を編集</string>
+    <string name="button_save">保存</string>
+    <string name="button_done">完了</string>
+    <string name="label_title">タイトル</string>
+    <string name="label_start">開始</string>
+    <string name="label_end">終了</string>
+    <string name="label_today">今日</string>
+    <string name="label_tomorrow">明日</string>
+    <string name="label_in_a_week">1 週間後</string>
+    <string name="label_calendar">カレンダー</string>
+    <string name="hint_add_place">場所を追加</string>
+    <string name="hint_add_description">説明を追加</string>
+    <string name="label_more_options">その他のオプション</string>
+    <string name="desc_more_options">タイムゾーン、予定の有無、公開設定</string>
+    <string name="label_time_zone">タイムゾーン</string>
+    <string name="hint_search_time_zone">場所で検索</string>
+    <string name="label_availability">予定の有無</string>
+    <string name="label_visibility">公開設定</string>
+    <string name="label_busy">予定あり</string>
+    <string name="label_visibility_default">デフォルト</string>
+    <string name="msg_event_saved">予定を保存しました</string>
+    <string name="title_discard_changes">変更を破棄しますか？</string>
+    <string name="button_discard">破棄</string>
+    <string name="button_keep_editing">編集を続ける</string>
+    <string name="label_calendar_hidden">アプリで非表示</string>
+    <string name="desc_calendar_other_account">別のアカウントです。予定を複製するとそちらにコピーできます。</string>
+    <string name="desc_calendar_stays">繰り返しの予定やゲストのいる予定は元のカレンダーに残ります。複製するとそちらにコピーできます。</string>
+    <string name="title_event_changed">この予定は編集中に変更されました</string>
+    <string name="msg_event_changed">編集中に同期によって変更されました。</string>
+    <string name="button_save_my_version">自分の版を保存</string>
+    <string name="button_discard_my_changes">自分の変更を破棄</string>
+    <string name="title_event_vanished">この予定は編集中に削除されました</string>
+    <string name="button_save_as_new">新しい予定として保存</string>
+    <string name="error_save_failed">予定を保存できませんでした</string>
+    <string name="button_show">表示</string>
+
+    <!-- Repetition -->
+    <string name="title_repetition">繰り返し</string>
+    <string name="label_repeat_none">繰り返さない</string>
+    <string name="label_repeat_custom">カスタム…</string>
+    <string name="label_repeat_other">カスタムのルールで繰り返す</string>
+    <string name="desc_rule_not_editable">このルールはここでは編集できません。置き換えない限りそのまま残ります。</string>
+    <string name="label_every">間隔</string>
+    <string name="label_unit">単位</string>
+    <plurals name="label_unit_days">
+        <item quantity="other">日</item>
+    </plurals>
+    <plurals name="label_unit_weeks">
+        <item quantity="other">週</item>
+    </plurals>
+    <plurals name="label_unit_months">
+        <item quantity="other">か月</item>
+    </plurals>
+    <plurals name="label_unit_years">
+        <item quantity="other">年</item>
+    </plurals>
+    <string name="label_weekdays">曜日</string>
+    <string name="label_on_day_of_month">%d 日</string>
+    <string name="label_on_nth_weekday">%1$s%2$s</string>
+    <string name="label_ordinal_first">第1</string>
+    <string name="label_ordinal_first_feminine">第1</string>
+    <string name="label_ordinal_second">第2</string>
+    <string name="label_ordinal_second_feminine">第2</string>
+    <string name="label_ordinal_third">第3</string>
+    <string name="label_ordinal_third_feminine">第3</string>
+    <string name="label_ordinal_fourth">第4</string>
+    <string name="label_ordinal_fourth_feminine">第4</string>
+    <string name="label_ordinal_last">最終</string>
+    <string name="label_ordinal_last_feminine">最終</string>
+    <string name="label_on_monday">月曜日</string>
+    <string name="label_on_tuesday">火曜日</string>
+    <string name="label_on_wednesday">水曜日</string>
+    <string name="label_on_thursday">木曜日</string>
+    <string name="label_on_friday">金曜日</string>
+    <string name="label_on_saturday">土曜日</string>
+    <string name="label_on_sunday">日曜日</string>
+    <string name="label_ends">終了</string>
+    <string name="label_ends_never">なし</string>
+    <string name="label_ends_on_date">日付を指定</string>
+    <string name="label_ends_after_count">回数を指定</string>
+    <string name="label_occurrences">回数</string>
+    <string name="error_interval_range">1～999 の数字を入力してください</string>
+    <string name="error_pick_weekday">曜日を 1 つ以上選択してください</string>
+    <string name="rule_daily">毎日</string>
+    <plurals name="rule_every_n_days">
+        <item quantity="other">%d 日ごと</item>
+    </plurals>
+    <string name="rule_weekly">毎週%s</string>
+    <plurals name="rule_every_n_weeks">
+        <item quantity="other">%1$d 週間ごとの%2$s</item>
+    </plurals>
+    <string name="rule_monthly_day">毎月 %d 日</string>
+    <plurals name="rule_every_n_months_day">
+        <item quantity="other">%1$d か月ごとの %2$d 日</item>
+    </plurals>
+    <string name="rule_monthly_nth">毎月%1$s%2$s</string>
+    <plurals name="rule_every_n_months_nth">
+        <item quantity="other">%1$d か月ごとの%2$s%3$s</item>
+    </plurals>
+    <string name="rule_yearly">毎年 %s</string>
+    <plurals name="rule_every_n_years">
+        <item quantity="other">%1$d 年ごとの %2$s</item>
+    </plurals>
+    <string name="rule_list_and">%1$s、%2$s</string>
+    <string name="rule_list_comma">%1$s、%2$s</string>
+    <string name="rule_until">%sまで</string>
+    <string name="rule_until_capitalized">%sまで</string>
+    <plurals name="rule_count">
+        <item quantity="other">%d 回</item>
+    </plurals>
+    <string name="rule_with_end">%1$s、%2$s</string>
+
+    <!-- Reminders in the editor -->
+    <string name="label_reminders">リマインダー</string>
+    <string name="button_add_reminder">リマインダーを追加</string>
+    <string name="content_description_remove_reminder">リマインダーを削除</string>
+    <string name="title_reminder">リマインダー</string>
+    <string name="label_reminder_at_start">開始時</string>
+    <plurals name="label_reminder_minutes_before">
+        <item quantity="other">%d 分前</item>
+    </plurals>
+    <plurals name="label_reminder_hours_before">
+        <item quantity="other">%d 時間前</item>
+    </plurals>
+    <plurals name="label_reminder_days_before">
+        <item quantity="other">%d 日前</item>
+    </plurals>
+    <plurals name="label_reminder_weeks_before">
+        <item quantity="other">%d 週間前</item>
+    </plurals>
+    <string name="label_reminder_on_day_at">当日の %s</string>
+    <string name="label_reminder_day_before_at">前日の %s</string>
+    <plurals name="label_reminder_days_before_at">
+        <item quantity="other">%1$d 日前の %2$s</item>
+    </plurals>
+    <string name="label_reminder_week_before_at">1 週間前の %s</string>
+    <string name="label_custom">カスタム</string>
+    <string name="label_how_long_before">何分前・何時間前</string>
+    <plurals name="label_unit_minutes">
+        <item quantity="other">分</item>
+    </plurals>
+    <plurals name="label_unit_hours">
+        <item quantity="other">時間</item>
+    </plurals>
+    <string name="button_add">追加</string>
+
+    <!-- Reminder notifications -->
+    <string name="channel_reminders">予定のリマインダー</string>
+    <string name="channel_reminders_description">予定に設定した時刻に表示される通知。</string>
+    <string name="notification_time_and_place">%1$s、%2$s</string>
+    <string name="notification_day_and_time">%1$s、%2$s</string>
+    <string name="notification_action_snooze">スヌーズ</string>
+    <string name="notification_action_directions">経路</string>
+    <string name="notification_group_summary">リマインダー: %d</string>
+    <string name="notification_summary_line">%1$s %2$s</string>
+
+    <!-- First run: reminders -->
+    <string name="title_wizard_reminders">リマインダー</string>
+    <string name="msg_wizard_reminders_1">このアプリは予定を通知でお知らせします。通知が許可されていないと、リマインダーは表示されません。</string>
+    <string name="msg_wizard_reminders_2">音とバイブレーションはシステム設定で変更できます。</string>
+    <string name="button_turn_on_notifications">通知をオンにする</string>
+    <string name="button_not_now">後で</string>
+
+    <!-- Settings › Reminders -->
+    <string name="label_settings_reminders">リマインダー</string>
+    <string name="desc_settings_reminders">スヌーズ、音</string>
+    <string name="title_problem_notifications">リマインダーが表示されません</string>
+    <string name="msg_problem_notifications_off">アプリの通知がオフのため、リマインダーは表示されません。</string>
+    <string name="title_problem_reminders">リマインダーが遅れる可能性があります</string>
+    <string name="msg_problem_background">システムがアプリのバックグラウンド動作を制限しています。</string>
+    <string name="button_remove_restriction">制限を解除</string>
+    <string name="label_check_notifications">通知</string>
+    <string name="label_check_on">オン</string>
+    <string name="label_check_off">オフ</string>
+    <string name="label_check_background">バックグラウンド動作</string>
+    <string name="label_check_unrestricted">制限なし</string>
+    <string name="label_check_restricted">制限あり</string>
+    <string name="label_snooze">スヌーズ</string>
+    <string name="label_sound_vibration">音とバイブレーション</string>
+    <string name="label_system_settings">システム設定</string>
+    <plurals name="label_minutes">
+        <item quantity="other">%d 分</item>
+    </plurals>
+    <plurals name="label_hours">
+        <item quantity="other">%d 時間</item>
+    </plurals>
+
+    <!-- Settings › View and Settings › Events -->
+    <string name="label_settings_view">表示</string>
+    <string name="desc_settings_view">起動時の表示、週、過去の予定</string>
+    <string name="label_settings_events">予定</string>
+    <string name="desc_settings_events">デフォルトのカレンダー、長さ、リマインダー</string>
+    <string name="label_view_on_start">起動時の表示</string>
+    <string name="label_view_last_used">前回の表示</string>
+    <string name="label_first_day_of_week">週の始まり</string>
+    <string name="label_first_day_system">システムのデフォルト（%s）</string>
+    <string name="label_first_hour">1 日の開始時刻</string>
+    <string name="label_week_numbers">週番号</string>
+    <string name="label_dim_past">過去の予定を薄く表示</string>
+    <string name="label_show_declined">辞退した予定を表示</string>
+    <string name="label_state_declined">辞退</string>
+    <string name="label_default_calendar">デフォルトのカレンダー</string>
+    <string name="label_calendar_last_used">前回使用したカレンダー</string>
+    <string name="label_default_length">デフォルトの長さ</string>
+    <string name="label_length_hour_and_half">1.5 時間</string>
+    <string name="label_reminders_timed">時刻指定の予定のリマインダー</string>
+    <string name="label_reminders_all_day">終日の予定のリマインダー</string>
+
+    <!-- Search -->
+    <string name="content_description_search">検索</string>
+    <string name="hint_search">予定を検索</string>
+    <string name="content_description_clear">クリア</string>
+    <string name="label_upcoming">今後</string>
+    <string name="label_past">過去</string>
+    <string name="msg_no_events_found">予定が見つかりません</string>
+
+    <!-- Local calendars -->
+    <string name="button_create_calendar">カレンダーを作成</string>
+    <string name="msg_local_calendar">ローカル カレンダーです。このスマートフォンにのみ存在し、同期されません。</string>
+    <string name="label_name">名前</string>
+    <string name="label_color">色</string>
+    <string name="label_show_in_calendar">アプリで表示</string>
+    <string name="label_backup_group">バックアップ</string>
+    <string name="label_export_ics">ICS ファイルにエクスポート</string>
+    <string name="desc_export_ics">このカレンダーの予定のコピーを残す唯一の方法です</string>
+    <string name="msg_calendar_exported">カレンダーをエクスポートしました</string>
+    <string name="error_export_failed">ファイルを書き込めませんでした。</string>
+    <string name="button_delete_calendar">カレンダーを削除</string>
+    <string name="title_delete_calendar"><![CDATA[カレンダー <b>%s</b> を削除しますか？]]></string>
+    <plurals name="msg_delete_calendar">
+        <item quantity="other">カレンダーとその %d 件の予定がこのスマートフォンから削除されます。この操作は元に戻せません。事前に ICS ファイルにエクスポートしてコピーを保存できます。</item>
+    </plurals>
+    <string name="button_delete">削除</string>
+    <string name="msg_calendar_deleted">カレンダーを削除しました</string>
+    <string name="title_create_calendar">カレンダーを作成</string>
+    <string name="title_rename_calendar">カレンダー名を変更</string>
+    <string name="button_create">作成</string>
+    <string name="error_calendar_name_empty">名前を入力してください</string>
+    <string name="error_calendar_name_taken">この名前のローカル カレンダーはすでにあります</string>
+    <string name="msg_no_calendars_note">ここで作成したカレンダーはこのスマートフォンにのみ存在します。アカウントは DAVx⁵ などの同期アプリで追加します。</string>
+
+    <!-- Backup and restore; first run: calendars found -->
+    <string name="title_backup">バックアップと復元</string>
+    <string name="desc_backup_row">設定とカレンダーの色を 1 つのファイルに</string>
+    <string name="msg_backup_intro">バックアップには、設定と各カレンダーの色と表示状態が含まれます。</string>
+    <string name="msg_backup_note">予定はバックアップに含まれません。予定はシステムに保存され、アカウントを管理するアプリによって同期されます。ローカル カレンダーは［カレンダー］で ICS ファイルにエクスポートできます。</string>
+    <string name="label_create_backup">バックアップを作成</string>
+    <string name="label_last_backup">前回のバックアップ: %s</string>
+    <string name="label_no_backup">バックアップはまだありません</string>
+    <string name="label_saving_backup">保存しています…</string>
+    <string name="label_restore_backup">バックアップから復元</string>
+    <string name="desc_restore_backup">設定とカレンダーの色を置き換えます</string>
+    <string name="msg_backup_saved"><![CDATA[バックアップを <b>%s</b> として保存しました]]></string>
+    <string name="error_backup_write"><![CDATA[<b>%s</b> を書き込めませんでした。]]></string>
+    <string name="error_backup_not_ours"><![CDATA[<b>%s</b> はこのアプリのバックアップではありません。]]></string>
+    <string name="error_backup_newer">このバックアップは新しいバージョンのアプリで作成されました。復元するにはアプリを更新してください。</string>
+    <string name="error_backup_unreadable"><![CDATA[<b>%s</b> を読み込めませんでした。]]></string>
+    <string name="title_restore_confirm">このバックアップを復元しますか？</string>
+    <string name="msg_restore_from"><![CDATA[<b>%1$s</b> – %2$s にバージョン %3$s で作成]]></string>
+    <plurals name="msg_restore_summary">
+        <item quantity="other">%d 個のカレンダーの色と表示状態。現在の設定と色は置き換えられます。</item>
+    </plurals>
+    <string name="msg_restored">設定とカレンダーの色を復元しました</string>
+    <string name="title_wizard_found">見つかったカレンダー</string>
+    <string name="msg_wizard_found">色と表示状態は後で設定から変更できます。</string>
+    <string name="button_start">開始</string>
+    <string name="button_restore_backup">バックアップから復元</string>
+    <string name="button_skip">スキップ</string>
+
+    <!-- Import from a file -->
+    <string name="label_settings_import">ファイルからインポート</string>
+    <string name="title_import">ファイルからインポート</string>
+    <string name="label_file"><![CDATA[ファイル: <b>%s</b>]]></string>
+    <string name="label_file_events"><![CDATA[ファイル: <b>%1$s</b>（%2$s）]]></string>
+    <plurals name="label_events_count">
+        <item quantity="other">%d 件の予定</item>
+    </plurals>
+    <string name="button_add_to_calendar">カレンダーに追加</string>
+    <string name="label_reminders_default">デフォルト: %s</string>
+    <string name="label_reminders_usual">デフォルト</string>
+    <string name="label_reminders_none">なし</string>
+    <string name="label_reminders_from_file">ファイルの設定</string>
+    <string name="label_select_all">すべて</string>
+    <string name="label_selected_of">選択済み: %1$d / %2$d</string>
+    <string name="msg_event_added">予定を追加しました</string>
+    <string name="msg_events_added">追加した予定: %d</string>
+    <string name="error_import_nothing_added">予定を追加できませんでした。</string>
+    <string name="error_import_unreadable_title">ファイルを読み込めません</string>
+    <string name="error_import_unreadable">有効な ICS ファイルではないか、破損しています。もう一度ダウンロードするか、別のファイルを選択してください。</string>
+    <string name="error_import_no_events_title">ファイルに予定がありません</string>
+    <string name="error_import_no_events">このファイルにはタスクか空き時間の情報しか含まれていません。このアプリがインポートできるのは予定のみです。</string>
+    <string name="error_import_no_calendar_title">予定を追加できるカレンダーがありません</string>
+    <string name="error_import_no_calendar">このスマートフォンのカレンダーはすべて読み取り専用です。予定をインポートするには、ローカル カレンダーを作成してください。</string>
+    <string name="button_choose_another_file">別のファイルを選択</string>
+
+    <!-- Import: events the calendar already has -->
+    <string name="msg_import_exists"><![CDATA[この予定はすでにカレンダー <b>%s</b> にあります。ファイルには別の版が含まれています。]]></string>
+    <string name="msg_import_exists_same"><![CDATA[この予定はすでにカレンダー <b>%s</b> にあります。]]></string>
+    <string name="label_was_value">%1$s（変更前: %2$s）</string>
+    <string name="label_update_saved_event">保存済みの予定を更新</string>
+    <string name="desc_update_saved_event">リマインダーは変更されません</string>
+    <string name="label_add_as_copy">コピーとして追加</string>
+    <string name="desc_add_as_copy">カレンダーに同じ予定が 2 つになります</string>
+    <string name="button_update_event">予定を更新</string>
+    <string name="msg_import_canceled"><![CDATA[主催者がこの予定をキャンセルしました。予定はカレンダー <b>%s</b> に保存されています。]]></string>
+    <string name="label_mark_canceled">キャンセル済みにする</string>
+    <string name="desc_mark_canceled">取り消し線付きでカレンダーに残ります</string>
+    <string name="label_remove_from_calendar">カレンダーから削除</string>
+    <string name="desc_remove_from_calendar">削除直後なら元に戻せます</string>
+    <string name="button_remove_event">予定を削除</string>
+    <string name="msg_event_updated">予定を更新しました</string>
+    <string name="msg_event_marked_canceled">予定をキャンセル済みにしました</string>
+    <string name="msg_import_done">追加: %1$d、更新: %2$d</string>
+    <string name="label_import_will_update">更新されます</string>
+    <string name="label_import_already">カレンダーに登録済み</string>
+    <string name="label_import_will_cancel">キャンセル済みになります</string>
+    <string name="error_import_cancel_unknown_title">キャンセルする予定がありません</string>
+    <string name="error_import_cancel_unknown">このファイルは、カレンダーにない予定をキャンセルしようとしています。</string>
+
+    <!-- First run and calendar access -->
+    <string name="title_wizard_access">カレンダーへのアクセス</string>
+    <string name="msg_wizard_access_1">このアプリは、このスマートフォンに保存された予定を表示・変更します。アクセスがないと予定を 1 つも表示できません。</string>
+    <string name="msg_wizard_access_2">このアプリはインターネットに接続しません。予定はシステムに保存され、DAVx⁵ などのアカウントを管理するアプリによって同期されます。</string>
+    <string name="button_allow_access">アクセスを許可</string>
+    <string name="msg_no_access">このアプリはスマートフォンのカレンダーにアクセスできません</string>
+    <string name="button_open_app_settings">アプリの設定を開く</string>
+    <string name="msg_no_access_note">アクセスはシステム設定の［権限］›［カレンダー］でオンにできます。</string>
+
+    <!-- Calendars and their colors -->
+    <string name="title_calendars">カレンダー</string>
+    <string name="label_on_this_phone">このスマートフォン</string>
+    <string name="label_read_only">読み取り専用</string>
+    <string name="label_not_synced">同期なし</string>
+    <string name="title_color_of">色: %s</string>
+    <string name="color_red">赤</string>
+    <string name="color_orange">オレンジ</string>
+    <string name="color_amber">アンバー</string>
+    <string name="color_olive">オリーブ</string>
+    <string name="color_green">緑</string>
+    <string name="color_teal">ティール</string>
+    <string name="color_sky">スカイブルー</string>
+    <string name="color_blue">青</string>
+    <string name="color_violet">バイオレット</string>
+    <string name="color_magenta">マゼンタ</string>
+    <string name="color_raspberry">ラズベリー</string>
+    <string name="color_graphite">グラファイト</string>
+
+    <!-- Settings -->
+    <string name="title_settings">設定</string>
+    <string name="content_description_settings">設定</string>
+    <string name="title_settings_group_app">アプリ</string>
+    <string name="title_settings_group_data">データ</string>
+
+    <!-- Settings › Language -->
+    <string name="title_settings_language">言語</string>
+    <string name="language_system_default">システムのデフォルト</string>
+
+    <!-- Settings › Reset -->
+    <string name="title_settings_reset">リセット</string>
+    <string name="desc_settings_reset_row">予定はそのまま残ります</string>
+    <string name="desc_settings_reset">すべての設定がデフォルトに戻り、アプリはシステムの言語で表示されます。予定はそのまま残ります。</string>
+    <string name="button_restore_defaults">デフォルトに戻す</string>
+    <string name="title_confirm_restore_defaults">デフォルトに戻しますか？</string>
+    <string name="msg_confirm_restore_defaults">すべての設定がデフォルトに戻り、アプリはシステムの言語で表示されます。予定は変更されません。</string>
+    <string name="msg_defaults_restored">デフォルトの設定に戻しました</string>
+
+    <!-- Settings › About -->
+    <string name="title_settings_about">このアプリについて</string>
+    <string name="label_version_value">バージョン %s</string>
+    <string name="whats_new_title">新機能</string>
+    <string name="whats_new_badge">NEW</string>
+    <plurals name="whats_new_row_supporting">
+        <item quantity="other">バージョン %1$s、%2$d 件の変更</item>
+    </plurals>
+    <string name="whats_new_updated_snackbar">バージョン %1$s に更新しました</string>
+    <string name="title_about_license">ライセンス</string>
+    <string name="msg_license_english_only">法的拘束力を持つのは英語の原文のみです。</string>
+    <string name="label_licenses">オープンソース ライセンス</string>
+    <string name="desc_licenses">このアプリで使用しているオープンソース コンポーネント</string>
+    <string name="title_about_source">ソースコード</string>
+    <string name="msg_about_privacy">このアプリはインターネットにアクセスしません。予定はシステムに保存され、アカウントを管理するアプリによって同期されます。</string>
+
+    <!-- Widgets (SPEC §17) -->
+    <string name="widget_agenda_name">スケジュール</string>
+    <string name="widget_agenda_description">今後の予定を日ごとに表示します。</string>
+    <string name="widget_next_name">次の予定</string>
+    <string name="widget_next_description">次の予定を時刻と場所付きで表示します。</string>
+    <string name="widget_month_name">月</string>
+    <string name="widget_month_description">予定のある日に印の付いた月表示です。</string>
+    <string name="widget_upcoming_name">今後の予定</string>
+    <string name="widget_upcoming_description">次の予定とその次の予定を表示します。</string>
+    <string name="widget_upcoming_bare_name">今後の予定（背景なし）</string>
+    <string name="widget_upcoming_bare_description">次の 2 件の予定を壁紙の上に表示します。</string>
+    <string name="widget_agenda_bare_name">スケジュール（背景なし）</string>
+    <string name="widget_agenda_bare_description">今日の予定を壁紙の上に表示します。</string>
+    <string name="widget_all_day_short">終日</string>
+    <string name="widget_day_and_time">%1$s %2$s</string>
+    <string name="widget_tomorrow_lowercase">明日</string>
+    <string name="widget_nothing_planned">予定はありません</string>
+    <string name="content_description_widget_event">%1$s、%2$s</string>
+    <string name="content_description_widget_new_event">新しい予定</string>
+    <string name="content_description_widget_open_day">%s をアプリで開く</string>
+
+    <!-- Event link (LINK.md) -->
+    <string name="msg_link_copied">リンクをコピーしました</string>
+    <string name="content_description_open_link">リンクを開く</string>
+    <string name="hint_add_link">リンクを追加</string>
+    <string name="error_link_invalid">ウェブアドレスではありません。</string>
+
+    <!-- Guests from contacts -->
+    <string name="title_wizard_contacts">連絡先</string>
+    <string name="msg_wizard_contacts_1">連絡先へのアクセスを許可すると、予定のゲストが連絡先に保存された名前と写真で表示されます。連絡先はスマートフォンの外に出ません。</string>
+    <string name="msg_wizard_contacts_2">アクセスがない場合、ゲストは招待状の名前で表示されます。</string>
+    <string name="button_allow_contacts">連絡先へのアクセスを許可</string>
+    <string name="label_contacts_access">連絡先のゲスト情報</string>
+    <string name="desc_contacts_on">オン。名前と写真は連絡先から取得します。</string>
+    <string name="desc_contacts_off">オフ。ゲストは招待状の名前で表示されます。</string>
+    <string name="label_avatar_colors">アバターの色</string>
+    <string name="label_avatar_colors_many">カラフル</string>
+    <string name="label_avatar_colors_theme">テーマの色のみ</string>
+    <string name="msg_address_copied">住所をコピーしました</string>
+</resources>

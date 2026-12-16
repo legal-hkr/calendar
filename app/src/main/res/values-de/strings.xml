@@ -1,0 +1,525 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kalender</string>
+
+    <!-- Common -->
+    <string name="button_cancel">Abbrechen</string>
+    <string name="button_close">Schließen</string>
+    <string name="button_copy">Kopieren</string>
+    <string name="button_restore">Wiederherstellen</string>
+    <string name="content_description_back">Zurück</string>
+    <string name="msg_copied">Kopiert</string>
+    <string name="msg_no_browser">Keine App zum Öffnen des Links</string>
+
+    <!-- Calendar -->
+
+    <string name="label_day_header_today">Heute – %s</string>
+    <string name="label_day_header_tomorrow">Morgen – %s</string>
+    <string name="label_all_day">Ganztägig</string>
+    <string name="label_until_time">bis %s</string>
+    <string name="label_day_of_days">Tag %1$d von %2$d</string>
+    <string name="label_nothing_planned">Nichts geplant</string>
+    <string name="label_state_tentative">Vorläufig zugesagt</string>
+    <string name="label_state_canceled">Abgesagt</string>
+    <string name="label_no_title">(Kein Titel)</string>
+    <string name="msg_no_calendars">Noch keine Kalender auf diesem Telefon</string>
+    <string name="content_description_go_to_date">Zu Datum springen</string>
+    <string name="title_go_to_date">Zu Datum springen</string>
+    <string name="button_go">Los</string>
+    <string name="content_description_today">Heute</string>
+    <string name="content_description_view_menu">Ansicht und Menü</string>
+    <string name="menu_view_month">Monat</string>
+    <string name="menu_view_week">Woche</string>
+    <string name="menu_view_day">Tag</string>
+    <string name="menu_view_agenda">Terminübersicht</string>
+    <string name="menu_event_list">Terminliste</string>
+
+    <!-- Event page -->
+    <string name="label_event_ends">Ende: %s</string>
+    <string name="label_time_zone_value">Zeitzone: %s</string>
+    <string name="content_description_directions">Route</string>
+    <string name="msg_place_copied">Ort kopiert</string>
+    <string name="label_guests_count">Gäste (%d)</string>
+    <string name="msg_guests_organizer">Organisiert von %s.</string>
+    <string name="msg_guests_summary">Zugesagt: %1$d, keine Antwort: %2$d.</string>
+    <string name="label_guest_accepted">zugesagt</string>
+    <string name="label_guest_tentative">vorläufig zugesagt</string>
+    <string name="label_guest_declined">abgesagt</string>
+    <string name="label_guest_no_answer">keine Antwort</string>
+    <string name="label_guest_organizer">Organisator</string>
+    <string name="label_availability_value">Verfügbarkeit: %s</string>
+    <string name="label_visibility_value">Sichtbarkeit: %s</string>
+    <string name="label_status_value">Status: %s</string>
+    <string name="label_free">Frei</string>
+    <string name="label_visibility_private">Privat</string>
+    <string name="label_status_tentative">Vorläufig</string>
+    <string name="label_description">Beschreibung</string>
+    <string name="button_show_more">Mehr anzeigen</string>
+    <string name="button_show_less">Weniger anzeigen</string>
+    <string name="msg_read_only_event">Schreibgeschützter Kalender. Dieser Termin kann nicht geändert oder gelöscht werden.</string>
+    <string name="label_going">Teilnehmen?</string>
+    <string name="button_answer_yes">Ja</string>
+    <string name="button_answer_maybe">Vielleicht</string>
+    <string name="button_answer_no">Nein</string>
+    <string name="msg_answer_saved">Antwort gespeichert. Sie wird bei der nächsten Synchronisierung gesendet.</string>
+    <string name="button_edit">Bearbeiten</string>
+    <string name="button_duplicate">Duplizieren</string>
+    <string name="content_description_share">Teilen</string>
+    <string name="content_description_delete">Löschen</string>
+    <string name="menu_share_file">Als Datei (ICS)</string>
+    <string name="menu_share_text">Als Text</string>
+    <string name="msg_event_deleted">Termin gelöscht</string>
+    <string name="button_undo">Rückgängig</string>
+    <string name="title_which_events_change">Welche Termine ändern?</string>
+    <string name="title_which_events_delete">Welche Termine löschen?</string>
+    <string name="label_scope_this">Nur diesen Termin</string>
+    <string name="label_scope_following">Diesen und alle folgenden Termine</string>
+    <string name="label_scope_all">Alle Termine</string>
+
+    <!-- Editor -->
+    <string name="title_new_event">Neuer Termin</string>
+    <string name="title_edit_event">Termin bearbeiten</string>
+    <string name="button_save">Speichern</string>
+    <string name="button_done">Fertig</string>
+    <string name="label_title">Titel</string>
+    <string name="label_start">Beginn</string>
+    <string name="label_end">Ende</string>
+    <string name="label_today">Heute</string>
+    <string name="label_tomorrow">Morgen</string>
+    <string name="label_in_a_week">In einer Woche</string>
+    <string name="label_calendar">Kalender</string>
+    <string name="hint_add_place">Ort hinzufügen</string>
+    <string name="hint_add_description">Beschreibung hinzufügen</string>
+    <string name="label_more_options">Weitere Optionen</string>
+    <string name="desc_more_options">Zeitzone, Verfügbarkeit, Sichtbarkeit</string>
+    <string name="label_time_zone">Zeitzone</string>
+    <string name="hint_search_time_zone">Nach Ort suchen</string>
+    <string name="label_availability">Verfügbarkeit</string>
+    <string name="label_visibility">Sichtbarkeit</string>
+    <string name="label_busy">Beschäftigt</string>
+    <string name="label_visibility_default">Standard</string>
+    <string name="msg_event_saved">Termin gespeichert</string>
+    <string name="title_discard_changes">Änderungen verwerfen?</string>
+    <string name="button_discard">Verwerfen</string>
+    <string name="button_keep_editing">Weiter bearbeiten</string>
+    <string name="label_calendar_hidden">In der App ausgeblendet</string>
+    <string name="desc_calendar_other_account">Anderes Konto. Den Termin duplizieren, um ihn dorthin zu kopieren.</string>
+    <string name="desc_calendar_stays">Ein wiederkehrender Termin oder einer mit Gästen bleibt in seinem Kalender. Zum Kopieren dorthin den Termin duplizieren.</string>
+    <string name="title_event_changed">Dieser Termin wurde inzwischen geändert</string>
+    <string name="msg_event_changed">Eine Synchronisierung hat ihn während der Bearbeitung geändert.</string>
+    <string name="button_save_my_version">Meine Version speichern</string>
+    <string name="button_discard_my_changes">Meine Änderungen verwerfen</string>
+    <string name="title_event_vanished">Dieser Termin wurde inzwischen gelöscht</string>
+    <string name="button_save_as_new">Als neuen Termin speichern</string>
+    <string name="error_save_failed">Der Termin konnte nicht gespeichert werden</string>
+    <string name="button_show">Anzeigen</string>
+
+    <!-- Repetition -->
+    <string name="title_repetition">Wiederholen</string>
+    <string name="label_repeat_none">Keine Wiederholung</string>
+    <string name="label_repeat_custom">Benutzerdefiniert…</string>
+    <string name="label_repeat_other">Wiederholt sich nach eigener Regel</string>
+    <string name="desc_rule_not_editable">Diese Regel kann hier nicht bearbeitet werden. Sie bleibt bestehen, bis sie ersetzt wird.</string>
+    <string name="label_every">Alle</string>
+    <string name="label_unit">Einheit</string>
+    <plurals name="label_unit_days">
+        <item quantity="one">Tag</item>
+        <item quantity="other">Tage</item>
+    </plurals>
+    <plurals name="label_unit_weeks">
+        <item quantity="one">Woche</item>
+        <item quantity="other">Wochen</item>
+    </plurals>
+    <plurals name="label_unit_months">
+        <item quantity="one">Monat</item>
+        <item quantity="other">Monate</item>
+    </plurals>
+    <plurals name="label_unit_years">
+        <item quantity="one">Jahr</item>
+        <item quantity="other">Jahre</item>
+    </plurals>
+    <string name="label_weekdays">Wochentage</string>
+    <string name="label_on_day_of_month">Am %d.</string>
+    <string name="label_on_nth_weekday">Am %1$s %2$s</string>
+    <string name="label_ordinal_first">ersten</string>
+    <string name="label_ordinal_first_feminine">ersten</string>
+    <string name="label_ordinal_second">zweiten</string>
+    <string name="label_ordinal_second_feminine">zweiten</string>
+    <string name="label_ordinal_third">dritten</string>
+    <string name="label_ordinal_third_feminine">dritten</string>
+    <string name="label_ordinal_fourth">vierten</string>
+    <string name="label_ordinal_fourth_feminine">vierten</string>
+    <string name="label_ordinal_last">letzten</string>
+    <string name="label_ordinal_last_feminine">letzten</string>
+    <string name="label_on_monday">Montag</string>
+    <string name="label_on_tuesday">Dienstag</string>
+    <string name="label_on_wednesday">Mittwoch</string>
+    <string name="label_on_thursday">Donnerstag</string>
+    <string name="label_on_friday">Freitag</string>
+    <string name="label_on_saturday">Samstag</string>
+    <string name="label_on_sunday">Sonntag</string>
+    <string name="label_ends">Endet</string>
+    <string name="label_ends_never">Nie</string>
+    <string name="label_ends_on_date">An einem Datum</string>
+    <string name="label_ends_after_count">Nach einer Anzahl von Terminen</string>
+    <string name="label_occurrences">Anzahl der Termine</string>
+    <string name="error_interval_range">Eine Zahl von 1 bis 999 eingeben</string>
+    <string name="error_pick_weekday">Mindestens einen Tag auswählen</string>
+    <string name="rule_daily">Täglich</string>
+    <plurals name="rule_every_n_days">
+        <item quantity="one">Täglich</item>
+        <item quantity="other">Alle %d Tage</item>
+    </plurals>
+    <string name="rule_weekly">Wöchentlich am %s</string>
+    <plurals name="rule_every_n_weeks">
+        <item quantity="one">Wöchentlich am %2$s</item>
+        <item quantity="other">Alle %1$d Wochen am %2$s</item>
+    </plurals>
+    <string name="rule_monthly_day">Monatlich am %d.</string>
+    <plurals name="rule_every_n_months_day">
+        <item quantity="one">Monatlich am %2$d.</item>
+        <item quantity="other">Alle %1$d Monate am %2$d.</item>
+    </plurals>
+    <string name="rule_monthly_nth">Monatlich am %1$s %2$s</string>
+    <plurals name="rule_every_n_months_nth">
+        <item quantity="one">Monatlich am %2$s %3$s</item>
+        <item quantity="other">Alle %1$d Monate am %2$s %3$s</item>
+    </plurals>
+    <string name="rule_yearly">Jährlich am %s</string>
+    <plurals name="rule_every_n_years">
+        <item quantity="one">Jährlich am %2$s</item>
+        <item quantity="other">Alle %1$d Jahre am %2$s</item>
+    </plurals>
+    <string name="rule_list_and">%1$s und %2$s</string>
+    <string name="rule_list_comma">%1$s, %2$s</string>
+    <string name="rule_until">bis %s</string>
+    <string name="rule_until_capitalized">Bis %s</string>
+    <plurals name="rule_count">
+        <item quantity="one">%d-mal</item>
+        <item quantity="other">%d-mal</item>
+    </plurals>
+    <string name="rule_with_end">%1$s, %2$s</string>
+
+    <!-- Reminders in the editor -->
+    <string name="label_reminders">Erinnerungen</string>
+    <string name="button_add_reminder">Erinnerung hinzufügen</string>
+    <string name="content_description_remove_reminder">Erinnerung entfernen</string>
+    <string name="title_reminder">Erinnerung</string>
+    <string name="label_reminder_at_start">Zu Beginn</string>
+    <plurals name="label_reminder_minutes_before">
+        <item quantity="one">%d Minute vorher</item>
+        <item quantity="other">%d Minuten vorher</item>
+    </plurals>
+    <plurals name="label_reminder_hours_before">
+        <item quantity="one">%d Stunde vorher</item>
+        <item quantity="other">%d Stunden vorher</item>
+    </plurals>
+    <plurals name="label_reminder_days_before">
+        <item quantity="one">%d Tag vorher</item>
+        <item quantity="other">%d Tage vorher</item>
+    </plurals>
+    <plurals name="label_reminder_weeks_before">
+        <item quantity="one">%d Woche vorher</item>
+        <item quantity="other">%d Wochen vorher</item>
+    </plurals>
+    <string name="label_reminder_on_day_at">Am selben Tag um %s</string>
+    <string name="label_reminder_day_before_at">Am Vortag um %s</string>
+    <plurals name="label_reminder_days_before_at">
+        <item quantity="one">%1$d Tag vorher um %2$s</item>
+        <item quantity="other">%1$d Tage vorher um %2$s</item>
+    </plurals>
+    <string name="label_reminder_week_before_at">1 Woche vorher um %s</string>
+    <string name="label_custom">Benutzerdefiniert</string>
+    <string name="label_how_long_before">Wie lange vorher</string>
+    <plurals name="label_unit_minutes">
+        <item quantity="one">Minute</item>
+        <item quantity="other">Minuten</item>
+    </plurals>
+    <plurals name="label_unit_hours">
+        <item quantity="one">Stunde</item>
+        <item quantity="other">Stunden</item>
+    </plurals>
+    <string name="button_add">Hinzufügen</string>
+
+    <!-- Reminder notifications -->
+    <string name="channel_reminders">Terminerinnerungen</string>
+    <string name="channel_reminders_description">Benachrichtigungen zu den in Terminen festgelegten Zeiten.</string>
+    <string name="notification_time_and_place">%1$s, %2$s</string>
+    <string name="notification_day_and_time">%1$s, %2$s</string>
+    <string name="notification_action_snooze">Später</string>
+    <string name="notification_action_directions">Route</string>
+    <string name="notification_group_summary">Erinnerungen: %d</string>
+    <string name="notification_summary_line">%1$s %2$s</string>
+
+    <!-- First run: reminders -->
+    <string name="title_wizard_reminders">Erinnerungen</string>
+    <string name="msg_wizard_reminders_1">Die App erinnert mit einer Benachrichtigung an Termine. Ohne Berechtigung für Benachrichtigungen erscheinen keine Erinnerungen.</string>
+    <string name="msg_wizard_reminders_2">Ton und Vibration werden in den Systemeinstellungen festgelegt.</string>
+    <string name="button_turn_on_notifications">Benachrichtigungen aktivieren</string>
+    <string name="button_not_now">Nicht jetzt</string>
+
+    <!-- Settings › Reminders -->
+    <string name="label_settings_reminders">Erinnerungen</string>
+    <string name="desc_settings_reminders">Später erinnern, Ton</string>
+    <string name="title_problem_notifications">Erinnerungen werden nicht angezeigt</string>
+    <string name="msg_problem_notifications_off">Die Benachrichtigungen der App sind aus, daher erscheinen keine Erinnerungen.</string>
+    <string name="title_problem_reminders">Erinnerungen kommen eventuell zu spät</string>
+    <string name="msg_problem_background">Das System schränkt die Hintergrundaktivität der App ein.</string>
+    <string name="button_remove_restriction">Einschränkung aufheben</string>
+    <string name="label_check_notifications">Benachrichtigungen</string>
+    <string name="label_check_on">An</string>
+    <string name="label_check_off">Aus</string>
+    <string name="label_check_background">Hintergrundaktivität</string>
+    <string name="label_check_unrestricted">Nicht eingeschränkt</string>
+    <string name="label_check_restricted">Eingeschränkt</string>
+    <string name="label_snooze">Später erinnern</string>
+    <string name="label_sound_vibration">Ton und Vibration</string>
+    <string name="label_system_settings">Systemeinstellungen</string>
+    <plurals name="label_minutes">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="label_hours">
+        <item quantity="one">%d Stunde</item>
+        <item quantity="other">%d Stunden</item>
+    </plurals>
+
+    <!-- Settings › View and Settings › Events -->
+    <string name="label_settings_view">Ansicht</string>
+    <string name="desc_settings_view">Startansicht, Woche, vergangene Termine</string>
+    <string name="label_settings_events">Termine</string>
+    <string name="desc_settings_events">Standardkalender, Dauer, Erinnerungen</string>
+    <string name="label_view_on_start">Ansicht beim Start</string>
+    <string name="label_view_last_used">Zuletzt verwendet</string>
+    <string name="label_first_day_of_week">Erster Tag der Woche</string>
+    <string name="label_first_day_system">Systemstandard (%s)</string>
+    <string name="label_first_hour">Erste Stunde des Tages</string>
+    <string name="label_week_numbers">Kalenderwochen</string>
+    <string name="label_dim_past">Vergangene Termine abblenden</string>
+    <string name="label_show_declined">Abgesagte Termine anzeigen</string>
+    <string name="label_state_declined">Abgesagt</string>
+    <string name="label_default_calendar">Standardkalender</string>
+    <string name="label_calendar_last_used">Zuletzt verwendet</string>
+    <string name="label_default_length">Standarddauer</string>
+    <string name="label_length_hour_and_half">1,5 Stunden</string>
+    <string name="label_reminders_timed">Erinnerungen für Termine mit Uhrzeit</string>
+    <string name="label_reminders_all_day">Erinnerungen für ganztägige Termine</string>
+
+    <!-- Search -->
+    <string name="content_description_search">Suchen</string>
+    <string name="hint_search">Termine suchen</string>
+    <string name="content_description_clear">Löschen</string>
+    <string name="label_upcoming">Anstehend</string>
+    <string name="label_past">Vergangen</string>
+    <string name="msg_no_events_found">Keine Termine gefunden</string>
+
+    <!-- Local calendars -->
+    <string name="button_create_calendar">Kalender erstellen</string>
+    <string name="msg_local_calendar">Lokaler Kalender. Er existiert nur auf diesem Telefon und wird nicht synchronisiert.</string>
+    <string name="label_name">Name</string>
+    <string name="label_color">Farbe</string>
+    <string name="label_show_in_calendar">In der App anzeigen</string>
+    <string name="label_backup_group">Sicherung</string>
+    <string name="label_export_ics">In ICS-Datei exportieren</string>
+    <string name="desc_export_ics">Die einzige Möglichkeit, eine Kopie der Termine dieses Kalenders aufzubewahren</string>
+    <string name="msg_calendar_exported">Kalender exportiert</string>
+    <string name="error_export_failed">Die Datei konnte nicht geschrieben werden.</string>
+    <string name="button_delete_calendar">Kalender löschen</string>
+    <string name="title_delete_calendar"><![CDATA[Kalender <b>%s</b> löschen?]]></string>
+    <plurals name="msg_delete_calendar">
+        <item quantity="one">Der Kalender und sein %d Termin werden von diesem Telefon entfernt. Das lässt sich nicht rückgängig machen. Vorher lässt sich eine Kopie durch Export in eine ICS-Datei sichern.</item>
+        <item quantity="other">Der Kalender und seine %d Termine werden von diesem Telefon entfernt. Das lässt sich nicht rückgängig machen. Vorher lässt sich eine Kopie durch Export in eine ICS-Datei sichern.</item>
+    </plurals>
+    <string name="button_delete">Löschen</string>
+    <string name="msg_calendar_deleted">Kalender gelöscht</string>
+    <string name="title_create_calendar">Kalender erstellen</string>
+    <string name="title_rename_calendar">Kalender umbenennen</string>
+    <string name="button_create">Erstellen</string>
+    <string name="error_calendar_name_empty">Einen Namen eingeben</string>
+    <string name="error_calendar_name_taken">Ein lokaler Kalender mit diesem Namen existiert bereits</string>
+    <string name="msg_no_calendars_note">Ein hier erstellter Kalender existiert nur auf diesem Telefon. Konten werden in den Apps hinzugefügt, die sie synchronisieren, zum Beispiel in DAVx⁵.</string>
+
+    <!-- Backup and restore; first run: calendars found -->
+    <string name="title_backup">Sicherung und Wiederherstellung</string>
+    <string name="desc_backup_row">Einstellungen und Kalenderfarben in einer Datei</string>
+    <string name="msg_backup_intro">Eine Sicherung enthält die Einstellungen sowie Farbe und Sichtbarkeit jedes Kalenders.</string>
+    <string name="msg_backup_note">Termine sind nicht in der Sicherung enthalten. Sie werden vom System gespeichert und von den Apps synchronisiert, die die Konten verwalten. Lokale Kalender lassen sich unter „Kalender“ in eine ICS-Datei exportieren.</string>
+    <string name="label_create_backup">Sicherung erstellen</string>
+    <string name="label_last_backup">Letzte Sicherung: %s</string>
+    <string name="label_no_backup">Noch keine Sicherung</string>
+    <string name="label_saving_backup">Wird gespeichert…</string>
+    <string name="label_restore_backup">Aus Sicherung wiederherstellen</string>
+    <string name="desc_restore_backup">Ersetzt die Einstellungen und die Kalenderfarben</string>
+    <string name="msg_backup_saved"><![CDATA[Sicherung gespeichert als <b>%s</b>]]></string>
+    <string name="error_backup_write"><![CDATA[<b>%s</b> konnte nicht geschrieben werden.]]></string>
+    <string name="error_backup_not_ours"><![CDATA[<b>%s</b> ist keine Sicherung dieser App.]]></string>
+    <string name="error_backup_newer">Diese Sicherung stammt aus einer neueren Version der App. Zum Wiederherstellen die App aktualisieren.</string>
+    <string name="error_backup_unreadable"><![CDATA[<b>%s</b> konnte nicht gelesen werden.]]></string>
+    <string name="title_restore_confirm">Diese Sicherung wiederherstellen?</string>
+    <string name="msg_restore_from"><![CDATA[<b>%1$s</b> – erstellt am %2$s mit Version %3$s.]]></string>
+    <plurals name="msg_restore_summary">
+        <item quantity="one">Farben und Sichtbarkeit von %d Kalender. Die aktuellen Einstellungen und Farben werden ersetzt.</item>
+        <item quantity="other">Farben und Sichtbarkeit von %d Kalendern. Die aktuellen Einstellungen und Farben werden ersetzt.</item>
+    </plurals>
+    <string name="msg_restored">Einstellungen und Kalenderfarben wiederhergestellt</string>
+    <string name="title_wizard_found">Gefundene Kalender</string>
+    <string name="msg_wizard_found">Farben und Sichtbarkeit lassen sich später in den Einstellungen ändern.</string>
+    <string name="button_start">Los geht’s</string>
+    <string name="button_restore_backup">Aus einer Sicherung wiederherstellen</string>
+    <string name="button_skip">Überspringen</string>
+
+    <!-- Import from a file -->
+    <string name="label_settings_import">Aus Datei importieren</string>
+    <string name="title_import">Aus Datei importieren</string>
+    <string name="label_file"><![CDATA[Datei: <b>%s</b>]]></string>
+    <string name="label_file_events"><![CDATA[Datei: <b>%1$s</b> (%2$s)]]></string>
+    <plurals name="label_events_count">
+        <item quantity="one">%d Termin</item>
+        <item quantity="other">%d Termine</item>
+    </plurals>
+    <string name="button_add_to_calendar">Zum Kalender hinzufügen</string>
+    <string name="label_reminders_default">Standard: %s</string>
+    <string name="label_reminders_usual">Standard</string>
+    <string name="label_reminders_none">Keine</string>
+    <string name="label_reminders_from_file">Aus der Datei</string>
+    <string name="label_select_all">Alle</string>
+    <string name="label_selected_of">Ausgewählt: %1$d von %2$d</string>
+    <string name="msg_event_added">Termin hinzugefügt</string>
+    <string name="msg_events_added">Termine hinzugefügt: %d</string>
+    <string name="error_import_nothing_added">Es konnte kein Termin hinzugefügt werden.</string>
+    <string name="error_import_unreadable_title">Die Datei kann nicht gelesen werden</string>
+    <string name="error_import_unreadable">Sie ist keine gültige ICS-Datei oder beschädigt. Die Datei erneut herunterladen oder eine andere auswählen.</string>
+    <string name="error_import_no_events_title">Keine Termine in der Datei</string>
+    <string name="error_import_no_events">Die Datei enthält nur Aufgaben oder Verfügbarkeitsangaben. Die App importiert nur Termine.</string>
+    <string name="error_import_no_calendar_title">Kein Kalender, in den Termine passen</string>
+    <string name="error_import_no_calendar">Alle Kalender auf diesem Telefon sind schreibgeschützt. Zum Importieren einen lokalen Kalender erstellen.</string>
+    <string name="button_choose_another_file">Andere Datei auswählen</string>
+
+    <!-- Import: events the calendar already has -->
+    <string name="msg_import_exists"><![CDATA[Dieser Termin ist bereits im Kalender <b>%s</b>. Die Datei enthält eine andere Version davon.]]></string>
+    <string name="msg_import_exists_same"><![CDATA[Dieser Termin ist bereits im Kalender <b>%s</b>.]]></string>
+    <string name="label_was_value">%1$s (vorher: %2$s)</string>
+    <string name="label_update_saved_event">Gespeicherten Termin aktualisieren</string>
+    <string name="desc_update_saved_event">Erinnerungen bleiben unverändert</string>
+    <string name="label_add_as_copy">Als Kopie hinzufügen</string>
+    <string name="desc_add_as_copy">Der Kalender enthält dann zwei Termine</string>
+    <string name="button_update_event">Termin aktualisieren</string>
+    <string name="msg_import_canceled"><![CDATA[Der Organisator hat diesen Termin abgesagt. Er ist im Kalender <b>%s</b> gespeichert.]]></string>
+    <string name="label_mark_canceled">Als abgesagt markieren</string>
+    <string name="desc_mark_canceled">Bleibt durchgestrichen im Kalender</string>
+    <string name="label_remove_from_calendar">Aus dem Kalender entfernen</string>
+    <string name="desc_remove_from_calendar">Lässt sich direkt danach rückgängig machen</string>
+    <string name="button_remove_event">Termin entfernen</string>
+    <string name="msg_event_updated">Termin aktualisiert</string>
+    <string name="msg_event_marked_canceled">Termin als abgesagt markiert</string>
+    <string name="msg_import_done">Hinzugefügt: %1$d, aktualisiert: %2$d</string>
+    <string name="label_import_will_update">Wird aktualisiert</string>
+    <string name="label_import_already">Bereits im Kalender</string>
+    <string name="label_import_will_cancel">Wird als abgesagt markiert</string>
+    <string name="error_import_cancel_unknown_title">Nichts abzusagen</string>
+    <string name="error_import_cancel_unknown">Die Datei sagt einen Termin ab, der in keinem Kalender ist.</string>
+
+    <!-- First run and calendar access -->
+    <string name="title_wizard_access">Kalenderzugriff</string>
+    <string name="msg_wizard_access_1">Die App zeigt und ändert die auf diesem Telefon gespeicherten Termine. Ohne Zugriff kann sie keinen davon anzeigen.</string>
+    <string name="msg_wizard_access_2">Die App verbindet sich nie mit dem Internet. Termine werden vom System gespeichert und von den Apps synchronisiert, die die Konten verwalten, zum Beispiel DAVx⁵.</string>
+    <string name="button_allow_access">Zugriff erlauben</string>
+    <string name="msg_no_access">Die App hat keinen Zugriff auf die Kalender auf diesem Telefon</string>
+    <string name="button_open_app_settings">App-Einstellungen öffnen</string>
+    <string name="msg_no_access_note">Der Zugriff lässt sich in den Systemeinstellungen aktivieren: Berechtigungen › Kalender.</string>
+
+    <!-- Calendars and their colors -->
+    <string name="title_calendars">Kalender</string>
+    <string name="label_on_this_phone">Auf diesem Telefon</string>
+    <string name="label_read_only">Schreibgeschützt</string>
+    <string name="label_not_synced">Nicht synchronisiert</string>
+    <string name="title_color_of">Farbe: %s</string>
+    <string name="color_red">Rot</string>
+    <string name="color_orange">Orange</string>
+    <string name="color_amber">Bernstein</string>
+    <string name="color_olive">Oliv</string>
+    <string name="color_green">Grün</string>
+    <string name="color_teal">Petrol</string>
+    <string name="color_sky">Himmelblau</string>
+    <string name="color_blue">Blau</string>
+    <string name="color_violet">Violett</string>
+    <string name="color_magenta">Magenta</string>
+    <string name="color_raspberry">Himbeere</string>
+    <string name="color_graphite">Graphit</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Einstellungen</string>
+    <string name="content_description_settings">Einstellungen</string>
+    <string name="title_settings_group_app">App</string>
+    <string name="title_settings_group_data">Daten</string>
+
+    <!-- Settings › Language -->
+    <string name="title_settings_language">Sprache</string>
+    <string name="language_system_default">Systemstandard</string>
+
+    <!-- Settings › Reset -->
+    <string name="title_settings_reset">Zurücksetzen</string>
+    <string name="desc_settings_reset_row">Termine bleiben erhalten</string>
+    <string name="desc_settings_reset">Alle Einstellungen kehren zu ihren Standardwerten zurück und die App folgt der Systemsprache. Termine bleiben erhalten.</string>
+    <string name="button_restore_defaults">Standardeinstellungen wiederherstellen</string>
+    <string name="title_confirm_restore_defaults">Standardeinstellungen wiederherstellen?</string>
+    <string name="msg_confirm_restore_defaults">Alle Einstellungen kehren zu ihren Standardwerten zurück und die App folgt der Systemsprache. Termine bleiben unverändert.</string>
+    <string name="msg_defaults_restored">Standardeinstellungen wiederhergestellt</string>
+
+    <!-- Settings › About -->
+    <string name="title_settings_about">Über</string>
+    <string name="label_version_value">Version %s</string>
+    <string name="whats_new_title">Neuigkeiten</string>
+    <string name="whats_new_badge">Neu</string>
+    <plurals name="whats_new_row_supporting">
+        <item quantity="one">Version %1$s, %2$d Änderung</item>
+        <item quantity="other">Version %1$s, %2$d Änderungen</item>
+    </plurals>
+    <string name="whats_new_updated_snackbar">Aktualisiert auf %1$s</string>
+    <string name="title_about_license">Lizenz</string>
+    <string name="msg_license_english_only">Rechtsverbindlich ist nur der englische Originaltext.</string>
+    <string name="label_licenses">Open-Source-Lizenzen</string>
+    <string name="desc_licenses">Von der App verwendete Open-Source-Komponenten</string>
+    <string name="title_about_source">Quellcode</string>
+    <string name="msg_about_privacy">Die App hat keinen Zugriff auf das Internet. Termine werden vom System gespeichert und von den Apps synchronisiert, die die Konten verwalten.</string>
+
+    <!-- Widgets (SPEC §17) -->
+    <string name="widget_agenda_name">Terminübersicht</string>
+    <string name="widget_agenda_description">Die kommenden Termine, Tag für Tag.</string>
+    <string name="widget_next_name">Nächster Termin</string>
+    <string name="widget_next_description">Der nächste Termin mit Uhrzeit und Ort.</string>
+    <string name="widget_month_name">Monat</string>
+    <string name="widget_month_description">Der Monat mit Markierungen an Tagen mit Terminen.</string>
+    <string name="widget_upcoming_name">Anstehende Termine</string>
+    <string name="widget_upcoming_description">Der nächste Termin und der danach.</string>
+    <string name="widget_upcoming_bare_name">Anstehende Termine ohne Hintergrund</string>
+    <string name="widget_upcoming_bare_description">Die nächsten zwei Termine auf dem Hintergrundbild.</string>
+    <string name="widget_agenda_bare_name">Terminübersicht ohne Hintergrund</string>
+    <string name="widget_agenda_bare_description">Die heutigen Termine auf dem Hintergrundbild.</string>
+    <string name="widget_all_day_short">ganztägig</string>
+    <string name="widget_day_and_time">%1$s %2$s</string>
+    <string name="widget_tomorrow_lowercase">morgen</string>
+    <string name="widget_nothing_planned">Nichts geplant</string>
+    <string name="content_description_widget_event">%1$s, %2$s</string>
+    <string name="content_description_widget_new_event">Neuer Termin</string>
+    <string name="content_description_widget_open_day">%s in der App öffnen</string>
+
+    <!-- Event link (LINK.md) -->
+    <string name="msg_link_copied">Link kopiert</string>
+    <string name="content_description_open_link">Link öffnen</string>
+    <string name="hint_add_link">Link hinzufügen</string>
+    <string name="error_link_invalid">Das ist keine Webadresse.</string>
+
+    <!-- Guests from contacts -->
+    <string name="title_wizard_contacts">Kontakte</string>
+    <string name="msg_wizard_contacts_1">Mit Zugriff auf die Kontakte erscheinen Gäste mit den Namen und Fotos aus den Kontakten. Die Kontakte bleiben auf dem Telefon.</string>
+    <string name="msg_wizard_contacts_2">Ohne Zugriff erscheinen Gäste so, wie sie in der Einladung heißen.</string>
+    <string name="button_allow_contacts">Zugriff auf Kontakte erlauben</string>
+    <string name="label_contacts_access">Gäste aus Kontakten</string>
+    <string name="desc_contacts_on">An. Namen und Fotos stammen aus den Kontakten.</string>
+    <string name="desc_contacts_off">Aus. Gäste erscheinen so, wie sie in der Einladung heißen.</string>
+    <string name="label_avatar_colors">Avatarfarben</string>
+    <string name="label_avatar_colors_many">Bunt</string>
+    <string name="label_avatar_colors_theme">Nur Designfarben</string>
+    <string name="msg_address_copied">Adresse kopiert</string>
+</resources>

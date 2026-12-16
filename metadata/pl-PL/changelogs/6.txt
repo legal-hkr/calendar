@@ -1,0 +1,4 @@
+v0.3.3
+
+Nowości:
+- Nowe języki: niemiecki, hiszpański, francuski, japoński i chiński uproszczony

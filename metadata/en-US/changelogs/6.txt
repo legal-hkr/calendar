@@ -1,0 +1,4 @@
+v0.3.3
+
+New:
+- New languages: German, Spanish, French, Japanese and Simplified Chinese

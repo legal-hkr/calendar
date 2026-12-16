@@ -37,6 +37,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Calendar">
 
+        <!--
+          The live icon for the family's launcher, which sets the month's and the day's levels of ic_launcher_calendar's
+          layers to today's date. Launcher3's own format (<package>.dynamic_icons) knows only the day of the month, so
+          it isn't given; other launchers show ic_launcher with its fixed date.
+        -->
+        <meta-data
+            android:name="sh.hnet.launcher.DATE_ICON"
+            android:resource="@mipmap/ic_launcher_calendar" />
+        <meta-data
+            android:name="sh.hnet.launcher.MONTH_LAYER_INDEX"
+            android:value="1" />
+        <meta-data
+            android:name="sh.hnet.launcher.DAY_LAYER_INDEX"
+            android:value="2" />
+        <!-- The month and the day of the monochrome layers are cut out of the leaf, not drawn over it. -->
+        <meta-data
+            android:name="sh.hnet.launcher.DATE_CUT_OUT"
+            android:value="true" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The live date icon's foreground, for the family's Launcher (sh.hnet.launcher.DATE_ICON in the manifest): layer 0 the
+  leaf without a date, layer 1 the month (a level-list, level 1 to 12), layer 2 the day of the month (level 1 to 31).
+  The launcher sets both levels from today's date; at level 0 neither draws.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_calendar_base_foreground" />
+    <item android:drawable="@drawable/ic_calendar_months" />
+    <item android:drawable="@drawable/ic_calendar_days" />
+</layer-list>

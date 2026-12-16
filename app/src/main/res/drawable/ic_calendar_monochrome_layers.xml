@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The live date icon's themed layer: as ic_calendar_layers, the month and the day solid; the launcher cuts them out of the leaf (sh.hnet.launcher.DATE_CUT_OUT). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/ic_calendar_base_monochrome" />
+    <item android:drawable="@drawable/ic_calendar_months_monochrome" />
+    <item android:drawable="@drawable/ic_calendar_days" />
+</layer-list>
